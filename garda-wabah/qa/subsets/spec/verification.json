@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-11T18:45:59.576Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "spec": {
+      "status": "PENDING",
+      "summary": "5 built, 0 missing, 0 broken, 5 not assessed of 10; R1 not assessed (no reviewer verdict); waiting for reviewer verdicts, which release (--profile portfolio and ga publish) requires",
+      "details": {
+        "rows": [
+          {
+            "id": "R1",
+            "kind": "visual",
+            "status": "not_assessed",
+            "pending": true,
+            "note": "no reviewer verdict"
+          },
+          {
+            "id": "R2",
+            "kind": "state",
+            "status": "built",
+            "note": ""
+          },
+          {
+            "id": "R3",
+            "kind": "state",
+            "status": "built",
+            "note": ""
+          },
+          {
+            "id": "R4",
+            "kind": "state",
+            "status": "built",
+            "note": ""
+          },
+          {
+            "id": "R5",
+            "kind": "play",
+            "status": "not_assessed",
+            "pending": true,
+            "note": "no reviewer verdict"
+          },
+          {
+            "id": "R6",
+            "kind": "state",
+            "status": "built",
+            "note": ""
+          },
+          {
+            "id": "R7",
+            "kind": "visual",
+            "status": "not_assessed",
+            "pending": true,
+            "note": "no reviewer verdict"
+          },
+          {
+            "id": "R8",
+            "kind": "state",
+            "status": "built",
+            "note": ""
+          },
+          {
+            "id": "R9",
+            "kind": "play",
+            "status": "not_assessed",
+            "pending": true,
+            "note": "no reviewer verdict"
+          },
+          {
+            "id": "R10",
+            "kind": "visual",
+            "status": "not_assessed",
+            "pending": true,
+            "note": "no reviewer verdict"
+          }
+        ],
+        "reviewer": null,
+        "residue": {
+          "applicable": false,
+          "problems": [],
+          "details": {
+            "reason": "not built from a genre template"
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:59232d704d7907e5a12a22fcee8d4f192db0a9c0499ff150732d1f9a84b1a37f",
+  "runtimeDigest": "715152365b0bed393bf24f824f6dadc691adabaa884d3f5055a55a5377f2f94d",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:59232d704d7907e5a12a22fcee8d4f192db0a9c0499ff150732d1f9a84b1a37f"
+  },
+  "reportFile": "qa/subsets/spec/verification.json",
+  "savedFullReport": null
+}

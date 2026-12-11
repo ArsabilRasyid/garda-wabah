@@ -3,13 +3,13 @@
   "seed": 1,
   "firstMove": {
     "desktop": {
-      "id": "pilih-nusa",
-      "events": [{ "kind": "click", "target": "[data-ga-action='pilih-nusa']" }],
+      "id": "pilih-nusantara",
+      "events": [{ "kind": "click", "target": "[data-ga-action='pilih-nusantara']" }],
       "expect": { "source": "state", "path": ["tutorialStep"], "equals": 2 }
     },
     "phone": {
-      "id": "pilih-nusa",
-      "events": [{ "kind": "click", "target": "[data-ga-action='pilih-nusa']" }],
+      "id": "pilih-nusantara",
+      "events": [{ "kind": "click", "target": "[data-ga-action='pilih-nusantara']" }],
       "expect": { "source": "state", "path": ["tutorialStep"], "equals": 2 }
     }
   }

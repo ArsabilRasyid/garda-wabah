@@ -453,7 +453,7 @@
         width: `${size}px`,
         height: `${size}px`,
       });
-      if (!S.userActed && actionId === 'pilih-nusa') {
+      if (!S.userActed && actionId === 'pilih-nusantara') {
         const prompt = document.createElement('span');
         prompt.className = 'prompt-pill';
         prompt.dataset.gaPrompt = actionId;

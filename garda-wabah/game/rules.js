@@ -12,7 +12,7 @@
     { id: 'amaz', name: 'Amazonia', category: 'tropis', x: 345, y: 495, pop: 240, px: 0, py: 1 },
     { id: 'sava', name: 'Savana Tengah', category: 'desa', x: 680, y: 505, pop: 280, px: 0, py: 2 },
     { id: 'sela', name: 'Hub Selat', category: 'hub', x: 1085, y: 515, pop: 290, px: 1, py: 3 },
-    { id: 'nusa', name: 'Nusantara Tropis', category: 'tropis', x: 1235, y: 565, pop: 380, px: 2, py: 3 },
+    { id: 'nusantara', name: 'Nusantara Tropis', category: 'tropis', x: 1235, y: 565, pop: 380, px: 2, py: 3 },
     { id: 'osea', name: 'Oseania Selatan', category: 'hub', x: 1365, y: 635, pop: 180, px: 0, py: 3 },
   ];
 
@@ -23,12 +23,12 @@
     { id: 'r-atla-indu', from: 'atla', to: 'indu', mode: 'udara' },
     { id: 'r-medi-sela', from: 'medi', to: 'sela', mode: 'udara' },
     { id: 'r-meko-timu', from: 'meko', to: 'timu', mode: 'udara' },
-    { id: 'r-nusa-osea', from: 'nusa', to: 'osea', mode: 'udara' },
+    { id: 'r-nusantara-osea', from: 'nusantara', to: 'osea', mode: 'udara' },
     { id: 'r-amaz-sava', from: 'amaz', to: 'sava', mode: 'laut' },
     { id: 'r-sava-sela', from: 'sava', to: 'sela', mode: 'laut' },
     { id: 'r-meko-sela', from: 'meko', to: 'sela', mode: 'laut' },
-    { id: 'r-sela-nusa', from: 'sela', to: 'nusa', mode: 'laut' },
-    { id: 'r-medi-nusa', from: 'medi', to: 'nusa', mode: 'laut' },
+    { id: 'r-sela-nusantara', from: 'sela', to: 'nusantara', mode: 'laut' },
+    { id: 'r-medi-nusantara', from: 'medi', to: 'nusantara', mode: 'laut' },
     { id: 'r-amut-amaz', from: 'amut', to: 'amaz', mode: 'darat' },
     { id: 'r-atla-medi', from: 'atla', to: 'medi', mode: 'darat' },
     { id: 'r-medi-sava', from: 'medi', to: 'sava', mode: 'darat' },
@@ -345,7 +345,7 @@
         },
         campaign: true,
       };
-      seedOutbreak(S, 'nusa', firstPathogen, 14, t, `Wabah awal ${byId(PATHOGEN_CATALOG, firstPathogen).name} terdeteksi di Nusantara Tropis!`);
+      seedOutbreak(S, 'nusantara', firstPathogen, 14, t, `Wabah awal ${byId(PATHOGEN_CATALOG, firstPathogen).name} terdeteksi di Nusantara Tropis!`);
       S.alivePopRatio = aliveRatio(S);
       return S;
     },

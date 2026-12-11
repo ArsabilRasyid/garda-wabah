@@ -61,7 +61,7 @@
     "loss": "meter"
   },
   "onboarding": {
-    "firstAction": "pilih-nusa"
+    "firstAction": "pilih-nusantara"
   },
   "firstlook": {
     "id": {
@@ -78,18 +78,18 @@
         "id": "select-region",
         "seed": 1,
         "prefix": [],
-        "action": "pilih-nusa"
+        "action": "pilih-nusantara"
       },
       {
         "id": "rapid-test",
         "seed": 1,
-        "prefix": ["pilih-nusa"],
+        "prefix": ["pilih-nusantara"],
         "action": "aksi-rapid-test"
       },
       {
         "id": "advance-day",
         "seed": 1,
-        "prefix": ["pilih-nusa", "aksi-rapid-test"],
+        "prefix": ["pilih-nusantara", "aksi-rapid-test"],
         "action": "tunggu"
       }
     ]
@@ -149,7 +149,7 @@
       "pilih-meko": {},
       "pilih-timu": {},
       "pilih-sela": {},
-      "pilih-nusa": {},
+      "pilih-nusantara": {},
       "pilih-osea": {},
       "aksi-rapid-test": {},
       "aksi-icu": {},
