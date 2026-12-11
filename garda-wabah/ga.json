@@ -8,12 +8,27 @@
   "genre": "tactical outbreak control strategy",
   "minutes": 12,
   "version": "0.1.0",
+  "entry": "game/index.html",
+  "cover": "production/evidence/target.png",
+  "viewport": { "width": 1280, "height": 800 },
   "platforms": ["desktop", "phone"],
   "orientation": "any",
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 360,
+    "minWinSteps": 18,
+    "rollouts": 4,
+    "rolloutDepth": 20
+  },
   "i18n": {
     "locales": ["id"],
     "default": "id",
     "dir": "game/i18n"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
   },
   "style": {
     "source": "project",
@@ -38,6 +53,137 @@
   },
   "life": {
     "cast": "scene"
+  },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": false,
+    "loss": "meter"
+  },
+  "onboarding": {
+    "firstAction": "pilih-nusa"
+  },
+  "firstlook": {
+    "id": {
+      "about": "Peta komando global untuk mendeteksi dan mengendalikan wabah di 12 wilayah dunia.",
+      "goal": "Kendalikan wabah lintas tahap tanpa membuat kepanikan 100%, kas bangkrut, atau populasi kolaps.",
+      "firstAction": "Pilih wilayah berstatus waspada di peta untuk memulai inspeksi.",
+      "confirmed": "Wilayah terpilih terbuka dan siap menerima tindakan surveilans.",
+      "nextAction": "Jalankan Posko Rapid Test untuk mengungkap kasus tanpa gejala yang tersembunyi."
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "select-region",
+        "seed": 1,
+        "prefix": [],
+        "action": "pilih-nusa"
+      },
+      {
+        "id": "rapid-test",
+        "seed": 1,
+        "prefix": ["pilih-nusa"],
+        "action": "aksi-rapid-test"
+      },
+      {
+        "id": "advance-day",
+        "seed": 1,
+        "prefix": ["pilih-nusa", "aksi-rapid-test"],
+        "action": "tunggu"
+      }
+    ]
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": ["day", "targetDays", "phaseTier", "cash", "panic", "alivePopRatio", "selectedId", "regions"],
+      "properties": {
+        "day": { "type": "integer", "minimum": 1 },
+        "targetDays": { "type": "integer", "minimum": 1 },
+        "phaseTier": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "cash": { "type": "integer" },
+        "panic": { "type": "number", "minimum": 0, "maximum": 100 },
+        "alivePopRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "selectedId": { "type": "string" },
+        "regions": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["id", "category", "statusColor", "tested", "sehat", "kritis", "imun"],
+            "properties": {
+              "id": { "type": "string" },
+              "category": { "type": "string" },
+              "statusColor": { "enum": ["aman", "waspada", "mewabah", "kritis"] },
+              "tested": { "type": "boolean" },
+              "sehat": { "type": "number", "minimum": 0 },
+              "asimtomatik": { "type": ["number", "null"] },
+              "kritis": { "type": "number", "minimum": 0 },
+              "imun": { "type": "number", "minimum": 0 },
+              "pathogen": { "type": ["string", "null"] },
+              "lockdown": { "type": "boolean" },
+              "maskLevel": { "type": "integer", "minimum": 0 },
+              "waterLevel": { "type": "integer", "minimum": 0 },
+              "foggingLevel": { "type": "integer", "minimum": 0 },
+              "deconLevel": { "type": "integer", "minimum": 0 },
+              "screening": { "type": "boolean" },
+              "antiviralDays": { "type": "integer", "minimum": 0 },
+              "icuCap": { "type": "integer", "minimum": 0 },
+              "lastActionUsed": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "pilih-amut": {},
+      "pilih-amaz": {},
+      "pilih-atla": {},
+      "pilih-medi": {},
+      "pilih-sava": {},
+      "pilih-kauk": {},
+      "pilih-indu": {},
+      "pilih-meko": {},
+      "pilih-timu": {},
+      "pilih-sela": {},
+      "pilih-nusa": {},
+      "pilih-osea": {},
+      "aksi-rapid-test": {},
+      "aksi-icu": {},
+      "aksi-antivirus": {},
+      "aksi-vaksin": {},
+      "aksi-masker": {},
+      "aksi-air": {},
+      "aksi-fogging": {},
+      "aksi-dekontaminasi": {},
+      "aksi-screening": {},
+      "aksi-tutup-rute": {},
+      "aksi-lockdown": {},
+      "aksi-edukasi": {},
+      "aksi-stimulus": {},
+      "aksi-tim-cepat": {},
+      "tunggu": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": { "from": 100000, "to": 199999 },
+        "heldout": { "from": 400000, "to": 499999 },
+        "showcase": { "from": 600000, "to": 699999 }
+      },
+      "difficulties": [1, 2, 3],
+      "defaultDifficulty": 1
+    },
+    "capabilities": [
+      {
+        "id": "outbreak-diagnosis-containment",
+        "description": "Mendeteksi kasus asimtomatik melalui tes cepat, membaca jalur penularan antarwilayah, dan memilih intervensi sesuai tipe patogen dengan anggaran terbatas.",
+        "eval": { "split": "heldout", "difficulties": [1, 2, 3], "metrics": ["success", "score"] },
+        "leakCheck": "Mengubah jumlah kasus asimtomatik di wilayah yang belum dites dan tipe wabah masa depan tanpa mengubah observasi publik."
+      }
+    ]
   },
   "claims": {
     "knowledge": true,

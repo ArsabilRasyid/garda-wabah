@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "tahap-1-dasar",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2", "K6"],
+      "newConcepts": [
+        "Posko Rapid Test mengungkap kasus asimtomatik",
+        "Kesesuaian intervensi dengan jalur penularan"
+      ],
+      "goal": "Kendalikan wabah pertama (Hari 1–15) sebelum menyebar ke hub transportasi utama."
+    },
+    {
+      "id": "tahap-2-mutasi",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": ["K2", "K3", "K4"],
+      "newConcepts": [
+        "Kemunculan wabah kedua berbeda patogen",
+        "Dekontaminasi spora dan kapasitas ICU"
+      ],
+      "goal": "Tangani mutasi dan wabah kedua (Hari 16–35) secara paralel."
+    },
+    {
+      "id": "tahap-3-hibrida",
+      "kind": "test",
+      "intendedDifficulty": 5,
+      "rules": ["K4", "K5", "K6"],
+      "newConcepts": [
+        "Patogen Hibrida beradaptasi terhadap strategi monoton",
+        "Gelombang hoaks dan krisis anggaran"
+      ],
+      "goal": "Bertahan menghadapi Patogen Hibrida ganda di Hari 36+ tanpa kolaps kas atau kepanikan."
+    }
+  ]
+}

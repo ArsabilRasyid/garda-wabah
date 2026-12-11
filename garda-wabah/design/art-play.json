@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "seed": 1,
+  "firstMove": {
+    "desktop": {
+      "id": "pilih-nusa",
+      "events": [{ "kind": "click", "target": "[data-ga-action='pilih-nusa']" }],
+      "expect": { "source": "state", "path": ["tutorialStep"], "equals": 2 }
+    },
+    "phone": {
+      "id": "pilih-nusa",
+      "events": [{ "kind": "click", "target": "[data-ga-action='pilih-nusa']" }],
+      "expect": { "source": "state", "path": ["tutorialStep"], "equals": 2 }
+    }
+  }
+}

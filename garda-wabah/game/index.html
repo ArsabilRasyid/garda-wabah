@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id" data-ga-turn="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title">Garda Wabah</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="world" data-ga-world data-ga-art-stage>
+    <canvas id="stage"></canvas>
+    <div id="hotspots"></div>
+    <div id="bubbles" data-ga-feedback></div>
+  </div>
+
+  <header id="hud" class="band top" data-ga-hud>
+    <div class="brand-box">
+      <h1 data-ga-copy="title" data-i18n="title">Garda Wabah</h1>
+      <p class="sub" data-ga-copy="subtitle" data-i18n="subtitle">Komando Pengendalian Wabah Global</p>
+      <p id="goal" class="goal-line" data-ga-goal="main"></p>
+    </div>
+
+    <div class="meters-row">
+      <div id="clock" class="meter-chip" data-ga-hud="critical">Hari 1 · Tahap I</div>
+
+      <div id="meter-panic" class="meter-chip" data-ga-meter="panic" data-ga-min="0" data-ga-max="100" data-ga-threshold="80" data-ga-fail="high">
+        <span data-ga-meter-label data-i18n="hud.panic">Kepanikan</span>
+        <strong id="val-panic">14%</strong>
+        <span id="warn-panic" class="warn-tag" data-ga-warning hidden data-i18n="hud.warning.panic">Kepanikan kritis!</span>
+      </div>
+
+      <div id="meter-cash" class="meter-chip" data-ga-meter="cash" data-ga-min="0" data-ga-max="500" data-ga-threshold="60" data-ga-fail="low">
+        <span data-ga-meter-label data-i18n="hud.cash">Kas</span>
+        <strong id="val-cash">260 M</strong>
+        <span id="warn-cash" class="warn-tag" data-ga-warning hidden data-i18n="hud.warning.cash">Kas menipis!</span>
+      </div>
+
+      <div id="meter-alive" class="meter-chip" data-ga-meter="alivePopRatio" data-ga-min="0.35" data-ga-max="1" data-ga-threshold="0.45" data-ga-fail="low">
+        <span data-ga-meter-label data-i18n="hud.alive">Populasi</span>
+        <strong id="val-alive">100%</strong>
+        <span id="warn-alive" class="warn-tag" data-ga-warning hidden data-i18n="hud.warning.alive">Populasi kritis!</span>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="speed-group" role="group" aria-label="Kontrol Kecepatan Simulasi">
+        <button type="button" class="spd-btn" data-speed="pause" data-i18n="speed.pause">Jeda</button>
+        <button type="button" class="spd-btn active" data-speed="1x" data-i18n="speed.1x">1x</button>
+        <button type="button" class="spd-btn" data-speed="2x" data-i18n="speed.2x">2x</button>
+        <button type="button" class="spd-btn" data-speed="3x" data-i18n="speed.3x">3x</button>
+      </div>
+      <div id="hud-actions"></div>
+      <button type="button" id="btn-guide" class="ctrl-btn" data-i18n="action.guide">? Panduan</button>
+      <button type="button" id="pause" class="ga-button ctrl-btn">Jeda Menu</button>
+    </div>
+  </header>
+
+  <div id="status-strip">
+    <div id="tutorial-bar" class="tutorial-bar" hidden>
+      <span id="tutorial-text"></span>
+      <button type="button" id="btn-skip-tutorial" class="skip-btn" data-i18n="action.skipTutorial">Lewati Tutorial</button>
+    </div>
+    <div id="confirm-pill" class="confirm-pill" hidden></div>
+    <div id="alert-banner" class="alert-banner" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <footer id="console" class="band bottom">
+    <div class="console-top">
+      <div id="region-summary" class="region-summary"></div>
+      <div id="tab-row" class="tab-row" role="tablist"></div>
+    </div>
+    <div id="action-row" class="action-row"></div>
+    <div id="tooltip-card" class="tooltip-card" hidden></div>
+  </footer>
+
+  <dialog id="guide-modal" class="guide-modal" hidden>
+    <h2 data-i18n="guide.title">Panduan Komandan Garda Wabah</h2>
+    <div class="guide-grid">
+      <div>
+        <h3>Kode Warna Wilayah</h3>
+        <p>Hijau = Aman · Kuning = Waspada · Oranye = Mewabah · Merah = Kritis.</p>
+        <h3>4 Status Populasi</h3>
+        <p>Sehat, Tanpa Gejala (tersembunyi ??? sebelum Posko Rapid Test), Sakit Kritis, dan Imun/Sembuh.</p>
+      </div>
+      <div>
+        <h3>6 Tipe Wabah &amp; Strategi</h3>
+        <p>Flu Mutan (Masker &amp; Screening) · Kolera Hiper (Sterilisasi Air, kebal masker) · Demam Vektor (Fogging Tropis) · Spora Klandestin (Dekontaminasi Total) · Virus Zoonosis (ICU &amp; Antivirus) · Patogen Hibrida (Rotasi aksi lintas tab).</p>
+      </div>
+    </div>
+    <button type="button" id="btn-close-guide" class="ctrl-btn" data-i18n="guide.close">Tutup Panduan</button>
+  </dialog>
+
+  <section id="end-screen" class="end-screen" hidden>
+    <div class="end-card">
+      <h2 id="result" data-ga-result></h2>
+      <p id="end-cause" class="end-cause"></p>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="chart-wrap">
+        <h3>Kurva Infeksi vs Kesembuhan</h3>
+        <svg id="end-chart" viewBox="0 0 460 150" aria-label="Grafik Kurva Infeksi dan Kesembuhan"></svg>
+      </div>
+      <div id="end-eradicated" class="end-eradicated"></div>
+      <section data-ga-history-container hidden></section>
+      <div class="end-buttons">
+        <button type="button" id="btn-continue-endless" class="ctrl-btn" hidden data-i18n="action.continueEndless">Lanjut Mode Endless</button>
+        <button type="button" id="btn-restart" class="ga-button ctrl-btn primary" data-ga-restart data-ga-ui="restart" data-i18n="action.retry">Main Lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="ga-toast" id="ceremony" aria-live="polite"></div>
+
+  <script src="ga-kernel.js"></script>
+  <script src="rules.js"></script>
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
