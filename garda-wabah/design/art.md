@@ -1,0 +1,21 @@
+# Art Direction - Garda Wabah
+
+- **Mood**: Pusat komando krisis bio-keamanan global yang fokus, tegang, tetapi jernih dibaca dalam sekali pandang.
+- **Style and dimension**: 2d `neon-vector` taktis berlatar gelap kontras tinggi (`#070D14`) dengan garis peta vektor bersih dan aksen status tegas.
+- **Camera**: Tampilan peta dunia penuh layar (`>= 65%` bidang visual) dengan 12 simpul wilayah strategis yang terhubung oleh rute udara (busur lengkung cyan), laut (garis putus-putus biru laut), dan darat (jalur solid amber redup).
+- **Shapes**: Setiap tipe wilayah punya siluet ikon mikro distinktif di samping simpulnya (gedung metropolitan, menara bandara/pelabuhan, daun tropis, pegunungan/pedesaan), dan setiap wabah punya penanda warna/pola berbeda.
+- **Values**: Latar gelap dominan (nilai 5-12%), daratan 15-20%, garis kisi taktis 22%, sedangkan simpul aktif, pulsa penularan, dan HUD penting berada pada kecerahan tinggi (75-95%).
+- **Palette**:
+  - Ground: `#070D14`
+  - Safe / Sehat: `#22C55E`
+  - Watch / Waspada: `#FACC15`
+  - Outbreak / Mewabah: `#F97316`
+  - Critical / Kritis: `#EF4444`
+  - Accent / Radar & Udara: `#22D3EE`
+  - Ink: `#E6F1FA`
+- **Materials and light**: Efek pendaran radar halus pada simpul aktif dan partikel lintasan penularan yang bergerak mengikuti rute darat/laut/udara.
+- **Detail density**: Padat pada simpul wilayah aktif, pulsa rute, dan bilah keputusan; tenang di area samudra agar mata langsung tertuju pada wilayah berisiko.
+- **Motion**: Denyut radar wilayah mewabah, pergerakan titik penularan di jalur transportasi, gelombang sapuan Rapid Test, dan pergeseran unit Tim Reaksi Cepat; seluruh animasi besar dinonaktifkan di mode `prefers-reduced-motion`.
+- **Identity**: Konsol krisis bio-surveilans internasional berbahasa Indonesia.
+- **Signature**: Gelombang radar Rapid Test yang menyingkap ancaman tersembunyi (kasus asimtomatik) di peta gelap sebelum kota berubah merah.
+- **Visual target**: `production/evidence/target.png` memperlihatkan peta dunia gelap dengan 12 simpul wilayah terhubung, bilah status atas (Hari Endless, Kepanikan, Kas, Populasi Selamat, Kontrol Waktu, ? Panduan), serta panel aksi 4 Tab di bawah.

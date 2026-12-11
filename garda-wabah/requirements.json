@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Tolong siapkan workspace Game-Anything dan bangun game strategi simulasi pengendalian wabah global berbahasa Indonesia berjudul \"Garda Wabah\" (konsep kebalikan dari Plague Inc.). Peta dunia taktis berlatar gelap dengan 12 wilayah terhubung (metropolitan padat, hub bandara/pelabuhan, tropis lembab, pedesaan) dan jalur transportasi darat/laut/udara. Setiap wilayah melacak 4 status: Sehat, Terinfeksi Tanpa Gejala (tersembunyi sebelum dites), Sakit Kritis, dan Imun/Sembuh. Mode Endless bertahap: Hari 1-15 (1 wabah dasar), Hari 16-35 (mutasi & wabah kedua di wilayah lain), Hari 36+ (wabah hibrida ganda, gelombang hoaks kepanikan, krisis anggaran). Kondisi kalah: Kepanikan global 100%, populasi kolaps melewati batas kritis, atau kas bangkrut. Kontrol waktu (Pause, 1x, 2x, 3x) dan penghitung hari Endless. Tutorial Interaktif 3 Hari Pertama dengan tombol Lewati Tutorial dan tombol ? Panduan di pojok atas. 6 tipe wabah: Flu Mutan, Kolera Hiper, Demam Vektor, Spora Klandestin, Virus Zoonosis, Patogen Hibrida. Panel aksi bawah 4 Tab (Medis & Riset, Lingkungan & Pencegahan, Transportasi & Batas, Sosial & Kebijakan) dengan kartu info tooltip (Efektif Melawan, Biaya Kas, Dampak Sampingan) dan notifikasi peringatan. Layar Akhir menampilkan rekor hari bertahan, grafik kurva infeksi vs kesembuhan, daftar wabah yang dibasmi, dan analisis penyebab kekalahan.",
+  "ruleSources": [
+    {
+      "id": "epidemiology-notes",
+      "publisher": "Garda Wabah Domain Synthesis (WHO IHR / CDC / Kemenkes RI Principles)",
+      "file": "design/sources/epidemiology-notes.txt",
+      "version": "1.0.0",
+      "summary": "Prinsip pengendalian wabah berbasis surveilans kasus asimtomatik, kesesuaian jalur transmisi, dekontaminasi lingkungan, adaptasi patogen, serta keseimbangan kas dan kepanikan.",
+      "scope": "public"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Peta dunia taktis berlatar gelap kontras tinggi dengan 12 wilayah terhubung (metropolitan padat, hub bandara/pelabuhan, tropis lembab, pedesaan) serta jalur transportasi darat, laut, dan udara.",
+      "source": "user",
+      "quote": "Peta dunia taktis berlatar gelap dengan 12 wilayah terhubung (metropolitan padat, hub bandara/pelabuhan, tropis lembab, pedesaan) dan jalur transportasi darat/laut/udara.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "Setiap wilayah melacak 4 status populasi: Sehat, Terinfeksi Tanpa Gejala (tersembunyi sebelum dites), Sakit Kritis, dan Imun/Sembuh, dengan kode warna peta (hijau aman, kuning waspada, oranye mewabah, merah kritis).",
+      "source": "user",
+      "quote": "Setiap wilayah melacak 4 status: Sehat, Terinfeksi Tanpa Gejala (tersembunyi sebelum dites), Sakit Kritis, dan Imun/Sembuh.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["pilih-nusantara", "aksi-rapid-test", "tunggu"],
+        "expect": "Array.isArray(s.regions) && s.regions.length === 12 && s.regions.every(r => 'sehat' in r && 'asimtomatik' in r && 'kritis' in r && 'imun' in r && typeof r.tested === 'boolean')"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "Mode Endless bertahap (Hari 1-15 wabah dasar, Hari 16-35 mutasi & wabah kedua, Hari 36+ wabah hibrida ganda, gelombang hoaks kepanikan, krisis anggaran) dengan kontrol waktu Pause, 1x, 2x, 3x.",
+      "source": "user",
+      "quote": "Mode Endless bertahap: Hari 1-15 (1 wabah dasar), Hari 16-35 (mutasi & wabah kedua di wilayah lain), Hari 36+ (wabah hibrida ganda, gelombang hoaks kepanikan, krisis anggaran).",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["tunggu"],
+        "expect": "s.day >= 2 && s.phaseTier >= 1 && ['pause','1x','2x','3x'].includes(s.speed || '1x')"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "Kondisi kalah memicu berakhirnya simulasi jika Kepanikan global mencapai 100%, populasi kolaps melewati batas kritis, atau kas bangkrut.",
+      "source": "user",
+      "quote": "Kondisi kalah: Kepanikan global 100%, populasi kolaps melewati batas kritis, atau kas bangkrut.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["tunggu", "tunggu", "tunggu"],
+        "expect": "typeof s.panic === 'number' && typeof s.cash === 'number' && typeof s.alivePopRatio === 'number'"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "Tutorial interaktif 3 hari pertama memandu deteksi kasus tersembunyi, pembacaan jalur penularan, pemilihan aksi, dan keseimbangan kas vs kepanikan, dengan tombol Lewati Tutorial dan tombol ? Panduan di pojok atas.",
+      "source": "user",
+      "quote": "Tutorial Interaktif 3 Hari Pertama dengan tombol Lewati Tutorial dan tombol ? Panduan di pojok atas.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "Implementasi 6 jenis wabah dengan mekanika dan kelemahan berbeda: Flu Mutan, Kolera Hiper, Demam Vektor, Spora Klandestin, Virus Zoonosis, dan Patogen Hibrida.",
+      "source": "user",
+      "quote": "6 tipe wabah: Flu Mutan, Kolera Hiper, Demam Vektor, Spora Klandestin, Virus Zoonosis, Patogen Hibrida.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["pilih-nusantara"],
+        "expect": "Array.isArray(s.pathogenCatalog) && s.pathogenCatalog.length === 6"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "Panel aksi bawah terorganisir dalam 4 Tab (Medis & Riset, Lingkungan & Pencegahan, Transportasi & Batas, Sosial & Kebijakan) lengkap dengan tooltip Efektif Melawan, Biaya Kas, dan Dampak Sampingan.",
+      "source": "user",
+      "quote": "Panel aksi bawah 4 Tab (Medis & Riset, Lingkungan & Pencegahan, Transportasi & Batas, Sosial & Kebijakan) dengan kartu info tooltip (Efektif Melawan, Biaya Kas, Dampak Sampingan) dan notifikasi peringatan.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "Kepatuhan aturan domain: Kolera Hiper kebal masker dan butuh sterilisasi air; Spora Klandestin bangkit kembali tanpa dekontaminasi total; Patogen Hibrida beradaptasi bila strategi yang sama dipakai terus-menerus.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": ["pilih-nusantara", "aksi-rapid-test", "tunggu"],
+        "expect": "s.rulesSummary && s.rulesSummary.maskImmuneToCholera === true"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "Layar Akhir menampilkan rekor hari bertahan, grafik kurva infeksi vs kesembuhan, daftar wabah yang dibasmi, dan analisis penyebab kekalahan.",
+      "source": "user",
+      "quote": "Layar Akhir menampilkan rekor hari bertahan, grafik kurva infeksi vs kesembuhan, daftar wabah yang dibasmi, dan analisis penyebab kekalahan.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "Seluruh teks antarmuka berbahasa Indonesia yang jelas, tanpa teks terpotong atau tumpang tindih pada desktop maupun ponsel.",
+      "source": "user",
+      "quote": "bangun game strategi simulasi pengendalian wabah global berbahasa Indonesia berjudul \"Garda Wabah\"",
+      "check": {
+        "kind": "visual"
+      }
+    }
+  ]
+}

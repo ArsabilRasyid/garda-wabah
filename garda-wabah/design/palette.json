@@ -1,0 +1,21 @@
+{
+  "palette": {
+    "ground": "#070D14",
+    "surface": "#0E1824",
+    "ink": "#E6F1FA",
+    "muted": "#8FA6BE",
+    "accent": "#22D3EE",
+    "safe": "#22C55E",
+    "warn": "#FACC15",
+    "outbreak": "#F97316",
+    "danger": "#EF4444",
+    "money": "#38BDF8",
+    "immune": "#34D399",
+    "border": "#1F344D"
+  },
+  "properties": {
+    "--project-font": "\"Inter\", \"Segoe UI\", system-ui, sans-serif",
+    "--project-mono": "\"JetBrains Mono\", \"Consolas\", monospace",
+    "--project-body": "18px"
+  }
+}

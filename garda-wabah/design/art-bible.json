@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "mood": "Pusat komando epidemiologi malam hari yang tegang, presisi, dan kontras tinggi.",
+  "dimension": "2d",
+  "style": "neon-vector",
+  "camera": "Peta komando taktis global penuh layar (top-down) dengan 12 simpul wilayah dan jalur lintasan darat, laut, udara.",
+  "conceit": "Meja proyeksi radar bio-surveilans taktis dengan garis kontur vektor tajam, pulsa infeksi hidup, dan konsol respons empat kategori.",
+  "focalSubject": "Simpul 12 wilayah dunia beserta jalur penularan bercahaya dan penanda Tim Reaksi Cepat.",
+  "valuePlan": "Latar laut biru-hitam pekat (#070D14), massa benua slate gelap (#122030), simpul wilayah bercahaya kontras tinggi (hijau/kuning/oranye/merah) dan teks HUD putih-es (#E6F1FA).",
+  "ceremonies": [
+    "Gelombang deteksi kasus asimtomatik saat Rapid Test menyapu radar wilayah",
+    "Pemutusan rute atau dekontaminasi total dengan kilau gelombang pembersihan",
+    "Pengesahan vaksin atau laporan akhir pusat komando saat wabah padam atau krisis kolaps"
+  ]
+}

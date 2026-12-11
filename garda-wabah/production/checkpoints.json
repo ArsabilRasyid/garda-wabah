@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "production/evidence/target.png",
+      "revision": "17eda4f3f35ad2c89a8c735f68dc73d9e2d9c0b8e49c073c2b8b199eb199e761",
+      "verdict": "approve",
+      "note": "Gaya visual taktis gelap kontras tinggi disetujui untuk Garda Wabah",
+      "at": "2026-12-11T16:29:21.130Z",
+      "keyArt": {
+        "role": "mock-up",
+        "width": 1280,
+        "height": 800,
+        "format": "png",
+        "sha256": "1143c4bfbb3c0466e332ea2a6f455620a8d0e9950621be0ab37c4794871693e6"
+      }
+    }
+  ]
+}

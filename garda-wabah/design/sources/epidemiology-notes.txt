@@ -1,0 +1,20 @@
+Garda Wabah - Catatan Prinsip Pengendalian Wabah & Epidemiologi Terapan
+Sumber Referensi Publik: Kerangka Surveilans & Respons KLB (Kemenkes RI, WHO IHR, CDC Field Epidemiology)
+
+1. Deteksi Dini & Kasus Asimtomatik (SEIR Surveilans):
+Penularan senyap oleh individu terinfeksi tanpa gejala (asimtomatik) mempercepat penyebaran antarwilayah sebelum lonjakan kasus kritis terlihat. Pengujian terarah (Rapid Test) pada hub transportasi dan wilayah berisiko mengungkap kasus tersembunyi agar intervensi dapat dilakukan lebih awal.
+
+2. Kesesuaian Jalur Transmisi & Intervensi Spesifik:
+Intervensi harus menargetkan jalur penularan patogen:
+- Patogen pernapasan/udara (Flu Mutan) ditekan oleh masker/APD dan penapisan (screening) bandara.
+- Patogen bawaan air & sanitasi (Kolera Hiper) kebal terhadap masker dan membutuhkan sterilisasi air bersih serta perbaikan sanitasi.
+- Patogen vektor (Demam Vektor) bergantung pada populasi nyamuk/tikus di wilayah tropis lembab dan hanya efektif ditekan melalui pengasapan (fogging) dan pembasmian sarang vektor.
+
+3. Persistensi Lingkungan & Reservoir Zoonosis:
+Patogen pembentuk spora (Spora Klandestin) bertahan di permukaan dan lingkungan meski pasien sembuh, sehingga memicu kebangkitan ulang tanpa dekontaminasi total. Patogen zoonosis dengan fatalitas tinggi membutuhkan kapasitas perawatan intensif (ICU), terapi antivirus dini, serta pembatasan mobilitas lokal.
+
+4. Tekanan Seleksi & Adaptasi Patogen Hibrida:
+Penggunaan berulang satu jenis intervensi tunggal terhadap patogen yang bermutasi cepat menciptakan tekanan seleksi yang menurunkan efektivitas strategi monoton tersebut. Kombinasi intervensi medis, lingkungan, dan pembatasan terukur mempertahankan efektivitas pengendalian.
+
+5. Keseimbangan Pembatasan Sosial, Ekonomi, dan Kepercayaan Publik:
+Lockdown memutus rantai transmisi fisik, tetapi menimbulkan kontraksi kas harian serta tekanan psikologis warga. Disinformasi (hoaks) mempercepat kepanikan global dan mengurangi kepatuhan jika tidak diimbangi edukasi publik dan stimulus ekonomi.

@@ -1,0 +1,46 @@
+{
+  "id": "garda-wabah",
+  "title": "Garda Wabah",
+  "subtitle": "Strategi Pengendalian Wabah Global",
+  "tagline": "Deteksi ancaman senyap, putus jalur transmisi, selamatkan dunia.",
+  "knowledgeGoal": "Mendiagnosis jalur transmisi patogen dan menyeimbangkan intervensi medis, lingkungan, perbatasan, serta kebijakan sosial agar krisis tidak kolaps.",
+  "domain": "Epidemiologi & Manajemen Krisis Wabah",
+  "genre": "tactical outbreak control strategy",
+  "minutes": 12,
+  "version": "0.1.0",
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "i18n": {
+    "locales": ["id"],
+    "default": "id",
+    "dir": "game/i18n"
+  },
+  "style": {
+    "source": "project",
+    "artBible": "design/art.md",
+    "palette": "design/palette.json",
+    "fonts": []
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "neon-vector",
+    "stylisation": "peta komando taktis berlatar gelap kontras tinggi dengan simpul radar berpendar",
+    "palette": ["#070D14", "#0E1824", "#22D3EE", "#22C55E", "#FACC15", "#F97316", "#EF4444"],
+    "camera": "top-down global command map",
+    "conceit": "konsol bio-surveilans taktis dengan aliran penularan antar-simpul"
+  },
+  "art": {
+    "line": "code",
+    "staging": {
+      "grounding": "not-applicable",
+      "reason": "Peta komando taktis top-down berfokus pada simpul wilayah dan rute transportasi tanpa karakter berpijak."
+    }
+  },
+  "life": {
+    "cast": "scene"
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  }
+}
