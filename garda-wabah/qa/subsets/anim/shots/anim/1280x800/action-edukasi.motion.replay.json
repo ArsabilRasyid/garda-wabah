@@ -1,0 +1,153 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "action-edukasi",
+    "seed": 1,
+    "prefix": [
+      "tab-sosial"
+    ],
+    "action": "aksi-edukasi"
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "action-edukasi",
+    "seed": 1,
+    "prefix": [
+      "tab-sosial"
+    ],
+    "action": "aksi-edukasi",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-edukasi.motion.replay.json",
+    "actionKey": [
+      "tahap-1-dasar",
+      "aksi-edukasi"
+    ],
+    "perf": {
+      "frames": 55,
+      "p95Ms": 18,
+      "maxGapMs": 18.399999998509884
+    },
+    "timingTrials": [
+      {
+        "frames": 55,
+        "p95Ms": 18,
+        "maxGapMs": 18.399999998509884
+      }
+    ],
+    "normal": [
+      {
+        "ms": 32,
+        "cue": 1103,
+        "motion": 1103,
+        "idleMotion": 101
+      },
+      {
+        "ms": 64,
+        "cue": 1149,
+        "motion": 499,
+        "idleMotion": 109
+      },
+      {
+        "ms": 96,
+        "cue": 1174,
+        "motion": 563,
+        "idleMotion": 112
+      },
+      {
+        "ms": 160,
+        "cue": 1250,
+        "motion": 935,
+        "idleMotion": 148
+      },
+      {
+        "ms": 224,
+        "cue": 1332,
+        "motion": 1067,
+        "idleMotion": 124
+      },
+      {
+        "ms": 304,
+        "cue": 1364,
+        "motion": 1218,
+        "idleMotion": 153
+      },
+      {
+        "ms": 600,
+        "cue": 1181,
+        "motion": 1078,
+        "idleMotion": 192
+      },
+      {
+        "ms": 1008,
+        "cue": 734,
+        "motion": 454,
+        "idleMotion": 265
+      }
+    ],
+    "reduced": [
+      {
+        "ms": 32,
+        "cue": 739,
+        "motion": 739,
+        "idleMotion": 0
+      },
+      {
+        "ms": 64,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 96,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 160,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 224,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 304,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 600,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 1008,
+        "cue": 739,
+        "motion": 0,
+        "idleMotion": 0
+      }
+    ],
+    "baseline": [
+      0,
+      0
+    ],
+    "minimum": 52,
+    "motionDensity": {
+      "idle": 1,
+      "action": 1
+    },
+    "reducedPeak": 0,
+    "problems": [],
+    "browserMs": 10765
+  }
+}

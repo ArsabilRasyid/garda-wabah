@@ -31,6 +31,7 @@
   const confirmPill = document.getElementById('confirm-pill');
   const alertBanner = document.getElementById('alert-banner');
   const regionSummary = document.getElementById('region-summary');
+  const regionSummaryText = document.getElementById('region-summary-text');
   const tabRow = document.getElementById('tab-row');
   const actionRow = document.getElementById('action-row');
   const tooltipCard = document.getElementById('tooltip-card');
@@ -43,6 +44,37 @@
   const endEradicated = document.getElementById('end-eradicated');
   const btnContinueEndless = document.getElementById('btn-continue-endless');
   const ceremony = document.getElementById('ceremony');
+  const readyScreen = document.getElementById('ready-screen');
+  const pauseModal = document.getElementById('pause-modal');
+  const btnStart = document.getElementById('btn-start');
+  const btnResume = document.getElementById('btn-resume');
+  const btnReset = document.getElementById('btn-reset');
+  const SEED = Number(params.get('seed')) || 1;
+
+  // Live map actors: the region markers are the painted subjects of this scene, so each
+  // one carries the last action that touched it and a revision the input witnesses can
+  // compare before and after a click.
+  const actorLife = new Map();
+  let actorRevision = 0;
+  function noteActorAction(action) {
+    const id = action?.id || '';
+    if (!id) return;
+    actorRevision += 1;
+    const touch = (regionId) => {
+      if (!regionId) return;
+      const prior = actorLife.get(regionId);
+      actorLife.set(regionId, { action: id, revision: Math.max(actorRevision, (prior?.revision || 0) + 1) });
+    };
+    const selected = K.S?.selectedId || K.S?.regions?.[0]?.id;
+    if (id.startsWith('pilih-')) {
+      touch(action?.at || id.slice(6));
+    } else if (id === 'tunggu') {
+      for (const region of K.S?.regions || []) touch(region.id);
+    } else {
+      // Actions and tab changes resolve against the selected region's console.
+      touch(selected);
+    }
+  }
 
   const COLORS = {
     aman: '#22C55E',
@@ -60,7 +92,58 @@
   let lastActionFeedback = null;
   let lastActionAt = 0;
   let currentMode = 'desktop';
+  let compactPhone = false;
   let safeBand = { top: 200, bottom: 600 };
+  let flow = 'ready';
+
+  // Custom run controls: ready -> playing <-> paused, ended -> playing.
+  // Nothing advances outside `playing`, and `data-ga-state` mirrors what the player sees.
+  function setFlow(next) {
+    if (next !== 'paused' && pauseModal.open) pauseModal.close();
+    flow = next;
+    document.documentElement.dataset.gaState = next;
+    readyScreen.hidden = next !== 'ready';
+    if (next === 'paused' && !pauseModal.open) pauseModal.showModal();
+    if (next === 'ready') btnStart.focus({ preventScroll: true });
+    layout();
+    // Leaving the pause dialog returns keyboard focus to its opener, now that the HUD is visible again.
+    if (next === 'playing') {
+      document.getElementById('pause')?.focus({ preventScroll: true });
+    }
+  }
+
+  // Keyboard focus must survive the per-step DOM rebuild, so the map stays reachable after a move.
+  function focusFirstAction() {
+    const target = hotspots.querySelector('[data-ga-action="pilih-nusantara"]') ||
+      hotspots.querySelector('[data-ga-action]');
+    target?.focus({ preventScroll: true });
+  }
+
+  function startRun() {
+    if (flow !== 'ready') return;
+    setFlow('playing');
+    // The tutorial strip is hidden on the ready screen; lay out again so the map rows start below it.
+    layout();
+    focusFirstAction();
+  }
+
+  function pauseRun() {
+    if (flow !== 'playing' || K.api.status() !== 'playing') return;
+    setFlow('paused');
+  }
+
+  function resumeRun() {
+    if (flow === 'paused') setFlow('playing');
+  }
+
+  let resettingFromGame = false;
+  function resetRun(toReady) {
+    resettingFromGame = true;
+    K.api.reset(SEED);
+    resettingFromGame = false;
+    setFlow(toReady ? 'ready' : 'playing');
+    if (!toReady) focusFirstAction();
+  }
 
   const WORLD = { w: 1600, h: 900 };
   const cam = { s: 1, ox: 0, oy: 0, W: 0, H: 0 };
@@ -74,6 +157,8 @@
     canvas.style.width = `${cam.W}px`;
     canvas.style.height = `${cam.H}px`;
     currentMode = cam.W < 640 ? 'phone' : cam.H < 500 ? 'landscape' : 'desktop';
+    compactPhone = currentMode === 'phone' && cam.H < 680;
+    document.documentElement.dataset.gaMode = currentMode;
     cam.s = Math.min(cam.W / WORLD.w, cam.H / WORLD.h);
     cam.ox = (cam.W - WORLD.w * cam.s) / 2;
     cam.oy = (cam.H - WORLD.h * cam.s) / 2;
@@ -81,14 +166,37 @@
   }
 
   function updateSafeBand() {
+    // On phones the wait control lives in the console so the top controls fit on one row,
+    // and the day clock rides beside the title so the meters fit on one row. Very short
+    // phones move the wait control up and retire the console header to give the map room.
+    const hudHome = document.querySelector('.top-controls');
+    const consoleTop = document.querySelector('.console-top');
+    const brandBox = document.querySelector('.brand-box');
+    const metersRow = document.querySelector('.meters-row');
+    compactPhone = currentMode === 'phone' && innerHeight < 680;
+    document.documentElement.dataset.gaCompact = compactPhone ? 'true' : 'false';
+    if (compactPhone) {
+      if (hudHome && hudActions.parentElement !== hudHome) hudHome.append(hudActions);
+    } else if (currentMode !== 'desktop') {
+      if (consoleTop && hudActions.parentElement !== consoleTop) consoleTop.prepend(hudActions);
+    } else if (hudHome && hudActions.parentElement !== hudHome) {
+      hudHome.append(hudActions);
+    }
+    if (currentMode === 'phone') {
+      if (brandBox && clockEl.parentElement !== brandBox) brandBox.append(clockEl);
+    } else if (metersRow && clockEl.parentElement !== metersRow) {
+      metersRow.prepend(clockEl);
+    }
     const hudRect = hudEl.getBoundingClientRect();
     statusStrip.style.top = `${Math.ceil(hudRect.bottom + 6)}px`;
     const stripRect = statusStrip.getBoundingClientRect();
     const consoleRect = consoleEl.getBoundingClientRect();
+    // The strip already sits below the HUD, so only a small node-radius gap is needed.
     const topEdge = Math.max(hudRect.bottom, stripRect.bottom);
+    const tight = currentMode === 'landscape';
     safeBand = {
-      top: Math.ceil(topEdge + 34),
-      bottom: Math.floor(consoleRect.top - 32),
+      top: Math.ceil(topEdge + (tight ? 26 : compactPhone ? 32 : currentMode === 'phone' ? 34 : 30)),
+      bottom: Math.floor(consoleRect.top - (tight ? 28 : compactPhone ? 40 : currentMode === 'phone' ? 34 : 26)),
     };
   }
 
@@ -96,8 +204,8 @@
     if (currentMode === 'phone') {
       const colW = (cam.W - 108) / 2;
       const topY = safeBand.top;
-      const botY = Math.max(topY + 180, safeBand.bottom);
-      const rowH = (botY - topY) / 3;
+      const span = Math.max(96, safeBand.bottom - topY);
+      const rowH = span / 3;
       return {
         x: 54 + r.px * colW,
         y: topY + r.py * rowH,
@@ -108,10 +216,10 @@
       const row = Math.floor(index / 6);
       const colW = (cam.W - 140) / 5;
       const topY = safeBand.top;
-      const botY = Math.max(topY + 60, safeBand.bottom);
+      const span = Math.max(52, safeBand.bottom - topY);
       return {
         x: 70 + col * colW,
-        y: topY + row * (botY - topY),
+        y: topY + row * span,
       };
     }
     const rawX = cam.ox + r.x * cam.s;
@@ -192,6 +300,21 @@
       g.restore();
 
       const activeFlow = !rt.closed && !ra.lockdown && !rb.lockdown && (ra.asimtomatik + ra.kritis + rb.asimtomatik + rb.kritis > 0);
+      // A dashed current keeps running along every open route, so the network reads as alive
+      // between turns instead of freezing on the last frame.
+      if (!rt.closed && !reducedMotion.matches) {
+        g.save();
+        g.strokeStyle = COLORS[rt.mode];
+        g.globalAlpha = 0.34;
+        g.lineWidth = rt.mode === 'udara' ? 2.6 : 2;
+        g.setLineDash([5, 11]);
+        g.lineDashOffset = -((now / 62 + idx * 7) % 16);
+        g.beginPath();
+        g.moveTo(a.x, a.y);
+        g.quadraticCurveTo(mx, my, b.x, b.y);
+        g.stroke();
+        g.restore();
+      }
       if (activeFlow && !reducedMotion.matches) {
         const tVal = ((now / 2400 + idx * 0.17) % 1);
         const u = 1 - tVal;
@@ -204,12 +327,53 @@
       }
     }
 
-    for (const r of S.regions) {
+    // A slow radar sweep keeps the map alive between turns: the tactical picture is
+    // continuously being re-read instead of freezing on the last frame.
+    if (!reducedMotion.matches) {
+      const cx = cam.W * 0.5;
+      const cy = cam.H * 0.44;
+      const radius = Math.hypot(cam.W, cam.H);
+      const angle = (now / 20000) * Math.PI * 2;
+      const span = 0.17;
+      const beam = g.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      beam.addColorStop(0, 'rgba(34, 211, 238, 0.11)');
+      beam.addColorStop(0.55, 'rgba(34, 211, 238, 0.07)');
+      beam.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      g.save();
+      g.fillStyle = beam;
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.arc(cx, cy, radius, angle - span, angle);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = 'rgba(103, 232, 249, 0.20)';
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.lineTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+      g.stroke();
+      g.restore();
+    }
+
+    for (let ri = 0; ri < S.regions.length; ri++) {
+      const r = S.regions[ri];
       const p = posMap.get(r.id);
       const color = COLORS[r.statusColor] || COLORS.aman;
       const isSelected = r.id === S.selectedId;
       const pulse = reducedMotion.matches ? 0 : Math.sin(now / 380 + p.x) * 3;
       const baseRadius = r.statusColor === 'aman' ? 15 : 21 + pulse;
+
+      // An expanding ring marks every region with live infection at a glance.
+      if (!reducedMotion.matches && r.asimtomatik + r.kritis > 0) {
+        const ring = ((now / 2800 + ri * 0.23) % 1);
+        g.strokeStyle = color;
+        g.globalAlpha = 0.45 * (1 - ring);
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(p.x, p.y, baseRadius + 5 + ring * 24, 0, Math.PI * 2);
+        g.stroke();
+        g.globalAlpha = 1;
+      }
 
       g.fillStyle = color;
       g.globalAlpha = 0.18;
@@ -318,25 +482,35 @@
   function layout() {
     const S = K.S;
     if (!S) return;
+    // Remember keyboard focus before the action DOM is rebuilt so it is not dropped on the floor.
+    const active = document.activeElement;
+    const refocus = active && active !== document.body && active.dataset?.gaAction &&
+      active.matches(':focus-visible') ? active.dataset.gaAction : null;
     const st = K.api.status();
+    if (st !== 'playing' && flow !== 'ended' && flow !== 'ready') {
+      flow = 'ended';
+      document.documentElement.dataset.gaState = 'ended';
+      if (pauseModal.open) pauseModal.close();
+    }
 
     clockEl.textContent = t('hud.day', { day: S.day, tier: S.phaseTier === 1 ? 'I' : S.phaseTier === 2 ? 'II' : 'III' });
     goalEl.textContent = S.userActed ? t('goal.next') : t('goal.start');
-    goalEl.hidden = st !== 'playing';
+    goalEl.hidden = flow === 'ended';
 
     valPanic.textContent = `${Math.round(S.panic)}%`;
-    meterPanic.dataset.gaLevel = S.panic >= 80 ? 'danger' : 'ok';
-    warnPanic.hidden = S.panic < 80;
+    meterPanic.dataset.gaLevel = S.panic >= 70 ? 'danger' : 'ok';
+    warnPanic.hidden = S.panic < 70;
 
+    // The cash warning has to precede any fatal purchase (the priciest action is 75 M).
     valCash.textContent = `${Math.round(S.cash)} M`;
-    meterCash.dataset.gaLevel = S.cash < 60 ? 'danger' : 'ok';
-    warnCash.hidden = S.cash >= 60;
+    meterCash.dataset.gaLevel = S.cash <= 100 ? 'danger' : 'ok';
+    warnCash.hidden = S.cash > 100;
 
     valAlive.textContent = `${Math.round(S.alivePopRatio * 100)}%`;
     meterAlive.dataset.gaLevel = S.alivePopRatio <= 0.45 ? 'danger' : 'ok';
     warnAlive.hidden = S.alivePopRatio > 0.45;
 
-    if (!S.tutorialSkipped && st === 'playing') {
+    if (!S.tutorialSkipped && flow === 'playing') {
       tutText.textContent = t(`tutorial.step${S.tutorialStep}`);
       tutBar.hidden = false;
     } else {
@@ -344,7 +518,7 @@
     }
 
     const sel = S.regions.find((r) => r.id === S.selectedId) || S.regions[0];
-    if (S.userActed && S.lastUserAction && st === 'playing') {
+    if (S.userActed && S.lastUserAction && flow === 'playing') {
       confirmPill.dataset.gaConfirmed = S.lastUserAction;
       confirmPill.textContent = `Fokus: ${sel.name}`;
       confirmPill.hidden = false;
@@ -353,7 +527,7 @@
       confirmPill.hidden = true;
     }
 
-    if (S.alerts.length && st === 'playing') {
+    if (S.alerts.length && flow === 'playing') {
       alertBanner.textContent = S.alerts[0].text;
       alertBanner.hidden = false;
     } else {
@@ -376,8 +550,7 @@
       ? (window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === sel.pathogen)?.name ?? sel.pathogen)
       : (sel.asimtomatik + sel.kritis > 0 ? 'Belum Teridentifikasi' : 'Nihil');
     const asymText = sel.tested ? `${sel.asimtomatik}` : '??? (Tes Cepat)';
-    regionSummary.textContent = `${sel.name} (${t(`cat.${sel.category}`)}) · ${t(`status.${sel.statusColor}`)} · Patogen: ${patName} · Sehat: ${sel.sehat} | Tanpa Gejala: ${asymText} | Kritis: ${sel.kritis} | Imun: ${sel.imun}`;
-
+    regionSummaryText.textContent = `${sel.name} (${t(`cat.${sel.category}`)}) · ${t(`status.${sel.statusColor}`)} · Patogen: ${patName} · Sehat: ${sel.sehat} | Tanpa Gejala: ${asymText} | Kritis: ${sel.kritis} | Imun: ${sel.imun}`;
     tabRow.innerHTML = '';
     for (const tabKey of window.GAME_RULES.TABS) {
       const tb = document.createElement('button');
@@ -386,10 +559,22 @@
       tb.setAttribute('role', 'tab');
       tb.setAttribute('aria-selected', String(S.activeTab === tabKey));
       if (S.activeTab !== tabKey) tb.setAttribute('data-ga-action', `tab-${tabKey}`);
-      tb.textContent = t(`tab.${tabKey}`);
+      // Small screens give each tab one compact line, so use the short names.
+      const tabKeyName = compactPhone ? `tab.tiny.${tabKey}`
+        : currentMode === 'desktop' ? `tab.${tabKey}` : `tab.short.${tabKey}`;
+      tb.textContent = t(tabKeyName);
+      const tabPreview = document.createElement('span');
+      tabPreview.className = 'tab-meta';
+      tabPreview.dataset.gaPreview = '';
+      tabPreview.dataset.gaImpact = 'low';
+      const tabCount = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === tabKey).length;
+      tabPreview.textContent = currentMode === 'desktop' ? `${tabCount} aksi` : `${tabCount}`;
+      tb.append(tabPreview);
       tabRow.append(tb);
     }
 
+    // A tooltip belongs to the button under the pointer or focus; rebuilding the row makes it stale.
+    showTooltip(null);
     actionRow.innerHTML = '';
     const tabActs = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === S.activeTab);
     for (const act of tabActs) {
@@ -416,15 +601,22 @@
       cashDelta.dataset.gaValue = String(netCash);
       cashDelta.textContent = `Kas ${netCash >= 0 ? '+' : ''}${netCash}`;
       preview.append(cashDelta);
-      if (act.panicDelta) {
-        const pDelta = document.createElement('span');
-        pDelta.dataset.gaDelta = 'panic';
-        pDelta.dataset.gaValue = String(act.panicDelta);
-        pDelta.textContent = ` · Panik ${act.panicDelta > 0 ? '+' : ''}${act.panicDelta}`;
-        preview.append(pDelta);
+      if (act.panicDelta || (act.id === 'aksi-edukasi' && S.hoaxActive)) {
+        const rawPanic = (act.panicDelta || 0) + (act.id === 'aksi-edukasi' && S.hoaxActive ? -8 : 0);
+        const panicDelta = Math.round((Math.max(0, Math.min(100, S.panic + rawPanic)) - S.panic) * 10) / 10;
+        if (panicDelta !== 0) {
+          const pDelta = document.createElement('span');
+          pDelta.dataset.gaDelta = 'panic';
+          pDelta.dataset.gaValue = String(panicDelta);
+          pDelta.textContent = ` · Panik ${panicDelta > 0 ? '+' : ''}${panicDelta}`;
+          preview.append(pDelta);
+        }
       }
       btn.append(title, preview);
-      btn.addEventListener('mouseenter', () => showTooltip(act));
+      // Hover is meaningless on a touch screen; focus still opens the card when the player taps.
+      if (matchMedia('(hover: hover)').matches && navigator.maxTouchPoints === 0) {
+        btn.addEventListener('mouseenter', () => showTooltip(act));
+      }
       btn.addEventListener('focus', () => showTooltip(act));
       btn.addEventListener('mouseleave', () => showTooltip(null));
       btn.addEventListener('blur', () => showTooltip(null));
@@ -453,36 +645,64 @@
         width: `${size}px`,
         height: `${size}px`,
       });
+      const lbl = document.createElement('span');
+      lbl.className = 'node-label';
+      lbl.dataset.gaPreview = '';
+      lbl.dataset.gaImpact = r.statusColor === 'aman' ? 'low' : r.statusColor === 'waspada' ? 'medium' : 'high';
+      const nameLine = document.createElement('span');
+      // Phone columns are only ~140px apart; the short name keeps the label on one line and
+      // inside its own row, while desktop and landscape keep the full region name.
+      nameLine.textContent = currentMode === 'phone' ? t(`region.short.${r.id}`) : r.name;
+      const statusLine = document.createElement('span');
+      statusLine.className = 'node-status';
+      statusLine.textContent = t(`status.${r.statusColor}`);
+      lbl.append(nameLine, statusLine);
       if (!S.userActed && actionId === 'pilih-nusantara') {
         const prompt = document.createElement('span');
         prompt.className = 'prompt-pill';
         prompt.dataset.gaPrompt = actionId;
-        prompt.textContent = 'Klik wilayah ini';
-        b.append(prompt);
+        prompt.textContent = 'Klik di sini';
+        // On phones the cue sits inside its label so it cannot cover the row above.
+        (currentMode === 'phone' ? lbl : b).append(prompt);
       }
-      const preview = document.createElement('span');
-      preview.dataset.gaPreview = '';
-      preview.dataset.gaImpact = 'low';
-      preview.textContent = t(`status.${r.statusColor}`);
-      const lbl = document.createElement('span');
-      lbl.className = 'node-label';
-      lbl.textContent = r.name;
-      b.append(preview, lbl);
+      b.append(lbl);
       hotspots.append(b);
     }
 
-    if (st === 'playing') {
+    // Edge columns would push their region label past the viewport and hide the
+    // consequence preview, so nudge each label back inside the screen.
+    const baseShift = currentMode === 'landscape' ? 6 : currentMode === 'phone' ? 14 : 10;
+    for (const lbl of hotspots.querySelectorAll('.node-label')) {
+      lbl.style.transform = '';
+      const r = lbl.getBoundingClientRect();
+      const pad = 4;
+      let dx = 0, dy = 0;
+      if (r.left < pad) dx = pad - r.left;
+      else if (r.right > cam.W - pad) dx = cam.W - pad - r.right;
+      if (r.top < pad) dy = pad - r.top;
+      else if (r.bottom > cam.H - pad) dy = cam.H - pad - r.bottom;
+      if (dx || dy) lbl.style.transform = `translate(${Math.round(dx)}px, ${Math.round(baseShift + dy)}px)`;
+    }
+
+    if (refocus && flow !== 'ended' && active && !document.contains(active)) {
+      const next = hotspots.querySelector(`[data-ga-action="${refocus}"]`) ||
+        actionRow.querySelector(`[data-ga-action="${refocus}"]`) ||
+        hotspots.querySelector('[data-ga-action]');
+      next?.focus({ preventScroll: true });
+    }
+
+    if (flow !== 'ended') {
       endScreen.hidden = true;
-      delete resultEl.dataset.gaCause;
+      delete endCause.dataset.gaCause;
     } else {
       endScreen.hidden = false;
       resultEl.textContent = t(`ending.${st}`);
       if (st === 'lost') {
         const causeKey = S.lossReason || (S.panic >= 100 ? 'panic' : S.cash < 0 ? 'cash' : 'alive');
-        resultEl.dataset.gaCause = causeKey === 'panic' ? 'panic' : causeKey === 'cash' ? 'cash' : 'alivePopRatio';
+        endCause.dataset.gaCause = causeKey === 'panic' ? 'panic' : causeKey === 'cash' ? 'cash' : 'alivePopRatio';
         endCause.textContent = t(`cause.${causeKey}`);
       } else {
-        delete resultEl.dataset.gaCause;
+        delete endCause.dataset.gaCause;
         endCause.textContent = t('cause.victory');
       }
       const bestKey = 'garda-wabah-best-days';
@@ -511,6 +731,42 @@
     if (act) act.setAttribute('aria-pressed', 'true');
   });
 
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    // A native <dialog> is modal but does not cycle Tab itself; keep focus inside the pause panel.
+    if (e.key === 'Tab' && pauseModal.open) {
+      const items = [...pauseModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.disabled && el.getClientRects().length);
+      if (items.length) {
+        const first = items[0], last = items[items.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !pauseModal.contains(active))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !pauseModal.contains(active))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (flow === 'playing') { e.preventDefault(); pauseRun(); }
+      else if (flow === 'paused') { e.preventDefault(); resumeRun(); }
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && flow === 'ready' &&
+        !e.target.closest('button, a, input, select, textarea')) {
+      e.preventDefault();
+      startRun();
+      return;
+    }
+    if (e.key.toLowerCase() === 'r' && (flow === 'paused' || flow === 'ended')) {
+      e.preventDefault();
+      resetRun(true);
+    }
+  });
+
   document.body.addEventListener('click', (e) => {
     const spd = e.target.closest('.spd-btn');
     if (spd) {
@@ -531,16 +787,32 @@
       guideModal.hidden = true;
       return;
     }
+    if (e.target.closest('#btn-start')) {
+      startRun();
+      return;
+    }
+    if (e.target.closest('#pause')) {
+      pauseRun();
+      return;
+    }
+    if (e.target.closest('#btn-resume')) {
+      resumeRun();
+      return;
+    }
+    if (e.target.closest('#btn-reset')) {
+      resetRun(true);
+      return;
+    }
     if (e.target.closest('#btn-continue-endless')) {
       if (K.S) {
         K.S.endlessMode = true;
         endScreen.hidden = true;
-        layout();
+        setFlow('playing');
       }
       return;
     }
     if (e.target.closest('[data-ga-restart]')) {
-      K.api.reset(Number(params.get('seed')) || 1);
+      resetRun(false);
       return;
     }
     const actEl = e.target.closest('[data-ga-action]');
@@ -552,8 +824,26 @@
 
   K.on((ev, action) => {
     lastTickAt = performance.now();
+    // An external reset (harness, agent, or the toolbar) must show the start screen again,
+    // otherwise a finished run keeps the old result on top of a fresh state.
+    if (ev === 'reset' && !resettingFromGame) {
+      actorLife.clear();
+      actorRevision = 0;
+      // A fresh run from the harness, agent or toolbar is a playable board, not a title card:
+      // the HUD, hotspots and console must be ready for the next trusted input.
+      setFlow('playing');
+      return;
+    }
+    if (ev === 'restore') {
+      // Snapshots can come from any beat of a run (harness, agents, replay). Show the screen that
+      // belongs to the restored status instead of leaving the previous end or ready overlay up.
+      setFlow(K.api.status() === 'playing' ? 'playing' : 'ended');
+      return;
+    }
+    if (ev === 'step' && flow === 'ready') setFlow('playing');
     if (ev === 'step' && K.S) {
       K.S.lastAction = action?.id;
+      noteActorAction(action);
       lastActionFeedback = action?.at || K.S.selectedId;
       lastActionAt = performance.now();
       for (const e of K.S.events || []) {
@@ -571,7 +861,7 @@
   function frame(now) {
     drawWorld(now);
     const interval = SPEED_MS[simSpeed] || 0;
-    if (!FAST && interval > 0 && K.S?.userActed && document.documentElement.dataset.gaState === 'playing' && K.api.status() === 'playing' && guideModal.hidden) {
+    if (!FAST && interval > 0 && flow === 'playing' && K.S?.userActed && K.api.status() === 'playing' && guideModal.hidden) {
       if (!lastTickAt) lastTickAt = now;
       if (now - lastTickAt >= interval) {
         lastTickAt = now;
@@ -584,10 +874,38 @@
   }
 
   addEventListener('resize', () => { resize(); layout(); });
+  pauseModal.addEventListener('cancel', (e) => { e.preventDefault(); resumeRun(); });
   resize();
-  K.api.reset(Number(params.get('seed')) || 1);
+  K.api.reset(SEED);
   window.__GA__ = K.api;
   window.__GA_ART_STAGE__ = () => ({ scene: 'garda-wabah-map', subjects: [] });
+  // The painted subjects of this map are its region markers. Publishing them lets the staging
+  // probe check that no panel, bubble or label ever covers the marker a player is aiming at.
+  window.__GA_LIFE__ = () => {
+    const S = K.S;
+    if (!S) return { version: 1, actors: [] };
+    const box = document.getElementById('world').getBoundingClientRect();
+    const height = currentMode === 'phone' ? 26 : 32;
+    return {
+      version: 1,
+      actors: S.regions.map((r, i) => {
+        const p = regionPos(r, i);
+        const life = actorLife.get(r.id);
+        return {
+          id: `wilayah-${r.id}`,
+          x: p.x - box.x,
+          y: p.y - height / 2 - box.y,
+          height,
+          action: life?.action ?? '',
+          revision: life?.revision ?? 0,
+          state: r.statusColor,
+        };
+      }),
+    };
+  };
+  flow = 'ready';
+  document.documentElement.dataset.gaState = 'ready';
+  readyScreen.hidden = false;
   layout();
   requestAnimationFrame(frame);
 })();

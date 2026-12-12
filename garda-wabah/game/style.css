@@ -1,19 +1,27 @@
 :root {
+  /* Project tokens: design/palette.json is the single source for these values. */
   --bg: #070D14;
   --surface: #0E1824;
   --surface-glass: rgba(10, 20, 32, 0.45);
   --ink: #E6F1FA;
-  --muted: #A9BDD2;
+  --muted: #8FA6BE;
   --accent: #22D3EE;
   --safe: #22C55E;
   --warn: #FACC15;
   --outbreak: #F97316;
   --danger: #EF4444;
   --money: #38BDF8;
-  --border: #25405E;
-  --fs-base: clamp(14px, 1vw, 18px);
-  --fs-small: clamp(13px, 0.95vw, 18px);
-  --fs-title: clamp(18px, 1.5vw, 24px);
+  --immune: #34D399;
+  --border: #1F344D;
+  --project-font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --project-mono: "JetBrains Mono", "Consolas", monospace;
+  --project-body: 18px;
+  /* Surfaces the kernel paints for its run-history panel; keep them part of the map. */
+  --ga-surface: rgba(9, 17, 28, 0.5);
+  --ga-ink: #E6F1FA;
+  --fs-base: clamp(16px, 1vw, 18px);
+  --fs-small: clamp(16px, 0.95vw, 18px);
+  --fs-title: clamp(20px, 1.5vw, 24px);
 }
 
 @media (min-width: 1600px) {
@@ -34,7 +42,7 @@ html, body {
   overflow: hidden;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--project-font);
   font-size: var(--fs-base);
   line-height: 1.3;
 }
@@ -190,19 +198,26 @@ button:focus-visible {
 }
 
 .tutorial-bar {
-  background: #0E2338;
+  background: rgba(14, 35, 56, 0.46);
   border: 1px solid var(--accent);
   color: var(--ink);
 }
 
 .confirm-pill {
-  background: #0D2B22;
+  background: rgba(13, 43, 34, 0.46);
   border: 1px solid var(--safe);
   color: #DCFCE7;
 }
 
+#region-summary .confirm-pill {
+  display: inline-block;
+  padding: 0 6px;
+  margin-inline-end: 6px;
+  white-space: nowrap;
+}
+
 .alert-banner {
-  background: #331418;
+  background: rgba(51, 20, 24, 0.46);
   border: 1px solid var(--danger);
   color: #FEE2E2;
   margin-inline-start: auto;
@@ -224,7 +239,7 @@ button:focus-visible {
 }
 
 .hotspot .node-label {
-  background: rgba(11, 21, 34, 0.9);
+  background: rgba(11, 21, 34, 0.46);
   border: 1px solid var(--border);
   border-radius: 5px;
   padding: 1px 6px;
@@ -232,6 +247,18 @@ button:focus-visible {
   font-weight: 600;
   white-space: nowrap;
   transform: translateY(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  /* Labels are annotations, not targets: they must never intercept a tap. */
+  pointer-events: none;
+}
+
+.hotspot .node-status {
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .hotspot.selected .node-label {
@@ -239,26 +266,7 @@ button:focus-visible {
   color: #67E8F9;
 }
 
-.hotspot [data-ga-preview] {
-  position: absolute;
-  top: -18px;
-  background: #0B1522;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0 5px;
-  font-size: var(--fs-small);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hotspot:is(:hover, :focus-visible, .selected) [data-ga-preview] {
-  opacity: 1;
-}
-
 .prompt-pill {
-  position: absolute;
-  top: -42px;
   background: #164E63;
   color: #ECFEFF;
   border: 1px solid var(--accent);
@@ -269,10 +277,22 @@ button:focus-visible {
   pointer-events: none;
 }
 
+/* The action prompt sits inside its button so it never covers the region summary. */
+.act-btn .prompt-pill {
+  position: static;
+  align-self: flex-start;
+  margin-bottom: 2px;
+}
+
+.hotspot .prompt-pill {
+  position: absolute;
+  top: -42px;
+}
+
 .bubble {
   position: absolute;
   transform: translate(-50%, -100%);
-  background: #0B1522;
+  background: rgba(11, 21, 34, 0.48);
   border: 1px solid var(--accent);
   color: var(--ink);
   padding: 4px 10px;
@@ -302,7 +322,7 @@ button:focus-visible {
 }
 
 .region-summary {
-  background: rgba(11, 21, 34, 0.88);
+  background: rgba(11, 21, 34, 0.46);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 6px 12px;
@@ -338,13 +358,14 @@ button:focus-visible {
   bottom: 145px;
   left: 14px;
   max-width: min(440px, 92vw);
-  background: #0B1522;
+  background: rgba(9, 17, 28, 0.5);
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 10px 14px;
   font-size: var(--fs-small);
   z-index: 30;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
 }
 
 .tooltip-card p { margin: 3px 0; }
@@ -352,21 +373,69 @@ button:focus-visible {
 .tt-cost { color: #7DD3FC; }
 .tt-side { color: #FDE047; }
 
-.guide-modal, .end-screen {
+.guide-modal, .end-screen, .run-overlay {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(5, 10, 16, 0.88);
+  background: rgba(5, 10, 16, 0.5);
   display: grid;
   place-items: center;
   padding: 16px;
+}
+
+/* The start screen is a scrim over the live map: the world stays readable behind the card. */
+.run-overlay { z-index: 45; background: rgba(5, 10, 16, 0.46); }
+
+.ready-card {
+  width: min(560px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  background: rgba(9, 17, 28, 0.48);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.ready-card h2 { margin: 0 0 2px; color: var(--accent); font-size: var(--fs-title); }
+.ready-sub { margin: 0 0 10px; color: var(--muted); }
+.ready-goal { margin: 0 0 12px; }
+.ready-rules { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 10px; }
+.ready-rules strong { color: #67E8F9; }
+
+.pause-modal {
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: rgba(9, 17, 28, 0.5);
+  color: var(--ink);
+  padding: 20px;
+  width: min(460px, 92vw);
+}
+.pause-modal::backdrop { background: rgba(5, 10, 16, 0.72); }
+.pause-modal h2 { margin: 0 0 8px; color: var(--accent); }
+
+.tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.tab-meta { font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+
+/* Only the playing state exposes interactive targets; the overlays replace them. */
+html[data-ga-state="ready"] #hud,
+html[data-ga-state="ready"] #status-strip,
+html[data-ga-state="ready"] #console,
+html[data-ga-state="ready"] #hotspots,
+html[data-ga-state="paused"] #hud,
+html[data-ga-state="paused"] #console,
+html[data-ga-state="paused"] #hotspots,
+html[data-ga-state="ended"] #hud,
+html[data-ga-state="ended"] #status-strip,
+html[data-ga-state="ended"] #console,
+html[data-ga-state="ended"] #hotspots {
+  visibility: hidden;
 }
 
 .guide-modal {
   color: var(--ink);
   border: 1px solid var(--accent);
   border-radius: 12px;
-  background: #0B1522;
+  background: rgba(9, 17, 28, 0.5);
   width: min(760px, 94vw);
   max-height: 86dvh;
   overflow: auto;
@@ -385,7 +454,7 @@ button:focus-visible {
   width: min(640px, 95vw);
   max-height: 90dvh;
   overflow: auto;
-  background: #0B1522;
+  background: rgba(9, 17, 28, 0.48);
   border: 1px solid var(--accent);
   border-radius: 12px;
   padding: 20px;
@@ -402,14 +471,14 @@ button:focus-visible {
 }
 
 .stat-box {
-  background: #102033;
+  background: rgba(16, 32, 51, 0.44);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 10px;
 }
 
 .chart-wrap {
-  background: #070D14;
+  background: rgba(7, 13, 20, 0.46);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px;
@@ -427,17 +496,9 @@ button:focus-visible {
 }
 
 .ga-toast {
-  position: fixed;
-  left: 50%;
-  top: 42%;
-  transform: translate(-50%, -50%) scale(0);
-  background: #0B1522;
-  border: 1px solid var(--accent);
-  color: var(--ink);
-  padding: 8px 16px;
-  border-radius: 8px;
-  pointer-events: none;
-  z-index: 40;
+  /* Alerts and eradications already appear in the status strip; a floating stamp sat on top of
+     map labels and made them unreadable, so the strip is the only announcement surface. */
+  display: none;
 }
 
 .ga-toast.go {
@@ -451,19 +512,123 @@ button:focus-visible {
 }
 
 @media (max-width: 720px) {
-  .band.top { padding: 4px 8px; gap: 4px; }
+  .band.top { padding: 3px 8px; gap: 3px 6px; }
+  .brand-box { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; flex: 1 1 100%; }
+  .brand-box h1 { font-size: 20px; }
   .brand-box .sub { display: none; }
-  .goal-line { font-size: 12px; max-width: 100%; }
-  .meter-chip { padding: 3px 6px; font-size: 12px; }
-  .spd-btn, .ctrl-btn { min-height: 44px; padding: 4px 8px; font-size: 12px; }
+  /* The day clock rides with the title on phones so the three meters share one row. */
+  .brand-box #clock { padding: 1px 6px; font-size: 16px; }
+  .goal-line {
+    font-size: 16px; margin: 0; max-width: 100%; flex: 1 1 100%;
+    white-space: normal; overflow: visible; text-overflow: clip;
+  }
+  .meters-row { flex: 1 1 auto; flex-wrap: wrap; gap: 4px; }
+  .meter-chip { padding: 2px 5px; font-size: 16px; gap: 3px; }
+  .top-controls { flex: 1 1 auto; flex-wrap: wrap; gap: 4px; }
+  .spd-btn, .ctrl-btn { min-height: 44px; padding: 2px 6px; font-size: 16px; }
+  .spd-btn { min-width: 44px; }
+  #pause { font-size: 0; }
+  #pause::before { content: '\2630'; font-size: 16px; }
   #status-strip { inset-inline: 8px; gap: 4px; }
-  .tutorial-bar, .alert-banner, .confirm-pill { font-size: 12px; padding: 3px 8px; }
-  .skip-btn { min-height: 36px; padding: 2px 8px; font-size: 12px; }
-  .band.bottom { padding: 5px 8px 6px; gap: 5px; }
-  .region-summary { font-size: 12px; padding: 4px 8px; }
-  .tab-btn, .act-btn { padding: 4px 8px; min-width: 44px; font-size: 12px; }
-  .act-btn { flex: 1 1 45%; }
-  .hotspot .node-label { font-size: 11px; padding: 1px 4px; transform: translateY(14px); }
+  .tutorial-bar, .alert-banner, .confirm-pill { font-size: 16px; padding: 3px 8px; max-width: 100%; }
+  /* One strip row on phones: the tutorial speaks first, then alerts take over. */
+  #tutorial-bar:not([hidden]) ~ #alert-banner { display: none; }
+  .alert-banner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skip-btn { min-height: 44px; padding: 2px 6px; font-size: 16px; }
+  .band.bottom { padding: 4px 8px 6px; gap: 6px; }
+  .console-top { gap: 6px; }
+  .region-summary {
+    flex: 0 1 auto; min-width: 0;
+    font-size: 16px; padding: 0; border: 0; background: none;
+  }
+  #region-summary-text { display: none; }
+  #tutorial-text {
+    display: block; overflow: visible; line-height: 1.25;
+  }
+  /* Phone rows are only ~52px apart. Keep the label under two short lines so it always
+     hangs below the node dot instead of folding back up over it, and let the state colour
+     carry the status word. */
+  .hotspot .node-label { white-space: nowrap; text-align: center; }
+  .hotspot .node-status { display: none; }
+  .hotspot .node-label .prompt-pill {
+    position: static; margin-top: 1px; font-size: 14px; line-height: 1.1; padding: 0 4px;
+    white-space: nowrap;
+  }
+  .hotspot .node-label .prompt-pill::before { content: none; }
+  .tab-btn, .act-btn { padding: 3px 8px; min-width: 44px; font-size: 16px; }
+  /* Four short tabs plus their count hold one row on a phone. */
+  .tab-row { flex-wrap: nowrap; gap: 6px; }
+  .tab-btn { flex: 1 1 0; min-width: 0; padding: 3px 4px; gap: 4px; }
+  .tab-meta { font-size: 16px; }
+  .act-btn { flex: 1 1 45%; min-width: 150px; }
+  .action-row { gap: 6px; }
+  .hotspot .node-label { font-size: 16px; padding: 1px 4px; transform: translateY(14px); }
+}
+
+/* Very short phones: the HUD folds to three slim rows, the wait control joins the speed
+   row, and the console header retires so the 12-node map keeps a readable band. */
+@media (max-width: 420px) and (max-height: 680px) {
+  .band.top { padding: 3px 6px; gap: 2px 4px; }
+  .brand-box { flex: 1 1 100%; gap: 0 6px; }
+  .brand-box h1 { font-size: 19px; }
+  #goal { display: none; }
+  .meters-row { flex-wrap: nowrap; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+  .meters-row::-webkit-scrollbar { display: none; }
+  .meter-chip { flex: 0 0 auto; padding: 2px 4px; gap: 3px; }
+  .top-controls { flex-wrap: nowrap; gap: 4px; }
+  [data-speed="pause"] { display: none; }
+  #btn-guide { font-size: 0; padding: 2px 6px; }
+  #btn-guide::before { content: '?'; font-size: 17px; }
+  .console-top { padding: 0; gap: 0; min-height: 0; }
+  #region-summary { display: none; }
+  .band.bottom { padding: 3px 6px 4px; gap: 5px; }
+  .tab-row { width: 100%; min-width: 0; gap: 4px; }
+  .tab-btn { flex: 1 1 0; min-width: 0; padding: 2px 2px; gap: 2px; }
+  .tab-meta { display: none; }
+  .action-row { gap: 4px; }
+  .act-btn { flex: 1 1 calc(50% - 2px); min-width: 0; padding: 2px 6px; }
+  .act-btn .act-meta { display: none; }
+  #status-strip { inset-inline: 6px; }
+  .tutorial-bar { padding: 2px 6px; }
+  .skip-btn { min-height: 40px; padding: 2px 6px; }
+  .hotspot .node-label { padding: 0 3px; }
+}
+
+/* Phone turned sideways: the same touch rules, but the whole HUD has to fit in 390px. */
+@media (max-height: 500px) and (min-width: 640px) {
+  .band.top { padding: 3px 8px; gap: 4px 10px; }
+  .brand-box { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 8px; flex: 1 1 100%; min-width: 0; }
+  .brand-box h1 { font-size: 18px; white-space: nowrap; }
+  .brand-box .sub { display: none; }
+  .goal-line {
+    font-size: 16px; margin: 0; flex: 1 1 auto; min-width: 0; max-width: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .meters-row { flex-wrap: nowrap; gap: 4px; }
+  .meter-chip { padding: 2px 6px; font-size: 16px; gap: 4px; }
+  .top-controls { flex-wrap: nowrap; gap: 4px; }
+  .spd-btn, .ctrl-btn { min-height: 44px; padding: 2px 5px; font-size: 16px; }
+  .spd-btn { min-width: 44px; }
+  #pause { font-size: 0; }
+  #pause::before { content: '\2630'; font-size: 16px; }
+  #status-strip { inset-inline: 8px; gap: 4px; }
+  .tutorial-bar, .alert-banner, .confirm-pill { font-size: 16px; padding: 2px 8px; max-width: 100%; }
+  #tutorial-bar:not([hidden]) ~ #alert-banner { display: none; }
+  .alert-banner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skip-btn { min-height: 44px; padding: 2px 8px; font-size: 16px; }
+  #tutorial-text {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1;
+    overflow: hidden; line-height: 1.3;
+  }
+  .band.bottom { padding: 4px 8px 6px; gap: 8px; }
+  .console-top { gap: 8px; flex-wrap: nowrap; }
+  /* Four tab labels plus the wait control fill this row; the focus summary stays in portrait. */
+  #region-summary { display: none; }
+  .tab-row, .action-row { flex-wrap: nowrap; gap: 8px; }
+  .tab-btn, .act-btn { padding: 4px 8px; font-size: 16px; white-space: nowrap; flex: 0 1 auto; min-width: 0; }
+  .act-btn .act-meta { white-space: nowrap; }
+  .hotspot .node-label { font-size: 16px; padding: 1px 4px; transform: translateY(6px); }
+  .hotspot .node-status { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

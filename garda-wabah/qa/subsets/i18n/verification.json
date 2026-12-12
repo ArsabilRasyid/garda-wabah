@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T05:13:49.573Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "i18n": {
+      "status": "PASS",
+      "summary": "id replay the same runs across supported viewports",
+      "details": {
+        "problems": [],
+        "translationProblems": [],
+        "replayProblems": [],
+        "samples": {
+          "1001/informed/desktop/id": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-desktop-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-desktop-id-8.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-desktop-id-19.jpg"
+              },
+              {
+                "step": 98,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-desktop-id-98.jpg"
+              },
+              {
+                "step": 108,
+                "phase": "tahap-3-hibrida",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-desktop-id-108.jpg"
+              },
+              {
+                "step": 197,
+                "phase": "tahap-3-hibrida",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-desktop-id-197.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/informed/phone/id": {
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-phone-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-phone-id-8.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-phone-id-19.jpg"
+              },
+              {
+                "step": 98,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-phone-id-98.jpg"
+              },
+              {
+                "step": 108,
+                "phase": "tahap-3-hibrida",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-phone-id-108.jpg"
+              },
+              {
+                "step": 197,
+                "phase": "tahap-3-hibrida",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-informed-phone-id-197.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/idle/desktop/id": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-desktop-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-desktop-id-8.jpg"
+              },
+              {
+                "step": 9,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-desktop-id-9.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-desktop-id-15.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-desktop-id-19.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/idle/phone/id": {
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-phone-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-phone-id-8.jpg"
+              },
+              {
+                "step": 9,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-phone-id-9.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-phone-id-15.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n\\shots\\i18n\\1001-idle-phone-id-19.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          }
+        },
+        "diagnostics": {
+          "untranslated": [],
+          "glossary": {
+            "file": null,
+            "findings": []
+          },
+          "reading": {
+            "id": {
+              "units": "words",
+              "longest": 13,
+              "sentenceLimit": null,
+              "metric": null,
+              "densityLimit": null,
+              "maxScore": null,
+              "findings": []
+            }
+          }
+        },
+        "profiles": {
+          "desktop": {
+            "status": "PASS",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            }
+          },
+          "phone": {
+            "status": "PASS",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:f897cd007fc04eb8ce2266a462b9304cbcf7ee73f4e5aaabb7513d4337ef9a80",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:f897cd007fc04eb8ce2266a462b9304cbcf7ee73f4e5aaabb7513d4337ef9a80"
+  },
+  "reportFile": "qa/subsets/i18n/verification.json",
+  "savedFullReport": null
+}

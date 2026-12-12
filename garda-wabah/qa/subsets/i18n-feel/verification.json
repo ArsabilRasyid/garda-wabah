@@ -1,0 +1,1517 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T04:57:29.175Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "i18n": {
+      "status": "FAIL",
+      "summary": "1001/informed/phone/id step 0: “Metro Am. Utara” (span) is 30% covered by #tutorial-bar; 1001/idle/phone/id step 0: “Metro Am. Utara” (span) is 30% covered by #tutorial-bar",
+      "details": {
+        "problems": [
+          "1001/informed/phone/id step 0: “Metro Am. Utara” (span) is 30% covered by #tutorial-bar",
+          "1001/idle/phone/id step 0: “Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+        ],
+        "translationProblems": [
+          "1001/informed/phone/id step 0: “Metro Am. Utara” (span) is 30% covered by #tutorial-bar",
+          "1001/idle/phone/id step 0: “Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+        ],
+        "replayProblems": [],
+        "samples": {
+          "1001/informed/desktop/id": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-desktop-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-desktop-id-8.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-desktop-id-19.jpg"
+              },
+              {
+                "step": 98,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-desktop-id-98.jpg"
+              },
+              {
+                "step": 108,
+                "phase": "tahap-3-hibrida",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-desktop-id-108.jpg"
+              },
+              {
+                "step": 197,
+                "phase": "tahap-3-hibrida",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-desktop-id-197.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/informed/phone/id": {
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.30330882352941174
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-phone-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-phone-id-8.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 29% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.2913602941176471
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-phone-id-19.jpg"
+              },
+              {
+                "step": 98,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 29% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.2913602941176471
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-phone-id-98.jpg"
+              },
+              {
+                "step": 108,
+                "phase": "tahap-3-hibrida",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-phone-id-108.jpg"
+              },
+              {
+                "step": 197,
+                "phase": "tahap-3-hibrida",
+                "status": "won",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-informed-phone-id-197.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/idle/desktop/id": {
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-desktop-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-desktop-id-8.jpg"
+              },
+              {
+                "step": 9,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-desktop-id-9.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-desktop-id-15.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-desktop-id-19.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          },
+          "1001/idle/phone/id": {
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "shots": [
+              {
+                "step": 0,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.30330882352941174
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-phone-id-0.jpg"
+              },
+              {
+                "step": 8,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.30330882352941174
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-phone-id-8.jpg"
+              },
+              {
+                "step": 9,
+                "phase": "tahap-1-dasar",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.30330882352941174
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-phone-id-9.jpg"
+              },
+              {
+                "step": 15,
+                "phase": "tahap-2-mutasi",
+                "status": "playing",
+                "cjk": 0,
+                "overlaps": [
+                  "“Metro Am. Utara” (span) is 30% covered by #tutorial-bar"
+                ],
+                "occlusions": [
+                  {
+                    "text": "Metro Am. Utara",
+                    "subject": "span",
+                    "covering": "#tutorial-bar",
+                    "share": 0.30330882352941174
+                  }
+                ],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-phone-id-15.jpg"
+              },
+              {
+                "step": 19,
+                "phase": "tahap-2-mutasi",
+                "status": "lost",
+                "cjk": 0,
+                "overlaps": [],
+                "occlusions": [],
+                "clipped": [],
+                "blocked": [],
+                "lang": "id",
+                "file": "qa\\subsets\\i18n-feel\\shots\\i18n\\1001-idle-phone-id-19.jpg"
+              }
+            ],
+            "languageSwitch": null,
+            "errors": []
+          }
+        },
+        "diagnostics": {
+          "untranslated": [],
+          "glossary": {
+            "file": null,
+            "findings": []
+          },
+          "reading": {
+            "id": {
+              "units": "words",
+              "longest": 13,
+              "sentenceLimit": null,
+              "metric": null,
+              "densityLimit": null,
+              "maxScore": null,
+              "findings": []
+            }
+          }
+        },
+        "profiles": {
+          "desktop": {
+            "status": "PASS",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            }
+          },
+          "phone": {
+            "status": "FAIL",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            }
+          }
+        }
+      }
+    },
+    "feel": {
+      "status": "PASS",
+      "summary": "desktop: U18 p95 click acknowledgement 27.2 ms across 63 trials",
+      "details": {
+        "checks": {
+          "U18": {
+            "status": "PASS",
+            "summary": "desktop: U18 p95 click acknowledgement 27.2 ms across 63 trials",
+            "details": {
+              "sampled": 63,
+              "failures": 0,
+              "problems": [],
+              "budgetMs": 100,
+              "timeoutMs": 350,
+              "p95Ms": 27.199999999254942,
+              "p95TimedOut": false,
+              "perRoundP95": [
+                34.20000000298023,
+                26.100000001490116,
+                27.199999999254942
+              ],
+              "kinds": [
+                "pilih-wilayah",
+                "tunggu",
+                "ganti-tab",
+                "medis",
+                "lingkungan",
+                "sosial",
+                "transportasi"
+              ],
+              "rounds": [
+                [
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 14.899999998509884
+                  },
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 12.099999997764826
+                  },
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 17.400000002235174
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 12.800000000745058
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 13.699999999254942
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 34.19999999925494
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 17
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 14.099999997764826
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 13.899999998509884
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 34.20000000298023
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 13.899999998509884
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 28
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 28.900000002235174
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 28.400000002235174
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 24
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 19.900000002235174
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 25.200000002980232
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 19.200000002980232
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 38.099999997764826
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 19.300000000745058
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 16.900000002235174
+                  }
+                ],
+                [
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 26.100000001490116
+                  },
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 16.5
+                  },
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 14.399999998509884
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 29.100000001490116
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 13.699999999254942
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 14.399999998509884
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 24.099999997764826
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 18.800000000745058
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 15.900000002235174
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 15.600000001490116
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 15.699999999254942
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 13.600000001490116
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 14.199999999254942
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 13.5
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 14.399999998509884
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 17.700000002980232
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 14.300000000745058
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 15
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 16.400000002235174
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 14
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 14.699999999254942
+                  }
+                ],
+                [
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 24.700000002980232
+                  },
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 25.699999999254942
+                  },
+                  {
+                    "id": "pilih-amut",
+                    "kind": "pilih-wilayah",
+                    "ms": 25.5
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 13.600000001490116
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 16.100000001490116
+                  },
+                  {
+                    "id": "tunggu",
+                    "kind": "tunggu",
+                    "ms": 13
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 16.200000002980232
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 13.400000002235174
+                  },
+                  {
+                    "id": "tab-lingkungan",
+                    "kind": "ganti-tab",
+                    "ms": 15.600000001490116
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 14.900000002235174
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 27.199999999254942
+                  },
+                  {
+                    "id": "aksi-rapid-test",
+                    "kind": "medis",
+                    "ms": 19
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 15.199999999254942
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 15.300000000745058
+                  },
+                  {
+                    "id": "aksi-masker",
+                    "kind": "lingkungan",
+                    "ms": 14.699999999254942
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 14
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 33.5
+                  },
+                  {
+                    "id": "aksi-edukasi",
+                    "kind": "sosial",
+                    "ms": 15.5
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 16.899999998509884
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 15.699999999254942
+                  },
+                  {
+                    "id": "aksi-screening",
+                    "kind": "transportasi",
+                    "ms": 15.699999999254942
+                  }
+                ]
+              ],
+              "profiles": [
+                {
+                  "platform": "desktop",
+                  "viewport": {
+                    "width": 1280,
+                    "height": 800,
+                    "dpr": 1
+                  },
+                  "status": "PASS",
+                  "summary": "U18 p95 click acknowledgement 27.2 ms across 63 trials",
+                  "details": {
+                    "sampled": 63,
+                    "failures": 0,
+                    "problems": [],
+                    "budgetMs": 100,
+                    "timeoutMs": 350,
+                    "p95Ms": 27.199999999254942,
+                    "p95TimedOut": false,
+                    "perRoundP95": [
+                      34.20000000298023,
+                      26.100000001490116,
+                      27.199999999254942
+                    ],
+                    "kinds": [
+                      "pilih-wilayah",
+                      "tunggu",
+                      "ganti-tab",
+                      "medis",
+                      "lingkungan",
+                      "sosial",
+                      "transportasi"
+                    ],
+                    "rounds": [
+                      [
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 14.899999998509884
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 12.099999997764826
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 17.400000002235174
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 12.800000000745058
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 13.699999999254942
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 34.19999999925494
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 17
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 14.099999997764826
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 13.899999998509884
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 34.20000000298023
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 13.899999998509884
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 28
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 28.900000002235174
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 28.400000002235174
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 24
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 19.900000002235174
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 25.200000002980232
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 19.200000002980232
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 38.099999997764826
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 19.300000000745058
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 16.900000002235174
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 26.100000001490116
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 16.5
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 14.399999998509884
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 29.100000001490116
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 13.699999999254942
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 14.399999998509884
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 24.099999997764826
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 18.800000000745058
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 15.900000002235174
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 15.600000001490116
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 15.699999999254942
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 13.600000001490116
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 14.199999999254942
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 13.5
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 14.399999998509884
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 17.700000002980232
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 14.300000000745058
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 15
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 16.400000002235174
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 14
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 14.699999999254942
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 24.700000002980232
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 25.699999999254942
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 25.5
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 13.600000001490116
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 16.100000001490116
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 13
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 16.200000002980232
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 13.400000002235174
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 15.600000001490116
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 14.900000002235174
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 27.199999999254942
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 19
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 15.199999999254942
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 15.300000000745058
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 14.699999999254942
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 14
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 33.5
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 15.5
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 16.899999998509884
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 15.699999999254942
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 15.699999999254942
+                        }
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "platform": "phone",
+                  "viewport": {
+                    "width": 390,
+                    "height": 844,
+                    "dpr": 3,
+                    "phone": true
+                  },
+                  "status": "PASS",
+                  "summary": "U18 p95 tap acknowledgement 50.4 ms across 63 trials",
+                  "details": {
+                    "sampled": 63,
+                    "failures": 0,
+                    "problems": [],
+                    "budgetMs": 100,
+                    "timeoutMs": 350,
+                    "p95Ms": 50.399999998509884,
+                    "p95TimedOut": false,
+                    "perRoundP95": [
+                      51.5,
+                      50.399999998509884,
+                      50.29999999701977
+                    ],
+                    "kinds": [
+                      "pilih-wilayah",
+                      "tunggu",
+                      "ganti-tab",
+                      "medis",
+                      "lingkungan",
+                      "sosial",
+                      "transportasi"
+                    ],
+                    "rounds": [
+                      [
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 48.100000001490116
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 46.69999999925494
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 45.099999997764826
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 45.5
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 48
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 51.5
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 49.5
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 46.80000000074506
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 48.899999998509884
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 49.69999999925494
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 42.899999998509884
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 46.600000001490116
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 49.399999998509884
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 50.599999997764826
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 46.899999998509884
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 56.899999998509884
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 45.69999999925494
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 48.100000001490116
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 49.900000002235174
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 49.5
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 46.399999998509884
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 51.100000001490116
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 48.599999997764826
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 46.100000001490116
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 48.399999998509884
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 45.900000002235174
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 45.600000001490116
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 49.5
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 46
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 45.899999998509884
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 46.399999998509884
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 46.19999999925494
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 47.5
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 45.5
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 47.900000002235174
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 47.5
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 46.30000000074506
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 42
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 49.19999999925494
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 50.399999998509884
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 47.30000000074506
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 43.5
+                        }
+                      ],
+                      [
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 49.19999999925494
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 51.20000000298023
+                        },
+                        {
+                          "id": "pilih-amut",
+                          "kind": "pilih-wilayah",
+                          "ms": 45.600000001490116
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 49.5
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 44.19999999925494
+                        },
+                        {
+                          "id": "tunggu",
+                          "kind": "tunggu",
+                          "ms": 46.400000002235174
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 49
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 45.899999998509884
+                        },
+                        {
+                          "id": "tab-lingkungan",
+                          "kind": "ganti-tab",
+                          "ms": 45
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 45.69999999925494
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 45.599999997764826
+                        },
+                        {
+                          "id": "aksi-rapid-test",
+                          "kind": "medis",
+                          "ms": 50
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 48
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 44.099999997764826
+                        },
+                        {
+                          "id": "aksi-masker",
+                          "kind": "lingkungan",
+                          "ms": 48.100000001490116
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 50.29999999701977
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 45.20000000298023
+                        },
+                        {
+                          "id": "aksi-edukasi",
+                          "kind": "sosial",
+                          "ms": 47.79999999701977
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 46.80000000074506
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 46.80000000074506
+                        },
+                        {
+                          "id": "aksi-screening",
+                          "kind": "transportasi",
+                          "ms": 49
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:69652d2525ce3cac69864824a9ef1b5a7af55344377eb536fa2f3886506581f3",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:69652d2525ce3cac69864824a9ef1b5a7af55344377eb536fa2f3886506581f3"
+  },
+  "reportFile": "qa/subsets/i18n-feel/verification.json",
+  "savedFullReport": null
+}

@@ -1,0 +1,4121 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T05:30:42.658Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "anim": {
+      "status": "PASS",
+      "summary": "30 action cases passed motion, reduced-motion and frame-time checks",
+      "details": {
+        "evidence": [
+          {
+            "id": "region-amut",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-amut",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-amut.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-amut"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.799999997019768,
+              "maxGapMs": 18.600000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.799999997019768,
+                "maxGapMs": 18.600000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 89764,
+                "motion": 89764,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 89858,
+                "motion": 510,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 89682,
+                "motion": 568,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 89766,
+                "motion": 936,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 90067,
+                "motion": 1091,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 90159,
+                "motion": 1293,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 89985,
+                "motion": 1088,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 89478,
+                "motion": 411,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 89478,
+                "motion": 89478,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 89478,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9545
+          },
+          {
+            "id": "region-atla",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-atla",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-atla.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-atla"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.100000001490116,
+              "maxGapMs": 18.299999997019768
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.100000001490116,
+                "maxGapMs": 18.299999997019768
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 88753,
+                "motion": 88753,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 88847,
+                "motion": 508,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 88672,
+                "motion": 568,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 88760,
+                "motion": 937,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 89065,
+                "motion": 1090,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 89143,
+                "motion": 1294,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 88885,
+                "motion": 1017,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88469,
+                "motion": 340,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88469,
+                "motion": 88469,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88469,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9229
+          },
+          {
+            "id": "region-kauk",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-kauk",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-kauk.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-kauk"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.69999999552965,
+              "maxGapMs": 18.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.69999999552965,
+                "maxGapMs": 18.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 88911,
+                "motion": 88911,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 89009,
+                "motion": 507,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 88829,
+                "motion": 569,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 88916,
+                "motion": 938,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 89221,
+                "motion": 1092,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 89314,
+                "motion": 1295,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 89131,
+                "motion": 1119,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88617,
+                "motion": 440,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88617,
+                "motion": 88617,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88617,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9644
+          },
+          {
+            "id": "region-timu",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-timu",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-timu.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-timu"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18.19999999552965
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18.19999999552965
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 89242,
+                "motion": 89242,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 89337,
+                "motion": 509,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 89163,
+                "motion": 569,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 89248,
+                "motion": 937,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 89550,
+                "motion": 1092,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 89641,
+                "motion": 1294,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 89491,
+                "motion": 1115,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88958,
+                "motion": 438,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88958,
+                "motion": 88958,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88958,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9994
+          },
+          {
+            "id": "region-indu",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-indu",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-indu.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-indu"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.600000001490116,
+              "maxGapMs": 18.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.600000001490116,
+                "maxGapMs": 18.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 88329,
+                "motion": 88329,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 88442,
+                "motion": 530,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 88242,
+                "motion": 593,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 88327,
+                "motion": 943,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 88642,
+                "motion": 1093,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 88733,
+                "motion": 1297,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 88626,
+                "motion": 1182,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88025,
+                "motion": 503,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88025,
+                "motion": 88025,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88025,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10363
+          },
+          {
+            "id": "region-meko",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-meko",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-meko.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-meko"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.80000000447035,
+              "maxGapMs": 18
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.80000000447035,
+                "maxGapMs": 18
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 88380,
+                "motion": 88380,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 88481,
+                "motion": 508,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 88299,
+                "motion": 567,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 88385,
+                "motion": 938,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 88694,
+                "motion": 1093,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 88789,
+                "motion": 1296,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 88737,
+                "motion": 1231,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88085,
+                "motion": 553,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88085,
+                "motion": 88085,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88085,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10165
+          },
+          {
+            "id": "region-amaz",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-amaz",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-amaz.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-amaz"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.100000001490116,
+              "maxGapMs": 18.700000002980232
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.100000001490116,
+                "maxGapMs": 18.700000002980232
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 87274,
+                "motion": 87274,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 87379,
+                "motion": 509,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 87194,
+                "motion": 569,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 87282,
+                "motion": 938,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 87594,
+                "motion": 1093,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 87690,
+                "motion": 1296,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 87613,
+                "motion": 1271,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 86977,
+                "motion": 592,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 86977,
+                "motion": 86977,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 86977,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10247
+          },
+          {
+            "id": "region-sava",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-sava",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-sava.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-sava"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18,
+              "maxGapMs": 18.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18,
+                "maxGapMs": 18.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 88620,
+                "motion": 88620,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 88727,
+                "motion": 509,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 88544,
+                "motion": 569,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 88625,
+                "motion": 938,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 88929,
+                "motion": 1093,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 89040,
+                "motion": 1295,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 89014,
+                "motion": 1264,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88327,
+                "motion": 585,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88327,
+                "motion": 88327,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88327,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10063
+          },
+          {
+            "id": "region-sela",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-sela",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-sela.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-sela"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.399999998509884,
+              "maxGapMs": 19.899999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.399999998509884,
+                "maxGapMs": 19.899999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 87948,
+                "motion": 87948,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 88047,
+                "motion": 522,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 87870,
+                "motion": 586,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 87965,
+                "motion": 967,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 88285,
+                "motion": 1120,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 88329,
+                "motion": 1336,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 88223,
+                "motion": 1287,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 87639,
+                "motion": 570,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 87639,
+                "motion": 87639,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 87639,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9795
+          },
+          {
+            "id": "region-nusantara",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-nusantara",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-nusantara.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-nusantara"
+            ],
+            "perf": {
+              "frames": 54,
+              "p95Ms": 17.80000000447035,
+              "maxGapMs": 18
+            },
+            "timingTrials": [
+              {
+                "frames": 54,
+                "p95Ms": 17.80000000447035,
+                "maxGapMs": 18
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 90865,
+                "motion": 90865,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 90960,
+                "motion": 548,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 91096,
+                "motion": 740,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 90886,
+                "motion": 984,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 90950,
+                "motion": 1124,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 91258,
+                "motion": 1428,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 91284,
+                "motion": 2205,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 90753,
+                "motion": 1927,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 90734,
+                "motion": 90734,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9081
+          },
+          {
+            "id": "region-osea",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-osea",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-osea.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-osea"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18.19999999552965
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18.19999999552965
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 89242,
+                "motion": 89242,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 89344,
+                "motion": 507,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 89157,
+                "motion": 567,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 89244,
+                "motion": 938,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 89562,
+                "motion": 1093,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 89652,
+                "motion": 1297,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 89585,
+                "motion": 1225,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 88928,
+                "motion": 560,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 88937,
+                "motion": 88937,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 88937,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9163
+          },
+          {
+            "id": "region-medi",
+            "seed": 1,
+            "prefix": [
+              "pilih-amut"
+            ],
+            "action": "pilih-medi",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\region-medi.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-medi"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.299999997019768,
+              "maxGapMs": 18.69999999552965
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.299999997019768,
+                "maxGapMs": 18.69999999552965
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 12363,
+                "motion": 12363,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 12447,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 12307,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 12391,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 12653,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 12706,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 12594,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 12138,
+                "motion": 504,
+                "idleMotion": 249
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 12095,
+                "motion": 12095,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 12095,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 12097
+          },
+          {
+            "id": "tab-medis",
+            "seed": 1,
+            "prefix": [
+              "tab-lingkungan"
+            ],
+            "action": "tab-medis",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\tab-medis.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "tab-medis"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.400000005960464,
+              "maxGapMs": 18.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.400000005960464,
+                "maxGapMs": 18.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 36536,
+                "motion": 36536,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 36582,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 36607,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 36683,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 36765,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 36797,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 36614,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 36167,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 36172,
+                "motion": 36172,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 36172,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 12046
+          },
+          {
+            "id": "tab-lingkungan",
+            "seed": 1,
+            "prefix": [],
+            "action": "tab-lingkungan",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\tab-lingkungan.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "tab-lingkungan"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 55373,
+                "motion": 55373,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 55419,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 55444,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 55520,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 55602,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 55634,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 55454,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 55009,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 55009,
+                "motion": 55009,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 55009,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 9017
+          },
+          {
+            "id": "tab-transportasi",
+            "seed": 1,
+            "prefix": [],
+            "action": "tab-transportasi",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\tab-transportasi.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "tab-transportasi"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.799999997019768,
+              "maxGapMs": 18.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.799999997019768,
+                "maxGapMs": 18.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 53020,
+                "motion": 53020,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 53066,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 53091,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 53167,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 53249,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 53281,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 53101,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 52656,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 52656,
+                "motion": 52656,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 52656,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 8529
+          },
+          {
+            "id": "tab-sosial",
+            "seed": 1,
+            "prefix": [],
+            "action": "tab-sosial",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\tab-sosial.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "tab-sosial"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.700000002980232,
+              "maxGapMs": 18.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.700000002980232,
+                "maxGapMs": 18.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 52022,
+                "motion": 52022,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 52068,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 52093,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 52169,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 52251,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 52283,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 52103,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 51658,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 51658,
+                "motion": 51658,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 51658,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 8647
+          },
+          {
+            "id": "action-rapid-test",
+            "seed": 1,
+            "prefix": [],
+            "action": "aksi-rapid-test",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-rapid-test.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-rapid-test"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.69999999552965,
+              "maxGapMs": 18.200000002980232
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.69999999552965,
+                "maxGapMs": 18.200000002980232
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 13174,
+                "motion": 13174,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 13220,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 13245,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 13321,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 13403,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 13435,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 13255,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 12810,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 12810,
+                "motion": 12810,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 12810,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 8396
+          },
+          {
+            "id": "action-icu",
+            "seed": 1,
+            "prefix": [],
+            "action": "aksi-icu",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-icu.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-icu"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.5,
+              "maxGapMs": 18.600000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.5,
+                "maxGapMs": 18.600000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 13833,
+                "motion": 13833,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 13879,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 13904,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 13980,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 14062,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 14094,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 13914,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 13469,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 13469,
+                "motion": 13469,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 8299
+          },
+          {
+            "id": "action-antivirus",
+            "seed": 1,
+            "prefix": [],
+            "action": "aksi-antivirus",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-antivirus.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-antivirus"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.19999999552965,
+              "maxGapMs": 18.899999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.19999999552965,
+                "maxGapMs": 18.899999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 13833,
+                "motion": 13833,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 13879,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 13904,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 13980,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 14062,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 14094,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 13914,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 13469,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 13469,
+                "motion": 13469,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 13469,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 8477
+          },
+          {
+            "id": "action-vaksin",
+            "seed": 1,
+            "prefix": [],
+            "action": "aksi-vaksin",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-vaksin.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-vaksin"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18.69999999552965
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18.69999999552965
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 13946,
+                "motion": 13946,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 13992,
+                "motion": 499,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 14017,
+                "motion": 563,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 14093,
+                "motion": 935,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 14175,
+                "motion": 1067,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 14207,
+                "motion": 1218,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 14027,
+                "motion": 1070,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 13582,
+                "motion": 445,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 13582,
+                "motion": 13582,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 13582,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 8614
+          },
+          {
+            "id": "action-masker",
+            "seed": 1,
+            "prefix": [
+              "tab-lingkungan"
+            ],
+            "action": "aksi-masker",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-masker.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-masker"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.799999997019768,
+              "maxGapMs": 18.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.799999997019768,
+                "maxGapMs": 18.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 863,
+                "motion": 863,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 909,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 934,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1010,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1092,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1124,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 941,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 494,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 499,
+                "motion": 499,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 11392
+          },
+          {
+            "id": "action-air",
+            "seed": 1,
+            "prefix": [
+              "tab-lingkungan"
+            ],
+            "action": "aksi-air",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-air.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-air"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18.099999994039536
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18.099999994039536
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 863,
+                "motion": 863,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 909,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 934,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1010,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1092,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1124,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 941,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 494,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 499,
+                "motion": 499,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10882
+          },
+          {
+            "id": "action-fogging",
+            "seed": 1,
+            "prefix": [
+              "tab-lingkungan"
+            ],
+            "action": "aksi-fogging",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-fogging.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-fogging"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18,
+              "maxGapMs": 18.200000002980232
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18,
+                "maxGapMs": 18.200000002980232
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 863,
+                "motion": 863,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 909,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 934,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1010,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1092,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1124,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 941,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 494,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 499,
+                "motion": 499,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10896
+          },
+          {
+            "id": "action-dekontaminasi",
+            "seed": 1,
+            "prefix": [
+              "tab-lingkungan"
+            ],
+            "action": "aksi-dekontaminasi",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-dekontaminasi.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-dekontaminasi"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 863,
+                "motion": 863,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 909,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 934,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1010,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1092,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1124,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 941,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 494,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 499,
+                "motion": 499,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10448
+          },
+          {
+            "id": "action-screening",
+            "seed": 1,
+            "prefix": [
+              "tab-transportasi"
+            ],
+            "action": "aksi-screening",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-screening.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-screening"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.899999998509884,
+              "maxGapMs": 18.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.899999998509884,
+                "maxGapMs": 18.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 863,
+                "motion": 863,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 909,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 934,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1010,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1092,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1124,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 941,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 494,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 499,
+                "motion": 499,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 499,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10514
+          },
+          {
+            "id": "action-tutup-rute",
+            "seed": 1,
+            "prefix": [
+              "tab-transportasi"
+            ],
+            "action": "aksi-tutup-rute",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-tutup-rute.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-tutup-rute"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.799999997019768,
+              "maxGapMs": 19.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.799999997019768,
+                "maxGapMs": 19.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 1444,
+                "motion": 1444,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 1489,
+                "motion": 500,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 1520,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1595,
+                "motion": 937,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1674,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1707,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 1532,
+                "motion": 1085,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 1086,
+                "motion": 461,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 1091,
+                "motion": 1091,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 1091,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10396
+          },
+          {
+            "id": "action-lockdown",
+            "seed": 1,
+            "prefix": [
+              "tab-transportasi"
+            ],
+            "action": "aksi-lockdown",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-lockdown.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-lockdown"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.799999997019768,
+              "maxGapMs": 18.5
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.799999997019768,
+                "maxGapMs": 18.5
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 872,
+                "motion": 872,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 990,
+                "motion": 517,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 1137,
+                "motion": 595,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1214,
+                "motion": 985,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1299,
+                "motion": 1122,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1352,
+                "motion": 1297,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 1126,
+                "motion": 1135,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 722,
+                "motion": 511,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 677,
+                "motion": 677,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 677,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10398
+          },
+          {
+            "id": "action-edukasi",
+            "seed": 1,
+            "prefix": [
+              "tab-sosial"
+            ],
+            "action": "aksi-edukasi",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-edukasi.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-edukasi"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18,
+              "maxGapMs": 18.399999998509884
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18,
+                "maxGapMs": 18.399999998509884
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 1103,
+                "motion": 1103,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 1149,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 1174,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1250,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1332,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1364,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 1181,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 734,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 739,
+                "motion": 739,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 739,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10765
+          },
+          {
+            "id": "action-stimulus",
+            "seed": 1,
+            "prefix": [
+              "tab-sosial"
+            ],
+            "action": "aksi-stimulus",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-stimulus.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-stimulus"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18,
+              "maxGapMs": 18
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18,
+                "maxGapMs": 18
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 1026,
+                "motion": 1026,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 1072,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 1097,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 1173,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 1255,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 1287,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 1104,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 657,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 662,
+                "motion": 662,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 662,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10429
+          },
+          {
+            "id": "action-tim-cepat",
+            "seed": 1,
+            "prefix": [
+              "tab-sosial"
+            ],
+            "action": "aksi-tim-cepat",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-tim-cepat.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-tim-cepat"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 17.599999994039536,
+              "maxGapMs": 18.100000001490116
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 17.599999994039536,
+                "maxGapMs": 18.100000001490116
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 2772,
+                "motion": 2772,
+                "idleMotion": 101
+              },
+              {
+                "ms": 64,
+                "cue": 2818,
+                "motion": 499,
+                "idleMotion": 109
+              },
+              {
+                "ms": 96,
+                "cue": 2843,
+                "motion": 563,
+                "idleMotion": 112
+              },
+              {
+                "ms": 160,
+                "cue": 2919,
+                "motion": 935,
+                "idleMotion": 148
+              },
+              {
+                "ms": 224,
+                "cue": 3001,
+                "motion": 1067,
+                "idleMotion": 124
+              },
+              {
+                "ms": 304,
+                "cue": 3033,
+                "motion": 1218,
+                "idleMotion": 153
+              },
+              {
+                "ms": 600,
+                "cue": 2850,
+                "motion": 1078,
+                "idleMotion": 192
+              },
+              {
+                "ms": 1008,
+                "cue": 2403,
+                "motion": 454,
+                "idleMotion": 265
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 2408,
+                "motion": 2408,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 2408,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 10399
+          }
+        ],
+        "uncovered": [],
+        "budget": {
+          "p95Ms": 22,
+          "maxGapMs": 100,
+          "minFrames": 24
+        },
+        "timingMs": 900,
+        "timingWarmupGestures": 1,
+        "minimumMotionDensity": 0.5,
+        "sampleMs": [
+          32,
+          64,
+          96,
+          160,
+          224,
+          304,
+          600,
+          1008
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:f897cd007fc04eb8ce2266a462b9304cbcf7ee73f4e5aaabb7513d4337ef9a80",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:f897cd007fc04eb8ce2266a462b9304cbcf7ee73f4e5aaabb7513d4337ef9a80"
+  },
+  "reportFile": "qa/subsets/anim/verification.json",
+  "savedFullReport": null
+}

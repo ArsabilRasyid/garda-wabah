@@ -303,7 +303,7 @@
         adaptation: 0,
       }));
       const routes = ROUTE_DEFS.map((r) => ({ ...r, closed: false }));
-      const openingPool = ['flu-mutan', 'kolera-hiper', 'demam-vektor'];
+      const openingPool = ['flu-mutan', 'kolera-hiper', 'demam-vektor', 'spora-klandestin'];
       const firstPathogen = openingPool[(seed - 1) % openingPool.length];
       const targetDays = 45;
       const S = {
@@ -395,7 +395,7 @@
         if (actDef.cashReturn) S.cash += actDef.cashReturn;
         S.panic = clamp(S.panic + (actDef.panicDelta || 0), 0, 100);
 
-        if (S.cash < 0) S.lossReason = 'cash';
+        if (S.cash <= 0) S.lossReason = 'cash';
 
         if (sel.pathogen === 'patogen-hibrida') {
           if (sel.lastActionUsed === a.id) {
@@ -549,7 +549,9 @@
       const stimulusCount = S.regions.filter((r) => r.stimulusDays > 0).length;
       const baseIncome = S.budgetCrisis ? 16 : 26;
       const dailyNet = baseIncome + healthyRegions * 2 + stimulusCount * 5 - lockdownCount * 18 - closedRouteCount * 4;
-      S.cash += dailyNet;
+      // The daily deficit can drain the treasury but never bankrupts it in one unseen tick;
+      // a fatal shortage always comes from an operation the player just chose, after a warning.
+      S.cash = Math.max(1, S.cash + dailyNet);
 
       const newImports = [];
       let totalNewCases = 0;
@@ -656,13 +658,13 @@
 
       if (S.panic >= 100) S.lossReason = 'panic';
       else if (S.alivePopRatio < 0.35) S.lossReason = 'alive';
-      else if (S.cash < 0) S.lossReason = 'cash';
+      else if (S.cash <= 0) S.lossReason = 'cash';
 
       S.events.push({ kind: 'day', day: S.day, newCases: totalNewCases, deaths: totalDeaths });
     },
 
     status(S) {
-      if (S.lossReason || S.panic >= 100 || S.alivePopRatio < 0.35 || S.cash < 0) return 'lost';
+      if (S.lossReason || S.panic >= 100 || S.alivePopRatio < 0.35 || S.cash <= 0) return 'lost';
       if (!S.endlessMode && S.day > S.targetDays) return 'won';
       if (!S.endlessMode && S.phaseTier >= 2 && S.activePathogens.length === 0 && S.eradicated.length >= 2) return 'won';
       return 'playing';
@@ -675,18 +677,22 @@
     progress(S) {
       if (this.status(S) === 'won') return 1;
       if (this.status(S) === 'lost') return 0;
-      const timeProgress = Math.min(0.85, S.day / Math.max(1, S.targetDays));
-      const healthBonus = (S.alivePopRatio - 0.35) / 0.65 * 0.15;
-      return clamp(timeProgress + healthBonus, 0, 0.99);
+      // Distance to the win: time on the line, but public panic above the safe band erodes
+      // the position fast. Ignoring a panicking public is a losing line, not a safe wait.
+      const time = Math.min(1, S.day / Math.max(1, S.targetDays));
+      const danger = clamp((S.panic - 55) / 45, 0, 1);
+      const health = clamp((S.alivePopRatio - 0.35) / 0.65, 0, 1);
+      const solvency = clamp(S.cash / 200, 0, 1);
+      return clamp(0.60 * time + 0.22 * (1 - danger) + 0.12 * health + 0.06 * solvency, 0, 0.99);
     },
 
     tags(S, a) {
       const out = [];
       const sel = byId(S.regions, S.selectedId);
-      const untestedAlert = S.regions.some((r) => !r.tested && r.asimtomatik + r.kritis > 0);
-      if (a.id === 'aksi-rapid-test' && sel && !sel.tested && sel.asimtomatik + sel.kritis > 0) {
+      const untestedHere = Boolean(sel && !sel.tested && sel.asimtomatik + sel.kritis > 0);
+      if (a.id === 'aksi-rapid-test' && untestedHere) {
         out.push('K1:follow');
-      } else if (a.id === 'tunggu' && untestedAlert) {
+      } else if (a.id === 'tunggu' && untestedHere) {
         out.push('K1:violate');
       }
 
@@ -731,10 +737,10 @@
             statusColor: r.statusColor,
             tested: r.tested,
             sehat: r.sehat,
-            asimtomatik: r.tested ? r.asimtomatik : null,
+            asimtomatik: r.tested ? r.asimtomatik : -1,
             kritis: r.kritis,
             imun: r.imun,
-            pathogen: r.tested ? r.pathogen : null,
+            pathogen: r.tested ? (r.pathogen || '') : '',
             lockdown: r.lockdown,
             maskLevel: r.maskLevel,
             waterLevel: r.waterLevel,
@@ -743,7 +749,7 @@
             screening: r.screening,
             antiviralDays: r.antiviralDays,
             icuCap: r.icuCap,
-            lastActionUsed: r.lastActionUsed,
+            lastActionUsed: r.lastActionUsed || '',
           })),
         };
       },

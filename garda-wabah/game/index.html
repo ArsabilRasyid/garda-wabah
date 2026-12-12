@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-ga-turn="day">
+<html lang="id" data-ga-turn="day" data-ga-flow="off">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,19 +23,19 @@
     <div class="meters-row">
       <div id="clock" class="meter-chip" data-ga-hud="critical">Hari 1 · Tahap I</div>
 
-      <div id="meter-panic" class="meter-chip" data-ga-meter="panic" data-ga-min="0" data-ga-max="100" data-ga-threshold="80" data-ga-fail="high">
+      <div id="meter-panic" class="meter-chip" data-ga-meter="panic" data-ga-min="0" data-ga-max="100" data-ga-threshold="100" data-ga-fail="above">
         <span data-ga-meter-label data-i18n="hud.panic">Kepanikan</span>
         <strong id="val-panic">14%</strong>
         <span id="warn-panic" class="warn-tag" data-ga-warning hidden data-i18n="hud.warning.panic">Kepanikan kritis!</span>
       </div>
 
-      <div id="meter-cash" class="meter-chip" data-ga-meter="cash" data-ga-min="0" data-ga-max="500" data-ga-threshold="60" data-ga-fail="low">
+      <div id="meter-cash" class="meter-chip" data-ga-meter="cash" data-ga-min="0" data-ga-max="500" data-ga-threshold="0" data-ga-fail="below">
         <span data-ga-meter-label data-i18n="hud.cash">Kas</span>
         <strong id="val-cash">260 M</strong>
         <span id="warn-cash" class="warn-tag" data-ga-warning hidden data-i18n="hud.warning.cash">Kas menipis!</span>
       </div>
 
-      <div id="meter-alive" class="meter-chip" data-ga-meter="alivePopRatio" data-ga-min="0.35" data-ga-max="1" data-ga-threshold="0.45" data-ga-fail="low">
+      <div id="meter-alive" class="meter-chip" data-ga-meter="alivePopRatio" data-ga-min="0.35" data-ga-max="1" data-ga-threshold="0.35" data-ga-fail="below">
         <span data-ga-meter-label data-i18n="hud.alive">Populasi</span>
         <strong id="val-alive">100%</strong>
         <span id="warn-alive" class="warn-tag" data-ga-warning hidden data-i18n="hud.warning.alive">Populasi kritis!</span>
@@ -51,7 +51,7 @@
       </div>
       <div id="hud-actions"></div>
       <button type="button" id="btn-guide" class="ctrl-btn" data-i18n="action.guide">? Panduan</button>
-      <button type="button" id="pause" class="ga-button ctrl-btn">Jeda Menu</button>
+      <button type="button" id="pause" class="ga-button ctrl-btn" data-ga-ui="pause" data-i18n="action.pause">Menu Jeda</button>
     </div>
   </header>
 
@@ -60,13 +60,12 @@
       <span id="tutorial-text"></span>
       <button type="button" id="btn-skip-tutorial" class="skip-btn" data-i18n="action.skipTutorial">Lewati Tutorial</button>
     </div>
-    <div id="confirm-pill" class="confirm-pill" hidden></div>
     <div id="alert-banner" class="alert-banner" role="status" aria-live="polite" hidden></div>
   </div>
 
   <footer id="console" class="band bottom">
     <div class="console-top">
-      <div id="region-summary" class="region-summary"></div>
+      <div id="region-summary" class="region-summary"><span id="confirm-pill" class="confirm-pill" hidden></span><span id="region-summary-text"></span></div>
       <div id="tab-row" class="tab-row" role="tablist"></div>
     </div>
     <div id="action-row" class="action-row"></div>
@@ -88,6 +87,29 @@
       </div>
     </div>
     <button type="button" id="btn-close-guide" class="ctrl-btn" data-i18n="guide.close">Tutup Panduan</button>
+  </dialog>
+
+  <section id="ready-screen" class="run-overlay">
+    <div class="ready-card">
+      <h2 data-ga-copy="title" data-i18n="title">Garda Wabah</h2>
+      <p class="ready-sub" data-ga-copy="subtitle" data-i18n="subtitle">Komando Pengendalian Wabah Global</p>
+      <p class="ready-goal" data-ga-goal="ready">Pilih wilayah waspada di peta, ungkap kasus tersembunyi, dan cegah krisis global.</p>
+      <ul class="ready-rules">
+        <li><strong>Ungkap dulu, baru putuskan:</strong> Posko Rapid Test menyingkap kasus tanpa gejala di wilayah terpilih.</li>
+        <li><strong>Cocokkan aksi dengan patogen:</strong> setiap wabah kebal terhadap sebagian intervensi.</li>
+        <li><strong>Jaga tiga meter:</strong> Kepanikan 100%, Kas negatif, atau Populasi di bawah 35% mengakhiri operasi.</li>
+      </ul>
+      <button type="button" id="btn-start" class="ctrl-btn primary" data-ga-ui="start">Mulai Operasi</button>
+    </div>
+  </section>
+
+  <dialog id="pause-modal" class="pause-modal" aria-label="Operasi Dijeda">
+    <h2>Operasi Dijeda</h2>
+    <p>Waktu simulasi berhenti. Lanjutkan operasi atau mulai ulang dari Hari 1.</p>
+    <div class="end-buttons">
+      <button type="button" id="btn-resume" class="ctrl-btn primary" data-ga-ui="resume">Lanjutkan</button>
+      <button type="button" id="btn-reset" class="ctrl-btn" data-ga-ui="reset">Mulai Ulang</button>
+    </div>
   </dialog>
 
   <section id="end-screen" class="end-screen" hidden>

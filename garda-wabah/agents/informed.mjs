@@ -78,6 +78,11 @@ export function act({ observation, legal }) {
         if (has('tab-medis')) return 'tab-medis';
       }
     }
+    // Cut the import route once the pathogen is known and the treasury can afford it.
+    if (cash >= 120 && panic <= 60) {
+      if (has('aksi-tutup-rute')) return 'aksi-tutup-rute';
+      if (has('tab-transportasi')) return 'tab-transportasi';
+    }
   }
 
   return 'tunggu';

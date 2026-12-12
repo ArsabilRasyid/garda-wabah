@@ -1,0 +1,2274 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T07:16:46.489Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "art": {
+      "status": "PASS",
+      "summary": "record: Declared look checked; warning: Portfolio art record is optional for this run (reference board, polish rounds and independent review) | live: A1, A2, A8, A9 pass on all 16 frames; A15 and A17 pass on 12 staging cases; A16 not applicable: Peta komando taktis top-down berfokus pada simpul wilayah dan rute transportasi tanpa karakter berpijak. | shots: A13 is relative to a supplied image board | style: Hand-built look. STYLE003 and STYLE004 NOT_APPLICABLE",
+      "details": {
+        "record": {
+          "status": "PASS",
+          "summary": "Declared look checked; warning: Portfolio art record is optional for this run (reference board, polish rounds and independent review)",
+          "details": {
+            "problems": [],
+            "warnings": [
+              "Portfolio art record is optional for this run (reference board, polish rounds and independent review)"
+            ]
+          }
+        },
+        "live": {
+          "status": "PASS",
+          "summary": "A1, A2, A8, A9 pass on all 16 frames; A15 and A17 pass on 12 staging cases; A16 not applicable: Peta komando taktis top-down berfokus pada simpul wilayah dan rute transportasi tanpa karakter berpijak.",
+          "details": {
+            "checks": {
+              "A1": {
+                "status": "PASS",
+                "problems": [],
+                "unavailable": []
+              },
+              "A2": {
+                "status": "PASS",
+                "problems": [],
+                "unavailable": []
+              },
+              "A8": {
+                "status": "PASS",
+                "problems": [],
+                "unavailable": []
+              },
+              "A9": {
+                "status": "PASS",
+                "problems": [],
+                "unavailable": []
+              },
+              "A18": {
+                "status": "PASS",
+                "problems": [],
+                "unavailable": []
+              }
+            },
+            "A7": {
+              "phasePairs": [
+                [
+                  "day",
+                  "night"
+                ],
+                [
+                  "calm",
+                  "event"
+                ]
+              ],
+              "pairs": [],
+              "unpaired": []
+            },
+            "frames": [
+              {
+                "id": "s1001-t000-desktop",
+                "seed": 1001,
+                "step": 0,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 513.2000000029802,
+                "motion": {
+                  "intervalMs": 513.2000000029802,
+                  "movingShare": 0.077169921875,
+                  "movingCells": 22
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 513.2000000029802,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t010-desktop",
+                "seed": 1001,
+                "step": 10,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 513.8999999985099,
+                "motion": {
+                  "intervalMs": 513.8999999985099,
+                  "movingShare": 0.0947021484375,
+                  "movingCells": 24
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 513.8999999985099,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t030-desktop",
+                "seed": 1001,
+                "step": 30,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-2-mutasi",
+                "motionIntervalMs": 515.2999999970198,
+                "motion": {
+                  "intervalMs": 515.2999999970198,
+                  "movingShare": 0.059205078125,
+                  "movingCells": 24
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 515.2999999970198,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t197-desktop",
+                "seed": 1001,
+                "step": 197,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-3-hibrida",
+                "motionIntervalMs": 513.3999999985099,
+                "motion": {
+                  "intervalMs": 513.3999999985099,
+                  "movingShare": 0.055541015625,
+                  "movingCells": 27
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 513.3999999985099,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t000-desktop",
+                "seed": 1002,
+                "step": 0,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 513.7999999970198,
+                "motion": {
+                  "intervalMs": 513.7999999970198,
+                  "movingShare": 0.0772607421875,
+                  "movingCells": 22
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 513.7999999970198,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t010-desktop",
+                "seed": 1002,
+                "step": 10,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 515,
+                "motion": {
+                  "intervalMs": 515,
+                  "movingShare": 0.094453125,
+                  "movingCells": 24
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 515,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t030-desktop",
+                "seed": 1002,
+                "step": 30,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-2-mutasi",
+                "motionIntervalMs": 514.7999999970198,
+                "motion": {
+                  "intervalMs": 514.7999999970198,
+                  "movingShare": 0.0616572265625,
+                  "movingCells": 25
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 514.7999999970198,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t217-desktop",
+                "seed": 1002,
+                "step": 217,
+                "viewport": "desktop",
+                "dpr": 1,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1280,
+                      800
+                    ],
+                    "displayed": [
+                      1280,
+                      800
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-3-hibrida",
+                "motionIntervalMs": 515.3999999985099,
+                "motion": {
+                  "intervalMs": 515.3999999985099,
+                  "movingShare": 0.0543046875,
+                  "movingCells": 24
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 515.3999999985099,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t000-phone",
+                "seed": 1001,
+                "step": 0,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 514.5999999940395,
+                "motion": {
+                  "intervalMs": 514.5999999940395,
+                  "movingShare": 0.037671311486477364,
+                  "movingCells": 28
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 514.5999999940395,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t010-phone",
+                "seed": 1001,
+                "step": 10,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 515.5999999940395,
+                "motion": {
+                  "intervalMs": 515.5999999940395,
+                  "movingShare": 0.05977403761763951,
+                  "movingCells": 27
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 515.5999999940395,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t030-phone",
+                "seed": 1001,
+                "step": 30,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-2-mutasi",
+                "motionIntervalMs": 514.1000000014901,
+                "motion": {
+                  "intervalMs": 514.1000000014901,
+                  "movingShare": 0.14180877924953755,
+                  "movingCells": 33
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 514.1000000014901,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1001-t197-phone",
+                "seed": 1001,
+                "step": 197,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-3-hibrida",
+                "motionIntervalMs": 511.8999999985099,
+                "motion": {
+                  "intervalMs": 511.8999999985099,
+                  "movingShare": 0.08932535342487949,
+                  "movingCells": 46
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 511.8999999985099,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t000-phone",
+                "seed": 1002,
+                "step": 0,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 510.80000000447035,
+                "motion": {
+                  "intervalMs": 510.80000000447035,
+                  "movingShare": 0.037741523878964636,
+                  "movingCells": 28
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 510.80000000447035,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t010-phone",
+                "seed": 1002,
+                "step": 10,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-1-dasar",
+                "motionIntervalMs": 515.5,
+                "motion": {
+                  "intervalMs": 515.5,
+                  "movingShare": 0.06048595077031096,
+                  "movingCells": 26
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 515.5,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t030-phone",
+                "seed": 1002,
+                "step": 30,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [
+                  {
+                    "name": "#meter-panic",
+                    "area": 6684.564208984375,
+                    "contentShare": 0.7271252804284883
+                  }
+                ],
+                "sceneAudit": null,
+                "phase": "tahap-2-mutasi",
+                "motionIntervalMs": 514.6000000014901,
+                "motion": {
+                  "intervalMs": 514.6000000014901,
+                  "movingShare": 0.1498629508108181,
+                  "movingCells": 37
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 514.6000000014901,
+                    "reason": null
+                  }
+                ]
+              },
+              {
+                "id": "s1002-t217-phone",
+                "seed": 1002,
+                "step": 217,
+                "viewport": "phone",
+                "dpr": 3,
+                "stage": "#world",
+                "canvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "stageCanvases": [
+                  {
+                    "name": "#stage",
+                    "backing": [
+                      1170,
+                      2532
+                    ],
+                    "displayed": [
+                      390,
+                      844
+                    ],
+                    "widthRatio": 1,
+                    "heightRatio": 1
+                  }
+                ],
+                "outsideShare": 0,
+                "panels": [],
+                "sceneAudit": null,
+                "phase": "tahap-3-hibrida",
+                "motionIntervalMs": 516,
+                "motion": {
+                  "intervalMs": 516,
+                  "movingShare": 0.08102982676442393,
+                  "movingCells": 45
+                },
+                "motionReason": null,
+                "lighting": null,
+                "motionAttempts": [
+                  {
+                    "intervalMs": 516,
+                    "reason": null
+                  }
+                ]
+              }
+            ],
+            "staging": {
+              "status": "PASS",
+              "summary": "A15 and A17 pass on 12 staging cases; A16 not applicable: Peta komando taktis top-down berfokus pada simpul wilayah dan rute transportasi tanpa karakter berpijak.",
+              "details": {
+                "checks": {
+                  "A15": {
+                    "problems": [],
+                    "unavailable": [],
+                    "status": "PASS"
+                  },
+                  "A16": {
+                    "status": "NOT_APPLICABLE",
+                    "reason": "Peta komando taktis top-down berfokus pada simpul wilayah dan rute transportasi tanpa karakter berpijak.",
+                    "problems": [],
+                    "unavailable": []
+                  },
+                  "A17": {
+                    "problems": [],
+                    "unavailable": [],
+                    "status": "PASS"
+                  }
+                },
+                "cases": [
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "id",
+                    "case": "informed-1",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [],
+                    "measured": 45,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 2.5
+                    },
+                    "maxResponseGap": 18.100000001490116,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "id",
+                    "case": "informed-99",
+                    "seed": 1001,
+                    "action": "pilih-osea",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-meko",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-antivirus",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-sava",
+                      "tunggu",
+                      "tab-lingkungan",
+                      "aksi-masker",
+                      "pilih-atla",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-antivirus",
+                      "pilih-nusantara",
+                      "pilih-medi",
+                      "pilih-sela",
+                      "aksi-icu",
+                      "aksi-icu",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-medi",
+                      "pilih-sava",
+                      "pilih-kauk",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-indu",
+                      "tab-sosial",
+                      "pilih-sava",
+                      "pilih-amut",
+                      "pilih-nusantara",
+                      "pilih-meko",
+                      "tunggu",
+                      "pilih-atla",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-stimulus",
+                      "aksi-edukasi",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-stimulus",
+                      "pilih-nusantara",
+                      "pilih-timu",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "pilih-indu",
+                      "pilih-osea",
+                      "pilih-amaz",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-atla",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-amaz",
+                      "pilih-kauk",
+                      "tunggu"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-osea",
+                      "ms": 8
+                    },
+                    "maxResponseGap": 18,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "id",
+                    "case": "informed-197",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-meko",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-antivirus",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-sava",
+                      "tunggu",
+                      "tab-lingkungan",
+                      "aksi-masker",
+                      "pilih-atla",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-antivirus",
+                      "pilih-nusantara",
+                      "pilih-medi",
+                      "pilih-sela",
+                      "aksi-icu",
+                      "aksi-icu",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-medi",
+                      "pilih-sava",
+                      "pilih-kauk",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-indu",
+                      "tab-sosial",
+                      "pilih-sava",
+                      "pilih-amut",
+                      "pilih-nusantara",
+                      "pilih-meko",
+                      "tunggu",
+                      "pilih-atla",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-stimulus",
+                      "aksi-edukasi",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-stimulus",
+                      "pilih-nusantara",
+                      "pilih-timu",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "pilih-indu",
+                      "pilih-osea",
+                      "pilih-amaz",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-atla",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-amaz",
+                      "pilih-kauk",
+                      "tunggu",
+                      "pilih-osea",
+                      "aksi-tim-cepat",
+                      "pilih-indu",
+                      "pilih-timu",
+                      "aksi-edukasi",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-amaz",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "pilih-indu",
+                      "pilih-amaz",
+                      "tab-medis",
+                      "pilih-indu",
+                      "pilih-sava",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "pilih-meko",
+                      "tab-medis",
+                      "pilih-timu",
+                      "tab-sosial",
+                      "pilih-nusantara",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-timu",
+                      "tab-transportasi",
+                      "aksi-lockdown",
+                      "pilih-nusantara",
+                      "tab-sosial",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-sela",
+                      "aksi-tim-cepat",
+                      "pilih-kauk",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-meko",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-osea",
+                      "aksi-edukasi",
+                      "aksi-edukasi",
+                      "pilih-kauk",
+                      "tunggu",
+                      "pilih-timu",
+                      "pilih-amaz",
+                      "pilih-indu",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "tab-transportasi",
+                      "tab-sosial",
+                      "tab-lingkungan",
+                      "pilih-indu",
+                      "tab-medis",
+                      "pilih-nusantara",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-rapid-test",
+                      "pilih-osea",
+                      "tunggu",
+                      "pilih-atla",
+                      "pilih-nusantara",
+                      "pilih-indu",
+                      "pilih-amut",
+                      "pilih-timu",
+                      "pilih-medi",
+                      "aksi-antivirus",
+                      "tab-lingkungan",
+                      "aksi-air",
+                      "aksi-air",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-rapid-test",
+                      "aksi-vaksin",
+                      "aksi-vaksin",
+                      "aksi-antivirus",
+                      "pilih-timu",
+                      "tab-sosial",
+                      "tab-medis",
+                      "tab-transportasi",
+                      "pilih-medi",
+                      "pilih-kauk",
+                      "aksi-tutup-rute",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-icu",
+                      "tunggu",
+                      "aksi-vaksin"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 4.4000000059604645
+                    },
+                    "maxResponseGap": 18.400000005960464,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "desktop",
+                    "width": 1280,
+                    "height": 800,
+                    "locale": "id",
+                    "case": "idle-19",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 10.899999998509884
+                    },
+                    "maxResponseGap": 17.799999997019768,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "id",
+                    "case": "informed-1",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 7.700000002980232
+                    },
+                    "maxResponseGap": 18,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "id",
+                    "case": "informed-99",
+                    "seed": 1001,
+                    "action": "pilih-osea",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-meko",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-antivirus",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-sava",
+                      "tunggu",
+                      "tab-lingkungan",
+                      "aksi-masker",
+                      "pilih-atla",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-antivirus",
+                      "pilih-nusantara",
+                      "pilih-medi",
+                      "pilih-sela",
+                      "aksi-icu",
+                      "aksi-icu",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-medi",
+                      "pilih-sava",
+                      "pilih-kauk",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-indu",
+                      "tab-sosial",
+                      "pilih-sava",
+                      "pilih-amut",
+                      "pilih-nusantara",
+                      "pilih-meko",
+                      "tunggu",
+                      "pilih-atla",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-stimulus",
+                      "aksi-edukasi",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-stimulus",
+                      "pilih-nusantara",
+                      "pilih-timu",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "pilih-indu",
+                      "pilih-osea",
+                      "pilih-amaz",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-atla",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-amaz",
+                      "pilih-kauk",
+                      "tunggu"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-osea",
+                      "ms": 2.5999999940395355
+                    },
+                    "maxResponseGap": 17.600000001490116,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "id",
+                    "case": "informed-197",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-meko",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-antivirus",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-sava",
+                      "tunggu",
+                      "tab-lingkungan",
+                      "aksi-masker",
+                      "pilih-atla",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-antivirus",
+                      "pilih-nusantara",
+                      "pilih-medi",
+                      "pilih-sela",
+                      "aksi-icu",
+                      "aksi-icu",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-medi",
+                      "pilih-sava",
+                      "pilih-kauk",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-indu",
+                      "tab-sosial",
+                      "pilih-sava",
+                      "pilih-amut",
+                      "pilih-nusantara",
+                      "pilih-meko",
+                      "tunggu",
+                      "pilih-atla",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-stimulus",
+                      "aksi-edukasi",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-stimulus",
+                      "pilih-nusantara",
+                      "pilih-timu",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "pilih-indu",
+                      "pilih-osea",
+                      "pilih-amaz",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-atla",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-amaz",
+                      "pilih-kauk",
+                      "tunggu",
+                      "pilih-osea",
+                      "aksi-tim-cepat",
+                      "pilih-indu",
+                      "pilih-timu",
+                      "aksi-edukasi",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-amaz",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "pilih-indu",
+                      "pilih-amaz",
+                      "tab-medis",
+                      "pilih-indu",
+                      "pilih-sava",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "pilih-meko",
+                      "tab-medis",
+                      "pilih-timu",
+                      "tab-sosial",
+                      "pilih-nusantara",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-timu",
+                      "tab-transportasi",
+                      "aksi-lockdown",
+                      "pilih-nusantara",
+                      "tab-sosial",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-sela",
+                      "aksi-tim-cepat",
+                      "pilih-kauk",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-meko",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-osea",
+                      "aksi-edukasi",
+                      "aksi-edukasi",
+                      "pilih-kauk",
+                      "tunggu",
+                      "pilih-timu",
+                      "pilih-amaz",
+                      "pilih-indu",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "tab-transportasi",
+                      "tab-sosial",
+                      "tab-lingkungan",
+                      "pilih-indu",
+                      "tab-medis",
+                      "pilih-nusantara",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-rapid-test",
+                      "pilih-osea",
+                      "tunggu",
+                      "pilih-atla",
+                      "pilih-nusantara",
+                      "pilih-indu",
+                      "pilih-amut",
+                      "pilih-timu",
+                      "pilih-medi",
+                      "aksi-antivirus",
+                      "tab-lingkungan",
+                      "aksi-air",
+                      "aksi-air",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-rapid-test",
+                      "aksi-vaksin",
+                      "aksi-vaksin",
+                      "aksi-antivirus",
+                      "pilih-timu",
+                      "tab-sosial",
+                      "tab-medis",
+                      "tab-transportasi",
+                      "pilih-medi",
+                      "pilih-kauk",
+                      "aksi-tutup-rute",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-icu",
+                      "tunggu",
+                      "aksi-vaksin"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 16.69999999552965
+                    },
+                    "maxResponseGap": 17.30000000447035,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "phone",
+                    "width": 390,
+                    "height": 844,
+                    "locale": "id",
+                    "case": "idle-19",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 5.299999997019768
+                    },
+                    "maxResponseGap": 17.700000002980232,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "id",
+                    "case": "informed-1",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 11.699999995529652
+                    },
+                    "maxResponseGap": 17.299999997019768,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "id",
+                    "case": "informed-99",
+                    "seed": 1001,
+                    "action": "pilih-osea",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-meko",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-antivirus",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-sava",
+                      "tunggu",
+                      "tab-lingkungan",
+                      "aksi-masker",
+                      "pilih-atla",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-antivirus",
+                      "pilih-nusantara",
+                      "pilih-medi",
+                      "pilih-sela",
+                      "aksi-icu",
+                      "aksi-icu",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-medi",
+                      "pilih-sava",
+                      "pilih-kauk",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-indu",
+                      "tab-sosial",
+                      "pilih-sava",
+                      "pilih-amut",
+                      "pilih-nusantara",
+                      "pilih-meko",
+                      "tunggu",
+                      "pilih-atla",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-stimulus",
+                      "aksi-edukasi",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-stimulus",
+                      "pilih-nusantara",
+                      "pilih-timu",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "pilih-indu",
+                      "pilih-osea",
+                      "pilih-amaz",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-atla",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-amaz",
+                      "pilih-kauk",
+                      "tunggu"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-osea",
+                      "ms": 10.900000005960464
+                    },
+                    "maxResponseGap": 17.799999997019768,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "id",
+                    "case": "informed-197",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-meko",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-antivirus",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-sava",
+                      "tunggu",
+                      "tab-lingkungan",
+                      "aksi-masker",
+                      "pilih-atla",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-antivirus",
+                      "pilih-nusantara",
+                      "pilih-medi",
+                      "pilih-sela",
+                      "aksi-icu",
+                      "aksi-icu",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-medi",
+                      "pilih-sava",
+                      "pilih-kauk",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-indu",
+                      "tab-sosial",
+                      "pilih-sava",
+                      "pilih-amut",
+                      "pilih-nusantara",
+                      "pilih-meko",
+                      "tunggu",
+                      "pilih-atla",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-stimulus",
+                      "aksi-edukasi",
+                      "pilih-amut",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-stimulus",
+                      "pilih-nusantara",
+                      "pilih-timu",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-osea",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "pilih-indu",
+                      "pilih-osea",
+                      "pilih-amaz",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-atla",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-amaz",
+                      "pilih-kauk",
+                      "tunggu",
+                      "pilih-osea",
+                      "aksi-tim-cepat",
+                      "pilih-indu",
+                      "pilih-timu",
+                      "aksi-edukasi",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "tunggu",
+                      "pilih-amut",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "tunggu",
+                      "pilih-indu",
+                      "pilih-amaz",
+                      "aksi-edukasi",
+                      "aksi-stimulus",
+                      "pilih-indu",
+                      "pilih-amaz",
+                      "tab-medis",
+                      "pilih-indu",
+                      "pilih-sava",
+                      "tab-sosial",
+                      "aksi-stimulus",
+                      "pilih-amut",
+                      "pilih-meko",
+                      "tab-medis",
+                      "pilih-timu",
+                      "tab-sosial",
+                      "pilih-nusantara",
+                      "aksi-tim-cepat",
+                      "tunggu",
+                      "pilih-meko",
+                      "aksi-edukasi",
+                      "pilih-timu",
+                      "tab-transportasi",
+                      "aksi-lockdown",
+                      "pilih-nusantara",
+                      "tab-sosial",
+                      "tunggu",
+                      "tunggu",
+                      "aksi-edukasi",
+                      "pilih-sela",
+                      "aksi-tim-cepat",
+                      "pilih-kauk",
+                      "tunggu",
+                      "tab-medis",
+                      "pilih-meko",
+                      "aksi-vaksin",
+                      "tab-sosial",
+                      "pilih-osea",
+                      "aksi-edukasi",
+                      "aksi-edukasi",
+                      "pilih-kauk",
+                      "tunggu",
+                      "pilih-timu",
+                      "pilih-amaz",
+                      "pilih-indu",
+                      "aksi-edukasi",
+                      "pilih-atla",
+                      "tab-transportasi",
+                      "tab-sosial",
+                      "tab-lingkungan",
+                      "pilih-indu",
+                      "tab-medis",
+                      "pilih-nusantara",
+                      "tunggu",
+                      "pilih-timu",
+                      "aksi-rapid-test",
+                      "pilih-osea",
+                      "tunggu",
+                      "pilih-atla",
+                      "pilih-nusantara",
+                      "pilih-indu",
+                      "pilih-amut",
+                      "pilih-timu",
+                      "pilih-medi",
+                      "aksi-antivirus",
+                      "tab-lingkungan",
+                      "aksi-air",
+                      "aksi-air",
+                      "tab-medis",
+                      "aksi-icu",
+                      "aksi-rapid-test",
+                      "aksi-vaksin",
+                      "aksi-vaksin",
+                      "aksi-antivirus",
+                      "pilih-timu",
+                      "tab-sosial",
+                      "tab-medis",
+                      "tab-transportasi",
+                      "pilih-medi",
+                      "pilih-kauk",
+                      "aksi-tutup-rute",
+                      "pilih-osea",
+                      "tab-medis",
+                      "aksi-icu",
+                      "tunggu",
+                      "aksi-vaksin"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 16.80000000447035
+                    },
+                    "maxResponseGap": 18.5,
+                    "changed": true
+                  },
+                  {
+                    "viewport": "narrow",
+                    "width": 320,
+                    "height": 568,
+                    "locale": "id",
+                    "case": "idle-19",
+                    "seed": 1001,
+                    "action": "tunggu",
+                    "prefix": [
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu",
+                      "tunggu"
+                    ],
+                    "measured": 44,
+                    "focal": false,
+                    "grounded": 0,
+                    "continuous": 0,
+                    "badWitness": false,
+                    "firstReaction": {
+                      "actor": "wilayah-amut",
+                      "ms": 8.899999998509884
+                    },
+                    "maxResponseGap": 18.19999999552965,
+                    "changed": true
+                  }
+                ],
+                "limits": {
+                  "faceShare": 0.5,
+                  "actorShare": 0.3,
+                  "targetShare": 0.35,
+                  "contactShare": 0.05,
+                  "contactPixels": 2,
+                  "rootShare": 0.35,
+                  "rootHeightsPerSecond": 8,
+                  "responseMs": 300,
+                  "watchMs": 700,
+                  "maxFrameGapMs": 80
+                },
+                "declared": true
+              }
+            }
+          }
+        },
+        "shots": {
+          "status": "NOT_APPLICABLE",
+          "summary": "A13 is relative to a supplied image board",
+          "details": {}
+        },
+        "style": {
+          "status": "PASS",
+          "summary": "Hand-built look. STYLE003 and STYLE004 NOT_APPLICABLE",
+          "details": {
+            "source": "project",
+            "checks": {
+              "STYLE003": "NOT_APPLICABLE",
+              "STYLE004": "NOT_APPLICABLE"
+            },
+            "projectStyleDigest": "sha256:3c263d4309f3518638279e5765657e84739af28a02471281dd76288f2e3a5485",
+            "problems": [],
+            "witness": {
+              "palette": [
+                "#1F344D",
+                "#34D399",
+                "clamp(20px, 1.5vw, 24px)",
+                "#8FA6BE",
+                "clamp(16px, 1vw, 18px)",
+                "#38BDF8",
+                "\"JetBrains Mono\", \"Consolas\", monospace",
+                "#22D3EE",
+                "rgba(10, 20, 32, 0.45)",
+                "rgba(9, 17, 28, 0.5)",
+                "#FACC15",
+                "#EF4444",
+                "clamp(16px, 0.95vw, 18px)",
+                "#0E1824",
+                "#22C55E",
+                "\"Inter\", \"Segoe UI\", system-ui, sans-serif",
+                "#E6F1FA",
+                "#E6F1FA",
+                "#070D14",
+                "18px",
+                "#F97316"
+              ],
+              "properties": {
+                "--project-font": "\"Inter\", \"Segoe UI\", system-ui, sans-serif",
+                "--project-mono": "\"JetBrains Mono\", \"Consolas\", monospace",
+                "--project-body": "18px"
+              },
+              "fontLoaded": false,
+              "missingColors": [],
+              "missingProperties": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:2e26e6741f92bb2899371ed49b2444a37c44598dcdae8ee7376b3fde46c3a1d4",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:2e26e6741f92bb2899371ed49b2444a37c44598dcdae8ee7376b3fde46c3a1d4"
+  },
+  "reportFile": "qa/subsets/art/verification.json",
+  "savedFullReport": null
+}

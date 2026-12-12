@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T04:34:31.282Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "coverage": {
+      "status": "PASS",
+      "summary": "6/6 rules exercised in 24 held-out episodes",
+      "details": {
+        "covered": 6,
+        "total": 6,
+        "fraction": 1,
+        "episodes": 24,
+        "rules": [
+          {
+            "id": "K1",
+            "follow": 44,
+            "violate": 3,
+            "episodes": 15
+          },
+          {
+            "id": "K2",
+            "follow": 71,
+            "violate": 0,
+            "episodes": 12
+          },
+          {
+            "id": "K3",
+            "follow": 23,
+            "violate": 0,
+            "episodes": 6
+          },
+          {
+            "id": "K4",
+            "follow": 4,
+            "violate": 0,
+            "episodes": 2
+          },
+          {
+            "id": "K5",
+            "follow": 2,
+            "violate": 0,
+            "episodes": 2
+          },
+          {
+            "id": "K6",
+            "follow": 335,
+            "violate": 0,
+            "episodes": 12
+          }
+        ],
+        "missing": [],
+        "phases": [],
+        "missingPhases": [],
+        "content": [],
+        "missingContent": [],
+        "deferredPolicies": [],
+        "deferredPolicyDetails": [],
+        "trustedPolicies": [
+          {
+            "policy": "informed",
+            "file": "agents/informed.mjs",
+            "hashes": {
+              "agents/informed.mjs": "855ae4170544a3da6d97e5d261398ba95f25d2e7582506a79835c42284037993"
+            },
+            "via": "ga trust"
+          }
+        ],
+        "unknownTags": [],
+        "sampled": [
+          {
+            "runner": "headless",
+            "policy": "random",
+            "policyFile": null,
+            "difficulty": 1,
+            "seeds": [
+              411274,
+              434769,
+              402668,
+              488235
+            ],
+            "exercised": [
+              "K1"
+            ]
+          },
+          {
+            "runner": "headless",
+            "policy": "random",
+            "policyFile": null,
+            "difficulty": 2,
+            "seeds": [
+              411274,
+              434769,
+              402668,
+              488235
+            ],
+            "exercised": [
+              "K1"
+            ]
+          },
+          {
+            "runner": "headless",
+            "policy": "random",
+            "policyFile": null,
+            "difficulty": 3,
+            "seeds": [
+              411274,
+              434769,
+              402668,
+              488235
+            ],
+            "exercised": [
+              "K1"
+            ]
+          },
+          {
+            "runner": "headless",
+            "policy": "informed",
+            "policyFile": "agents/informed.mjs",
+            "difficulty": 1,
+            "seeds": [
+              411274,
+              434769,
+              402668,
+              488235
+            ],
+            "exercised": [
+              "K1",
+              "K2",
+              "K3",
+              "K6"
+            ]
+          },
+          {
+            "runner": "headless",
+            "policy": "informed",
+            "policyFile": "agents/informed.mjs",
+            "difficulty": 2,
+            "seeds": [
+              411274,
+              434769,
+              402668,
+              488235
+            ],
+            "exercised": [
+              "K1",
+              "K2",
+              "K3",
+              "K4",
+              "K6"
+            ]
+          },
+          {
+            "runner": "headless",
+            "policy": "informed",
+            "policyFile": "agents/informed.mjs",
+            "difficulty": 3,
+            "seeds": [
+              411274,
+              434769,
+              402668,
+              488235
+            ],
+            "exercised": [
+              "K1",
+              "K2",
+              "K3",
+              "K4",
+              "K5",
+              "K6"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:76b7fe4a3516b460ced8cc4f105083ca34d1fd7e73c70d8a484e7086ceab2fad",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:76b7fe4a3516b460ced8cc4f105083ca34d1fd7e73c70d8a484e7086ceab2fad"
+  },
+  "reportFile": "qa/subsets/coverage/verification.json",
+  "savedFullReport": null
+}

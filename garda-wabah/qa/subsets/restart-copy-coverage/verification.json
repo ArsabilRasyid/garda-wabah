@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T04:31:47.051Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "restart": {
+      "status": "PASS",
+      "summary": "Player Restart works and reset and snapshot/restore are exact",
+      "details": {
+        "h0": "b168e26f",
+        "mid": "b3713efb",
+        "h1": "b168e26f",
+        "restoreOk": true,
+        "playerRestart": {
+          "policy": "random",
+          "statusBefore": "lost",
+          "steps": 28,
+          "statusAfter": "playing"
+        }
+      }
+    },
+    "copy": {
+      "status": "PASS",
+      "summary": "shipped locales have plain titles and short copy with terms introduced in the world",
+      "details": {
+        "problems": [],
+        "unavailable": [],
+        "locales": {
+          "id": {
+            "lines": 129,
+            "sampledFrames": 128,
+            "maxSentence": 13,
+            "estimatedLongestLineSeconds": 5,
+            "readingMetric": null,
+            "maxReadingScore": null,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    },
+    "coverage": {
+      "status": "FAIL",
+      "summary": "Undeclared action id tab-lingkungan",
+      "details": {
+        "trustedPolicies": []
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:b22de35ccc06698c34fe1f697045db833c0b0f35d9c2b204b27c05f88fa84a37",
+  "runtimeDigest": "bc7d96346f60100a5ea83e6799c8e43eb3c280995ff77c96e377c405b847eab8",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:b22de35ccc06698c34fe1f697045db833c0b0f35d9c2b204b27c05f88fa84a37"
+  },
+  "reportFile": "qa/subsets/restart-copy-coverage/verification.json",
+  "savedFullReport": null
+}

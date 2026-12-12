@@ -1,0 +1,153 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "action-tutup-rute",
+    "seed": 1,
+    "prefix": [
+      "tab-transportasi"
+    ],
+    "action": "aksi-tutup-rute"
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "action-tutup-rute",
+    "seed": 1,
+    "prefix": [
+      "tab-transportasi"
+    ],
+    "action": "aksi-tutup-rute",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim\\shots\\anim\\1280x800\\action-tutup-rute.motion.replay.json",
+    "actionKey": [
+      "tahap-1-dasar",
+      "aksi-tutup-rute"
+    ],
+    "perf": {
+      "frames": 55,
+      "p95Ms": 17.799999997019768,
+      "maxGapMs": 19.100000001490116
+    },
+    "timingTrials": [
+      {
+        "frames": 55,
+        "p95Ms": 17.799999997019768,
+        "maxGapMs": 19.100000001490116
+      }
+    ],
+    "normal": [
+      {
+        "ms": 32,
+        "cue": 1444,
+        "motion": 1444,
+        "idleMotion": 101
+      },
+      {
+        "ms": 64,
+        "cue": 1489,
+        "motion": 500,
+        "idleMotion": 109
+      },
+      {
+        "ms": 96,
+        "cue": 1520,
+        "motion": 563,
+        "idleMotion": 112
+      },
+      {
+        "ms": 160,
+        "cue": 1595,
+        "motion": 937,
+        "idleMotion": 148
+      },
+      {
+        "ms": 224,
+        "cue": 1674,
+        "motion": 1067,
+        "idleMotion": 124
+      },
+      {
+        "ms": 304,
+        "cue": 1707,
+        "motion": 1218,
+        "idleMotion": 153
+      },
+      {
+        "ms": 600,
+        "cue": 1532,
+        "motion": 1085,
+        "idleMotion": 192
+      },
+      {
+        "ms": 1008,
+        "cue": 1086,
+        "motion": 461,
+        "idleMotion": 265
+      }
+    ],
+    "reduced": [
+      {
+        "ms": 32,
+        "cue": 1091,
+        "motion": 1091,
+        "idleMotion": 0
+      },
+      {
+        "ms": 64,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 96,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 160,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 224,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 304,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 600,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 1008,
+        "cue": 1091,
+        "motion": 0,
+        "idleMotion": 0
+      }
+    ],
+    "baseline": [
+      0,
+      0
+    ],
+    "minimum": 52,
+    "motionDensity": {
+      "idle": 1,
+      "action": 1
+    },
+    "reducedPeak": 0,
+    "problems": [],
+    "browserMs": 10396
+  }
+}

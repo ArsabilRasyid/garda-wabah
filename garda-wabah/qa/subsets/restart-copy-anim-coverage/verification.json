@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T04:23:07.854Z",
+  "scope": "subset",
+  "status": "FAIL",
+  "suites": {
+    "restart": {
+      "status": "FAIL",
+      "summary": "Player Restart did not appear on the result screen",
+      "details": {
+        "h0": "b168e26f",
+        "mid": "b3713efb",
+        "h1": "b168e26f",
+        "restoreOk": true,
+        "playerRestart": {
+          "policy": "random",
+          "statusBefore": "lost",
+          "steps": 28,
+          "error": "locator.waitFor: Timeout 12000ms exceeded."
+        }
+      }
+    },
+    "copy": {
+      "status": "FAIL",
+      "summary": "2 problems: id: show the localized title on the first screen with [data-ga-copy=\"title\"] · id: show the localized subtitle on the first screen with [data-ga-copy=\"subtitle\"]",
+      "details": {
+        "problems": [
+          "id: show the localized title on the first screen with [data-ga-copy=\"title\"]",
+          "id: show the localized subtitle on the first screen with [data-ga-copy=\"subtitle\"]"
+        ],
+        "unavailable": [],
+        "locales": {
+          "id": {
+            "lines": 129,
+            "sampledFrames": 128,
+            "maxSentence": 13,
+            "estimatedLongestLineSeconds": 5,
+            "readingMetric": null,
+            "maxReadingScore": null,
+            "knownTermCounts": {},
+            "jargonDensity": 0,
+            "unexplained": {}
+          }
+        }
+      }
+    },
+    "anim": {
+      "status": "FAIL",
+      "summary": "advance-day: page.evaluate: Error: action \"tunggu\" is idle; give terminal: \"won\" or \"lost\" only if its live click triggers that ending; uncovered phase and action pairs [[\"tahap-1-dasar\",\"pilih-amut\"],[\"tahap-1-dasar\",\"pilih-atla\"],[\"tahap-1-dasar\",\"pilih-kauk\"],[\"tahap-1-dasar\",\"pilih-timu\"],[\"tahap-1-dasar\",\"pilih-indu\"],[\"tahap-1-dasar\",\"pilih-meko\"],[\"tahap-1-dasar\",\"pilih-amaz\"],[\"tahap-1-dasar\",\"pilih-sava\"],[\"tahap-1-dasar\",\"pilih-sela\"],[\"tahap-1-dasar\",\"pilih-osea\"],[\"tahap-1-dasar\",\"tab-lingkungan\"],[\"tahap-1-dasar\",\"tab-transportasi\"],[\"tahap-1-dasar\",\"tab-sosial\"],[\"tahap-1-dasar\",\"aksi-icu\"],[\"tahap-1-dasar\",\"aksi-antivirus\"],[\"tahap-1-dasar\",\"aksi-vaksin\"],[\"tahap-1-dasar\",\"pilih-medi\"]]",
+      "details": {
+        "evidence": [
+          {
+            "id": "select-region",
+            "seed": 1,
+            "prefix": [],
+            "action": "pilih-nusantara",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\restart-copy-anim-coverage\\shots\\anim\\1280x800\\select-region.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "pilih-nusantara"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 18.199999999254942,
+              "maxGapMs": 18.599999997764826
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 18.199999999254942,
+                "maxGapMs": 18.599999997764826
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 90865,
+                "motion": 90865,
+                "idleMotion": 104
+              },
+              {
+                "ms": 64,
+                "cue": 90960,
+                "motion": 548,
+                "idleMotion": 97
+              },
+              {
+                "ms": 96,
+                "cue": 91096,
+                "motion": 740,
+                "idleMotion": 92
+              },
+              {
+                "ms": 160,
+                "cue": 90886,
+                "motion": 984,
+                "idleMotion": 137
+              },
+              {
+                "ms": 224,
+                "cue": 90950,
+                "motion": 1124,
+                "idleMotion": 142
+              },
+              {
+                "ms": 304,
+                "cue": 91258,
+                "motion": 1428,
+                "idleMotion": 161
+              },
+              {
+                "ms": 600,
+                "cue": 91284,
+                "motion": 2205,
+                "idleMotion": 317
+              },
+              {
+                "ms": 1008,
+                "cue": 90753,
+                "motion": 1927,
+                "idleMotion": 419
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 90734,
+                "motion": 90734,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 90734,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 12639
+          },
+          {
+            "id": "rapid-test",
+            "seed": 1,
+            "prefix": [
+              "pilih-nusantara"
+            ],
+            "action": "aksi-rapid-test",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\restart-copy-anim-coverage\\shots\\anim\\1280x800\\rapid-test.motion.replay.json",
+            "actionKey": [
+              "tahap-1-dasar",
+              "aksi-rapid-test"
+            ],
+            "perf": {
+              "frames": 55,
+              "p95Ms": 19,
+              "maxGapMs": 22.599999997764826
+            },
+            "timingTrials": [
+              {
+                "frames": 55,
+                "p95Ms": 19,
+                "maxGapMs": 22.599999997764826
+              }
+            ],
+            "normal": [
+              {
+                "ms": 32,
+                "cue": 71268,
+                "motion": 71268,
+                "idleMotion": 393
+              },
+              {
+                "ms": 64,
+                "cue": 71321,
+                "motion": 509,
+                "idleMotion": 270
+              },
+              {
+                "ms": 96,
+                "cue": 71349,
+                "motion": 580,
+                "idleMotion": 458
+              },
+              {
+                "ms": 160,
+                "cue": 71427,
+                "motion": 956,
+                "idleMotion": 541
+              },
+              {
+                "ms": 224,
+                "cue": 71522,
+                "motion": 1104,
+                "idleMotion": 387
+              },
+              {
+                "ms": 304,
+                "cue": 71533,
+                "motion": 1247,
+                "idleMotion": 227
+              },
+              {
+                "ms": 600,
+                "cue": 71476,
+                "motion": 1201,
+                "idleMotion": 892
+              },
+              {
+                "ms": 1008,
+                "cue": 70904,
+                "motion": 572,
+                "idleMotion": 1642
+              }
+            ],
+            "reduced": [
+              {
+                "ms": 32,
+                "cue": 70904,
+                "motion": 70904,
+                "idleMotion": 0
+              },
+              {
+                "ms": 64,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 96,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 160,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 224,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 304,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 600,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              },
+              {
+                "ms": 1008,
+                "cue": 70904,
+                "motion": 0,
+                "idleMotion": 0
+              }
+            ],
+            "baseline": [
+              0,
+              0
+            ],
+            "minimum": 52,
+            "motionDensity": {
+              "idle": 1,
+              "action": 1
+            },
+            "reducedPeak": 0,
+            "problems": [],
+            "browserMs": 15506
+          },
+          {
+            "id": "advance-day",
+            "seed": 1,
+            "prefix": [
+              "pilih-nusantara",
+              "aksi-rapid-test"
+            ],
+            "action": "tunggu",
+            "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\restart-copy-anim-coverage\\shots\\anim\\1280x800\\advance-day.motion.replay.json",
+            "problems": [
+              "page.evaluate: Error: action \"tunggu\" is idle; give terminal: \"won\" or \"lost\" only if its live click triggers that ending"
+            ],
+            "browserMs": 2147
+          }
+        ],
+        "uncovered": [
+          [
+            "tahap-1-dasar",
+            "pilih-amut"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-atla"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-kauk"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-timu"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-indu"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-meko"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-amaz"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-sava"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-sela"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-osea"
+          ],
+          [
+            "tahap-1-dasar",
+            "tab-lingkungan"
+          ],
+          [
+            "tahap-1-dasar",
+            "tab-transportasi"
+          ],
+          [
+            "tahap-1-dasar",
+            "tab-sosial"
+          ],
+          [
+            "tahap-1-dasar",
+            "aksi-icu"
+          ],
+          [
+            "tahap-1-dasar",
+            "aksi-antivirus"
+          ],
+          [
+            "tahap-1-dasar",
+            "aksi-vaksin"
+          ],
+          [
+            "tahap-1-dasar",
+            "pilih-medi"
+          ]
+        ],
+        "budget": {
+          "p95Ms": 22,
+          "maxGapMs": 100,
+          "minFrames": 24
+        },
+        "timingMs": 900,
+        "timingWarmupGestures": 1,
+        "minimumMotionDensity": 0.5,
+        "sampleMs": [
+          32,
+          64,
+          96,
+          160,
+          224,
+          304,
+          600,
+          1008
+        ]
+      }
+    },
+    "coverage": {
+      "status": "FAIL",
+      "summary": "Unknown space type at Observation.regions[0].asimtomatik",
+      "details": {
+        "trustedPolicies": []
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:727afd56aa590634e0ec49c1cb9baf07087925e639d224019dbdc04518b327ec",
+  "runtimeDigest": "715152365b0bed393bf24f824f6dadc691adabaa884d3f5055a55a5377f2f94d",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:727afd56aa590634e0ec49c1cb9baf07087925e639d224019dbdc04518b327ec"
+  },
+  "reportFile": "qa/subsets/restart-copy-anim-coverage/verification.json",
+  "savedFullReport": null
+}

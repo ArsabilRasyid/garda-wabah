@@ -1,0 +1,31 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "advance-day",
+    "seed": 1,
+    "prefix": [
+      "pilih-nusantara",
+      "aksi-rapid-test"
+    ],
+    "action": "tunggu"
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "advance-day",
+    "seed": 1,
+    "prefix": [
+      "pilih-nusantara",
+      "aksi-rapid-test"
+    ],
+    "action": "tunggu",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\restart-copy-anim-coverage-groundTruth\\shots\\anim\\1280x800\\advance-day.motion.replay.json",
+    "problems": [
+      "page.evaluate: Error: action \"tunggu\" is idle; give terminal: \"won\" or \"lost\" only if its live click triggers that ending"
+    ],
+    "browserMs": 3011
+  }
+}
