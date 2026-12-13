@@ -22,6 +22,10 @@
   let ambGain = null;
   let ambTimer = null;
   let ambChordIndex = 0;
+  // --- Rain bed state (filtered looping noise during extreme-rain events) ---
+  let rainGain = null;
+  let rainSrc = null;
+  let rainOn = false;
   const AMBIENT_CHORDS = [
     [110.0, 164.81, 261.63], // Am9-ish: A2 E3 C4
     [87.31, 130.81, 220.0], // Fmaj: F2 C3 A3
@@ -109,6 +113,42 @@
     }
   }
 
+  // Soft rain bed: looped noise through a lowpass, faded in/out slowly.
+  // Started/stopped by the view when an extreme-rain event is active.
+  function setRain(on) {
+    const c = audio();
+    if (!c || !master || !ambGain) return;
+    const want = Boolean(on) && !muted;
+    if (want === rainOn && (want ? rainSrc !== null : rainSrc === null)) return;
+    rainOn = want;
+    try {
+      if (want && !rainSrc) {
+        const frames = c.sampleRate * 2;
+        const buffer = c.createBuffer(1, frames, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < frames; i += 1) data[i] = Math.random() * 2 - 1;
+        rainSrc = c.createBufferSource();
+        rainSrc.buffer = buffer;
+        rainSrc.loop = true;
+        const filter = c.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 720;
+        rainGain = c.createGain();
+        rainGain.gain.value = 0.0001;
+        rainGain.gain.setTargetAtTime(0.055, c.currentTime, 0.8);
+        rainSrc.connect(filter).connect(rainGain).connect(master);
+        rainSrc.start();
+      } else if (!want && rainSrc && rainGain) {
+        const src = rainSrc;
+        const gain = rainGain;
+        rainSrc = null;
+        rainGain = null;
+        gain.gain.setTargetAtTime(0.0001, c.currentTime, 0.4);
+        setTimeout(() => { try { src.stop(); } catch { /* already stopped */ } }, 900);
+      }
+    } catch { /* rain is dressing only; never break play */ }
+  }
+
   function startAmbience() {
     const c = audio();
     if (!c || ambTimer !== null) return;
@@ -180,6 +220,19 @@
       tone(at, 64, 0.2, { type: 'sine', gain: 0.38, slide: -14, attack: 0.012 });
       tone(at + 0.21, 58, 0.17, { type: 'sine', gain: 0.27, slide: -10, attack: 0.012 });
     },
+    // Distant ambulance wail passing the command centre (new outbreak/mutation).
+    'siren-far': (at) => {
+      tone(at, 650, 0.5, { type: 'triangle', gain: 0.1, slide: 300, attack: 0.09 });
+      tone(at + 0.5, 950, 0.5, { type: 'triangle', gain: 0.12, slide: -300, attack: 0.06 });
+      tone(at + 1.0, 650, 0.5, { type: 'triangle', gain: 0.09, slide: 300, attack: 0.08 });
+      tone(at + 1.5, 950, 0.55, { type: 'triangle', gain: 0.07, slide: -300, attack: 0.1 });
+      hiss(at, 1.9, { gain: 0.02, freq: 2400, q: 0.7 });
+    },
+    // Hospital monitor beep while many patients are critical.
+    monitor: (at) => {
+      tone(at, 880, 0.07, { type: 'sine', gain: 0.1, attack: 0.004 });
+      tone(at + 0.13, 880, 0.05, { type: 'sine', gain: 0.06, attack: 0.004 });
+    },
     // Seasonal event / aid notification: a calm rising pair, never a siren.
     seasonal: (at) => {
       tone(at, 659.25, 0.18, { type: 'triangle', gain: 0.14, attack: 0.03 });
@@ -248,6 +301,7 @@
     } else if (!muted) {
       startAmbience();
     }
+    if (muted) setRain(false); // the view re-requests rain each frame after unmute
     return muted;
   }
 
@@ -257,6 +311,7 @@
     toggle: () => setMuted(!muted),
     startAmbience,
     startMusic: startAmbience,
+    setRain,
     get muted() { return muted; },
     get ambienceStarted() { return ambTimer !== null; },
   };

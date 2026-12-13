@@ -1,19 +1,21 @@
 // Pure deterministic simulation rules for Garda Wabah.
 // No DOM, no Math.random, no Date: only S and tools.
 (() => {
+  // Populations are in thousands of people per region (world total ~11 jt
+  // in game units). Income uses a matching smaller tax factor below.
   const REGION_DEFS = [
-    { id: 'amut', name: 'Metro Am. Utara', category: 'hub', x: 240, y: 270, pop: 360, px: 0, py: 0 },
-    { id: 'atla', name: 'Metro Atlantik', category: 'metro', x: 600, y: 230, pop: 420, px: 1, py: 0 },
-    { id: 'kauk', name: 'Kaukasus Raya', category: 'desa', x: 850, y: 245, pop: 220, px: 2, py: 0 },
-    { id: 'timu', name: 'Megapolis Timur', category: 'metro', x: 1185, y: 255, pop: 560, px: 2, py: 1 },
-    { id: 'medi', name: 'Koridor Mediterania', category: 'hub', x: 690, y: 345, pop: 310, px: 1, py: 1 },
-    { id: 'indu', name: 'Lembah Indus', category: 'metro', x: 945, y: 375, pop: 520, px: 1, py: 2 },
-    { id: 'meko', name: 'Delta Mekong', category: 'tropis', x: 1085, y: 390, pop: 340, px: 2, py: 2 },
-    { id: 'amaz', name: 'Amazonia', category: 'tropis', x: 345, y: 495, pop: 240, px: 0, py: 1 },
-    { id: 'sava', name: 'Savana Tengah', category: 'desa', x: 680, y: 505, pop: 280, px: 0, py: 2 },
-    { id: 'sela', name: 'Hub Selat', category: 'hub', x: 1085, y: 515, pop: 290, px: 1, py: 3 },
-    { id: 'nusantara', name: 'Nusantara Tropis', category: 'tropis', x: 1235, y: 565, pop: 380, px: 2, py: 3 },
-    { id: 'osea', name: 'Oseania Selatan', category: 'hub', x: 1365, y: 635, pop: 180, px: 0, py: 3 },
+    { id: 'amut', name: 'Metro Am. Utara', category: 'hub', x: 240, y: 270, pop: 980, px: 0, py: 0 },
+    { id: 'atla', name: 'Metro Atlantik', category: 'metro', x: 600, y: 230, pop: 1150, px: 1, py: 0 },
+    { id: 'kauk', name: 'Kaukasus Raya', category: 'desa', x: 850, y: 245, pop: 620, px: 2, py: 0 },
+    { id: 'timu', name: 'Megapolis Timur', category: 'metro', x: 1185, y: 255, pop: 1520, px: 2, py: 1 },
+    { id: 'medi', name: 'Koridor Mediterania', category: 'hub', x: 690, y: 345, pop: 860, px: 1, py: 1 },
+    { id: 'indu', name: 'Lembah Indus', category: 'metro', x: 945, y: 375, pop: 1410, px: 1, py: 2 },
+    { id: 'meko', name: 'Delta Mekong', category: 'tropis', x: 1085, y: 390, pop: 930, px: 2, py: 2 },
+    { id: 'amaz', name: 'Amazonia', category: 'tropis', x: 345, y: 495, pop: 660, px: 0, py: 1 },
+    { id: 'sava', name: 'Savana Tengah', category: 'desa', x: 680, y: 505, pop: 760, px: 0, py: 2 },
+    { id: 'sela', name: 'Hub Selat', category: 'hub', x: 1085, y: 515, pop: 790, px: 1, py: 3 },
+    { id: 'nusantara', name: 'Nusantara Tropis', category: 'tropis', x: 1235, y: 565, pop: 1040, px: 2, py: 3 },
+    { id: 'osea', name: 'Oseania Selatan', category: 'hub', x: 1365, y: 635, pop: 490, px: 0, py: 3 },
   ];
 
   const ROUTE_DEFS = [
@@ -817,7 +819,7 @@
       const closedRouteCount = S.routes.filter((r) => r.closed).length;
       let income = S.regions
         .filter((r) => r.statusColor === 'aman' && !r.lockdown)
-        .reduce((sum, r) => sum + Math.max(1, Math.round(r.popTotal * 0.01)), 0);
+        .reduce((sum, r) => sum + Math.max(1, Math.round(r.popTotal * 0.0035)), 0);
       if (S.budgetCrisis) income = Math.round(income * 0.7);
       let policyUpkeep = 0;
       for (const r of S.regions) {

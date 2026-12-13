@@ -29,7 +29,9 @@
   const COLORS = { aman: '#22C55E', waspada: '#FACC15', mewabah: '#F97316', kritis: '#EF4444' };
   const COLORS3 = { aman: 0x22c55e, waspada: 0xfacc15, mewabah: 0xf97316, kritis: 0xef4444 };
   const ROUTE_COLORS = { udara: 0x38bdf8, laut: 0x22c55e, darat: 0xfacc15 };
-  const SPEED_MS = { pause: 0, '1x': 4500, '2x': 2000, '3x': 900 };
+  // One game day per tick. Kept deliberately slow so a commander can read
+  // the guide/cards and react between days; auto-held while reading (below).
+  const SPEED_MS = { pause: 0, '1x': 9000, '2x': 4000, '3x': 1800 };
   const R = 2;
 
   // Real-world anchors for the six fictional pathogens (preserved from the
@@ -364,6 +366,27 @@
     return dust;
   })();
 
+  // Shared biohazard glyph texture for outbreak icons (regions + vehicles).
+  const bioTexture = (() => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    const c = cv.getContext('2d');
+    c.font = '96px system-ui, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = '#ffffff';
+    c.fillText('☣', 64, 70);
+    return new THREE.CanvasTexture(cv);
+  })();
+  function makeBioSprite(scale = 0.14, color = 0xef4444) {
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: bioTexture, color, transparent: true, depthWrite: false,
+    }));
+    sprite.scale.set(scale, scale, 1);
+    sprite.visible = false;
+    return sprite;
+  }
+
   // --- Regions: lat/lon spread wide across the sphere (no label stacking) ---
   // Atlantik was pushed north-west and Mediterania south-east, and Selat
   // north-west of Nusantara, so neighbouring anchors sit ~20-30 degrees
@@ -417,6 +440,10 @@
     );
     markerCore.position.set(0, 0, 0.104);
     grp.add(markerCore);
+    // Biohazard icon hovering over confirmed outbreaks.
+    const bioIcon = makeBioSprite(0.17, COLORS3.aman);
+    bioIcon.position.set(0, 0, 0.26);
+    grp.add(bioIcon);
 
     const hit = new THREE.Mesh(
       new THREE.SphereGeometry(0.26, 12, 8),
@@ -518,14 +545,119 @@
     grp.add(dustPoints);
 
     regionObjs.set(def.id, {
-      def, normal, surface, grp, marker, markerCore, baseDisc, baseMat, hit, pillar, pillarMat, ring, ringMat,
+      def, normal, surface, grp, marker, markerCore, bioIcon, baseDisc, baseMat, hit, pillar, pillarMat, ring, ringMat,
       selRing, dome, barrier, rapidMark,
       rainLines, rainGeo, rainSeeds, dustPoints, dustGeo, dustSeeds,
       pillarH: 0.2, pillarTargetH: 0.2, phase: Math.random() * Math.PI * 2,
     });
   }
 
-  // --- Routes: QuadraticBezierCurve3 arcs with flowing light particles ---
+  // --- Vehicles: real airplane & ship models riding the routes ---
+  // Local axes for both models: +X forward, +Y up, +Z wingtip/hull span.
+  function makeAirplane() {
+    const group = new THREE.Group();
+    const bodyMat = new THREE.MeshBasicMaterial({ color: 0xe8f4ff });
+    const wingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const accentMat = new THREE.MeshBasicMaterial({ color: 0xf87171 });
+    const darkMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
+    const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.05, 0.36, 12), bodyMat);
+    fuselage.rotation.z = -Math.PI / 2;
+    group.add(fuselage);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.15, 12), bodyMat);
+    nose.rotation.z = -Math.PI / 2;
+    nose.position.set(0.25, 0, 0);
+    group.add(nose);
+    const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 8), wingMat);
+    cockpit.scale.set(1.5, 0.6, 0.85);
+    cockpit.position.set(0.13, 0.038, 0);
+    group.add(cockpit);
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.014, 0.46), wingMat);
+    wing.position.set(-0.02, -0.018, 0);
+    group.add(wing);
+    const tailWing = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.012, 0.2), wingMat);
+    tailWing.position.set(-0.18, 0.012, 0);
+    group.add(tailWing);
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, 0.014), accentMat);
+    fin.position.set(-0.175, 0.06, 0);
+    group.add(fin);
+    for (const side of [-1, 1]) {
+      const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.08, 10), darkMat);
+      engine.rotation.z = -Math.PI / 2;
+      engine.position.set(0.03, -0.05, side * 0.14);
+      group.add(engine);
+    }
+    const bio = makeBioSprite(0.16);
+    bio.position.set(0, 0.16, 0);
+    group.add(bio);
+    group.scale.setScalar(0.8);
+    return { group, bio };
+  }
+
+  function makeShip() {
+    const group = new THREE.Group();
+    const hullMat = new THREE.MeshBasicMaterial({ color: 0x8fa3b8 });
+    const deckMat = new THREE.MeshBasicMaterial({ color: 0x475569 });
+    const bow = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.15, 12), hullMat);
+    bow.rotation.z = -Math.PI / 2;
+    bow.scale.set(0.55, 1, 1);
+    bow.position.set(0.235, 0, 0);
+    group.add(bow);
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.055, 0.1), hullMat);
+    group.add(hull);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.016, 0.086), deckMat);
+    deck.position.set(-0.01, 0.035, 0);
+    group.add(deck);
+    const containerColors = [0xef4444, 0x22c55e, 0xf59e0b, 0x38bdf8];
+    [-0.09, -0.01, 0.07].forEach((cx, i) => {
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(0.07, 0.036, 0.072),
+        new THREE.MeshBasicMaterial({ color: containerColors[i % containerColors.length] }),
+      );
+      box.position.set(cx, 0.06, 0);
+      group.add(box);
+    });
+    const bridge = new THREE.Mesh(
+      new THREE.BoxGeometry(0.06, 0.075, 0.072),
+      new THREE.MeshBasicMaterial({ color: 0xe2e8f0 }),
+    );
+    bridge.position.set(-0.145, 0.075, 0);
+    group.add(bridge);
+    const bio = makeBioSprite(0.17);
+    bio.position.set(0, 0.19, 0);
+    group.add(bio);
+    group.scale.setScalar(0.85);
+    return { group, bio };
+  }
+
+  function makeTrail(color, size, opacity, count = 16) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
+    const points = new THREE.Points(geo, new THREE.PointsMaterial({
+      color, size, transparent: true, opacity, depthWrite: false,
+    }));
+    points.frustumCulled = false;
+    return { points, geo, count };
+  }
+
+  // Orient a vehicle (local +X forward) along a heading while keeping its
+  // belly toward the globe surface (radial up), with its span sideways.
+  const _fwd = new THREE.Vector3();
+  const _upv = new THREE.Vector3();
+  const _span = new THREE.Vector3();
+  const _up2 = new THREE.Vector3();
+  const _basis = new THREE.Matrix4();
+  function orientVehicle(obj, posOnGlobe, heading) {
+    _upv.copy(posOnGlobe).normalize();
+    _fwd.copy(heading).normalize();
+    _span.crossVectors(_fwd, _upv);
+    if (_span.lengthSq() < 1e-6) _span.set(1, 0, 0);
+    _span.normalize();
+    _up2.crossVectors(_span, _fwd).normalize();
+    _basis.makeBasis(_fwd, _up2, _span);
+    obj.quaternion.setFromRotationMatrix(_basis);
+  }
+
+  // --- Routes: QuadraticBezierCurve3 arcs carrying planes, ships, lights ---
   const routeObjs = [];
   const localPosOf = (id) => regionObjs.get(id).surface.clone().multiplyScalar(1.02);
   for (const def of window.GAME_RULES.ROUTE_DEFS) {
@@ -542,12 +674,27 @@
     globeGroup.add(line);
     const particles = [];
     for (let k = 0; k < 2; k += 1) {
-      const p = new THREE.Mesh(
-        new THREE.SphereGeometry(0.032, 10, 8),
-        new THREE.MeshBasicMaterial({ color: ROUTE_COLORS[def.mode], transparent: true, opacity: 0.9 }),
-      );
-      globeGroup.add(p);
-      particles.push({ mesh: p, offset: k * 0.5 + (routeObjs.length % 7) * 0.11 });
+      const offset = k * 0.5 + (routeObjs.length % 7) * 0.11;
+      if (def.mode === 'udara') {
+        const plane = makeAirplane();
+        globeGroup.add(plane.group);
+        const trail = makeTrail(0xe0f2fe, 0.055, 0.45, 16);
+        globeGroup.add(trail.points);
+        particles.push({ mesh: plane.group, bio: plane.bio, kind: 'plane', trail, hist: [], offset });
+      } else if (def.mode === 'laut') {
+        const ship = makeShip();
+        globeGroup.add(ship.group);
+        const trail = makeTrail(0xbae6fd, 0.07, 0.4, 14);
+        globeGroup.add(trail.points);
+        particles.push({ mesh: ship.group, bio: ship.bio, kind: 'ship', trail, hist: [], offset });
+      } else {
+        const p = new THREE.Mesh(
+          new THREE.SphereGeometry(0.032, 10, 8),
+          new THREE.MeshBasicMaterial({ color: ROUTE_COLORS[def.mode], transparent: true, opacity: 0.9 }),
+        );
+        globeGroup.add(p);
+        particles.push({ mesh: p, kind: 'light', offset });
+      }
     }
     routeObjs.push({ def, curve, line, mat, particles });
   }
@@ -787,6 +934,8 @@
       ro.pillarTargetH = 0.12 + sev * 0.26 + (r.statusColor === 'kritis' ? 0.05 : r.statusColor === 'mewabah' ? 0.03 : 0);
       ro.dome.visible = r.maskLevel > 0;
       ro.barrier.visible = Boolean(r.lockdown);
+      ro.bioIcon.visible = Boolean(r.pathogen && (r.tested || r.kritis >= 7));
+      ro.bioIcon.material.color.setHex(col);
       ro.rapidMark.visible = S.rapidTeamRegion === id;
       ro.selRing.visible = uiSelectedId === id;
     }
@@ -798,7 +947,11 @@
       ro2.mat.color.setHex(ro2.def.closed ? 0x475569 : ROUTE_COLORS[ro2.def.mode]);
       ro2.mat.opacity = ro2.def.closed ? 0.16 : active ? 0.8 : 0.38;
       const pcol = ro2.def.closed ? 0x64748b : active && ((ra?.kritis || 0) + (rb?.kritis || 0) > 10) ? 0xef4444 : ROUTE_COLORS[ro2.def.mode];
-      ro2.particles.forEach((p) => p.mesh.material.color.setHex(pcol));
+      ro2.infectedRoute = Boolean(active && ((ra?.kritis || 0) + (rb?.kritis || 0) > 8));
+      ro2.particles.forEach((p) => {
+        if (p.kind === 'light') p.mesh.material.color.setHex(pcol);
+        if (p.bio) p.bio.material.color.setHex(0xef4444);
+      });
     }
   }
 
@@ -1050,7 +1203,7 @@
 
     if (verdictSound) SFX.play(verdictSound);
     else if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
-    else if (events.some((e) => e.kind === 'alert')) SFX.play('siren');
+    else if (events.some((e) => e.kind === 'alert')) SFX.play('siren-far');
     else if (mutated) SFX.play('mutate');
     else if (eventSound) SFX.play(eventSound);
     else if (actId === 'tunggu' && S.day > 1) SFX.play('day');
@@ -1373,26 +1526,42 @@
   }
 
   // Compact seasonal-event pill pinned under the top bar; it never covers
-  // the globe centre and carries no buttons.
+  // the globe centre and carries no buttons. Below it, a second tiny pill
+  // appears while the clock is auto-held for reading.
   function drawEventPill() {
     const S = K.S;
-    if (!S || flow !== 'playing' || !S.seasonalEvent) return;
+    if (!S || flow !== 'playing') return;
+    let pillY = topBarH() + 8;
     const ev = S.seasonalEvent;
-    if (S.day > ev.untilDay) return;
-    const isRain = ev.id === 'musim-hujan';
-    const rawLabel = `${isRain ? '🌧' : '✈'} ${ev.label} · ${ev.untilDay - S.day + 1} hari lagi`;
-    const label = fitText(rawLabel, Math.min(314, W - 48), '700 11.5px system-ui, sans-serif');
-    g.font = '700 11.5px system-ui, sans-serif';
-    const w = g.measureText(label).width + 26;
-    const x = 12;
-    const y = topBarH() + 8;
-    rr(x, y, w, 24, 12);
-    g.fillStyle = isRain ? 'rgba(41,32,8,0.88)' : 'rgba(8,33,54,0.88)';
-    g.fill();
-    g.strokeStyle = isRain ? '#F59E0B' : '#38BDF8';
-    g.lineWidth = 1.2;
-    g.stroke();
-    text(label, x + 13, y + 13, { font: '700 11.5px system-ui, sans-serif', color: isRain ? '#FDE68A' : '#BAE6FD' });
+    if (ev && S.day <= ev.untilDay) {
+      const isRain = ev.id === 'musim-hujan';
+      const rawLabel = `${isRain ? '🌧' : '✈'} ${ev.label} · ${ev.untilDay - S.day + 1} hari lagi`;
+      const label = fitText(rawLabel, Math.min(314, W - 48), '700 11.5px system-ui, sans-serif');
+      g.font = '700 11.5px system-ui, sans-serif';
+      const w = g.measureText(label).width + 26;
+      const x = 12;
+      rr(x, pillY, w, 24, 12);
+      g.fillStyle = isRain ? 'rgba(41,32,8,0.88)' : 'rgba(8,33,54,0.88)';
+      g.fill();
+      g.strokeStyle = isRain ? '#F59E0B' : '#38BDF8';
+      g.lineWidth = 1.2;
+      g.stroke();
+      text(label, x + 13, pillY + 13, { font: '700 11.5px system-ui, sans-serif', color: isRain ? '#FDE68A' : '#BAE6FD' });
+      pillY += 30;
+    }
+    const readingHold = guideOpen || Boolean(eduPathogenId) || Boolean(uiSelectedId) || dragging;
+    if (readingHold && simSpeed !== 'pause') {
+      const label = '⏸ Mode baca — waktu ditahan';
+      g.font = '700 11.5px system-ui, sans-serif';
+      const w = g.measureText(label).width + 26;
+      rr(12, pillY, w, 24, 12);
+      g.fillStyle = 'rgba(8,47,73,0.88)';
+      g.fill();
+      g.strokeStyle = '#22D3EE';
+      g.lineWidth = 1.2;
+      g.stroke();
+      text(label, 25, pillY + 13, { font: '700 11.5px system-ui, sans-serif', color: '#A5F3FC' });
+    }
   }
 
   function drawLabels() {
@@ -1411,14 +1580,15 @@
       g.font = '700 12px system-ui, sans-serif';
       const labelW = g.measureText(label).width;
       const wtr = weatherForRegion(S, r);
-      // Reserve room for the weather glyph AND the lockdown lock so the
-      // three never collide inside the label box.
-      const w = labelW + 30 + (wtr.icon ? 17 : 0) + (r.lockdown ? 16 : 0);
+      // Reserve room for the weather glyph, the biohazard mark, AND the
+      // lockdown lock so none of them collide inside the label box.
+      const showBio = Boolean(r.tested && r.pathogen);
+      const w = labelW + 30 + (wtr.icon ? 17 : 0) + (showBio ? 15 : 0) + (r.lockdown ? 16 : 0);
       const priority = (uiSelectedId === r.id ? 1000 : 0)
         + (statusRank[r.statusColor] || 0)
         + (r.tested && r.pathogen ? 6 : 0)
         + (p.alpha || 0) * 12;
-      candidates.push({ r, p, label, labelW, weatherIcon: wtr.icon, w, h: 22, priority });
+      candidates.push({ r, p, label, labelW, weatherIcon: wtr.icon, showBio, w, h: 22, priority });
     }
     candidates.sort((a, b) => b.priority - a.priority);
 
@@ -1477,6 +1647,7 @@
       g.fill();
       text(it.label, it.lx + 20, it.ly + it.h / 2 + 1, { font: '700 12px system-ui, sans-serif', color: selected ? '#A5F3FC' : '#E6F1FA' });
       if (it.weatherIcon) text(it.weatherIcon, it.lx + 24 + it.labelW, it.ly + it.h / 2 + 1, { font: '10px system-ui, sans-serif' });
+      if (it.showBio) text('☣', it.lx + 24 + it.labelW + (it.weatherIcon ? 17 : 0), it.ly + it.h / 2 + 1, { font: '700 11px system-ui, sans-serif', color: '#F87171' });
       if (it.r.lockdown) text('🔒', it.lx + it.w - 10, it.ly + it.h / 2, { font: '11px system-ui, sans-serif', align: 'right' });
       g.restore();
     }
@@ -1916,8 +2087,8 @@
       g.fillRect(0, 0, W, H);
     }
     drawTopBar(now);
-    drawEventPill();
     drawLabels();
+    drawEventPill();
     const playing = flow === 'playing' && S && K.api.status() === 'playing';
     if (playing) {
       if (uiSelectedId) drawRegionMenu();
@@ -1984,6 +2155,7 @@
   let pinchDist = 0;
   let lastRotateSnd = 0;
   let lastAlarmAt = 0;
+  let lastMonitorAt = 0;
 
   function rotateGlobe(dx, dy) {
     const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.0044);
@@ -2209,17 +2381,53 @@
         attr.needsUpdate = true;
       }
     }
-    // Route particles flowing along the bezier arcs.
+    // Vehicles flowing along the bezier arcs: planes soar the arc with a
+    // contrail; ships stay flat on the sea surface below the arc with a wake.
     for (const ro of routeObjs) {
       const show = !ro.def.closed;
       for (const p of ro.particles) {
         p.mesh.visible = show;
+        if (p.trail) p.trail.points.visible = show;
         if (!show) continue;
         const speed = ro.active ? 0.00016 : 0.00006;
-        const u = (now * speed + p.offset) % 1;
-        p.mesh.position.copy(ro.curve.getPoint(u)).multiplyScalar(1.01);
-        const s = ro.active ? 1.15 : 0.7;
-        p.mesh.scale.setScalar(s);
+        if (p.kind === 'light') {
+          const u = (now * speed + p.offset) % 1;
+          p.mesh.position.copy(ro.curve.getPoint(u)).multiplyScalar(1.01);
+          p.mesh.scale.setScalar(ro.active ? 1.15 : 0.7);
+          continue;
+        }
+        if (p.bio) p.bio.visible = Boolean(ro.infectedRoute);
+        if (p.kind === 'plane') {
+          const u = (now * speed * 2.1 + p.offset) % 1;
+          const pos = ro.curve.getPoint(u);
+          const tan = ro.curve.getTangent(u);
+          p.mesh.position.copy(pos).multiplyScalar(1.01);
+          orientVehicle(p.mesh, pos, tan);
+          p.hist.unshift(pos.clone().multiplyScalar(1.01));
+          if (p.hist.length > p.trail.count) p.hist.pop();
+          const attr = p.trail.geo.attributes.position;
+          for (let i = 0; i < p.trail.count; i += 1) {
+            const hp = p.hist[Math.min(i, p.hist.length - 1)] || pos;
+            attr.setXYZ(i, hp.x, hp.y, hp.z);
+          }
+          attr.needsUpdate = true;
+        } else if (p.kind === 'ship') {
+          const u = (now * speed * 0.85 + p.offset) % 1;
+          const surf = ro.curve.getPoint(u).setLength(R * 1.035);
+          const ahead = ro.curve.getPoint((u + 0.015) % 1).setLength(R * 1.035);
+          const bob = 1 + Math.sin(now * 0.002 + p.offset * 40) * 0.006;
+          p.mesh.position.copy(surf).multiplyScalar(bob);
+          orientVehicle(p.mesh, surf, ahead.sub(surf));
+          p.mesh.rotateX(Math.sin(now * 0.0016 + p.offset * 31) * 0.05);
+          p.hist.unshift(surf.clone().setLength(R * 1.012));
+          if (p.hist.length > p.trail.count) p.hist.pop();
+          const attr = p.trail.geo.attributes.position;
+          for (let i = 0; i < p.trail.count; i += 1) {
+            const hp = p.hist[Math.min(i, p.hist.length - 1)] || surf;
+            attr.setXYZ(i, hp.x, hp.y, hp.z);
+          }
+          attr.needsUpdate = true;
+        }
       }
     }
     // Satellite rings drift slowly (opposite directions), dust counter-rotates.
@@ -2238,10 +2446,24 @@
       lastAlarmAt = now;
       SFX.play('alarm');
     }
+    // Hospital monitor pulse while critical cases pile up in the wards.
+    if (S && flow === 'playing' && K.api.status() === 'playing' && now - lastMonitorAt > 6500) {
+      lastMonitorAt = now;
+      const kritisTotal = S.regions.reduce((sum, r) => sum + (r.kritis || 0), 0);
+      if (kritisTotal >= 20) SFX.play('monitor');
+    }
+    // Rain bed only while an extreme-rain event is actually running.
+    SFX.setRain?.(Boolean(
+      S && flow === 'playing' && S.seasonalEvent
+      && S.seasonalEvent.id === 'musim-hujan' && S.day <= S.seasonalEvent.untilDay,
+    ));
 
-    // Timed day advance (same cadence as the previous build).
+    // Timed day advance — held while the player is reading anything
+    // (guide, education card, the open region menu, or mid-drag) so the
+    // world never changes several times while they are deciding.
     const interval = SPEED_MS[simSpeed] || 0;
-    if (!FAST && interval > 0 && flow === 'playing' && S?.userActed && K.api.status() === 'playing' && !guideOpen) {
+    const readingHold = guideOpen || Boolean(eduPathogenId) || Boolean(uiSelectedId) || dragging;
+    if (!FAST && interval > 0 && flow === 'playing' && S?.userActed && K.api.status() === 'playing' && !readingHold) {
       if (!lastTickAt) lastTickAt = now;
       if (now - lastTickAt >= interval) {
         lastTickAt = now;
