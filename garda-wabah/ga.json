@@ -45,9 +45,9 @@
     "fonts": []
   },
   "look": {
-    "dimension": "2d",
+    "dimension": "3d",
     "style": "neon-vector",
-    "stylisation": "peta komando taktis berlatar gelap kontras tinggi dengan simpul radar berpendar",
+    "stylisation": "globe 3D hologram taktis Three.js di ruang angkasa gelap berbintang dengan HUD kanvas 2D transparan; tanpa kotak HTML/CSS",
     "palette": [
       "#070D14",
       "#0E1824",
@@ -57,8 +57,8 @@
       "#F97316",
       "#EF4444"
     ],
-    "camera": "top-down global command map",
-    "conceit": "konsol bio-surveilans taktis dengan aliran penularan antar-simpul"
+    "camera": "orbit 3D mengelilingi globe bumi hologram (drag untuk rotasi, roda untuk zoom)",
+    "conceit": "kokpit bio-surveilans taktis di atas globe 3D dengan pilar cahaya, cincin sonar, dan rute Bezier antarwilayah"
   },
   "art": {
     "line": "code",
@@ -301,7 +301,7 @@
         "action": "pilih-nusantara",
         "nextAction": "pilih-amut",
         "target": {
-          "selector": "#tutorial-text"
+          "selector": "canvas#hud"
         }
       },
       {

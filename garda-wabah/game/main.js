@@ -1,108 +1,39 @@
-// View layer for Garda Wabah: tactical world canvas, hotspots, 4-tab console,
-// 3-day tutorial, time controls, tooltips, alerts, and settlement chart.
+// Garda Wabah — rombak total tampilan: Globe 3D interaktif (Three.js WebGL, lokal)
+// dengan satu lapisan HUD 2D Canvas transparan di atasnya. Tanpa kotak HTML/CSS:
+// index.html hanya memuat dua <canvas>, style.css hanya 3 baris, dan seluruh
+// antarmuka (kokpit, label, menu aksi, kartu edukasi, panduan, layar akhir)
+// digambar di kanvas HUD. Logika simulasi & kontrak window.__GA__ tidak berubah
+// dan tetap dipakai dari rules.js + ga-kernel.js.
 (async function () {
   const t = await window.GAI18n;
   const K = window.GAKernel(window.GAME_RULES);
   const params = new URLSearchParams(location.search);
   const FAST = params.has('fast');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-  const canvas = document.getElementById('stage');
-  const mapSvg = document.getElementById('map-svg');
-  const g = canvas.getContext('2d');
-  const hotspots = document.getElementById('hotspots');
-  const bubbles = document.getElementById('bubbles');
-  const hudEl = document.getElementById('hud');
-  const consoleEl = document.getElementById('console');
-  const statusStrip = document.getElementById('status-strip');
-  const hudActions = document.getElementById('hud-actions');
-  const goalEl = document.getElementById('goal');
-  const clockEl = document.getElementById('clock');
-  const valPanic = document.getElementById('val-panic');
-  const valCash = document.getElementById('val-cash');
-  const valAlive = document.getElementById('val-alive');
-  const warnPanic = document.getElementById('warn-panic');
-  const warnCash = document.getElementById('warn-cash');
-  const warnAlive = document.getElementById('warn-alive');
-  const meterPanic = document.getElementById('meter-panic');
-  const meterCash = document.getElementById('meter-cash');
-  const meterAlive = document.getElementById('meter-alive');
-  const tutBar = document.getElementById('tutorial-bar');
-  const tutText = document.getElementById('tutorial-text');
-  const confirmPill = document.getElementById('confirm-pill');
-  const alertBanner = document.getElementById('alert-banner');
-  const actionFeedback = document.getElementById('action-feedback');
-  const regionSummary = document.getElementById('region-card');
-  const regionSummaryText = document.getElementById('region-summary-text');
-  const btnEduRegion = document.getElementById('btn-edu-region');
-  const eduCard = document.getElementById('edu-card');
-  const tabRow = document.getElementById('tab-row');
-  const actionRow = document.getElementById('action-row');
-  const tooltipCard = document.getElementById('tooltip-card');
-  const guideModal = document.getElementById('guide-modal');
-  const endScreen = document.getElementById('end-screen');
-  const resultEl = document.getElementById('result');
-  const endCause = document.getElementById('end-cause');
-  const endStats = document.getElementById('end-stats');
-  const endChart = document.getElementById('end-chart');
-  const endEradicated = document.getElementById('end-eradicated');
-  const endAnalysis = document.getElementById('end-analysis');
-  const btnContinueEndless = document.getElementById('btn-continue-endless');
-  const ceremony = document.getElementById('ceremony');
-  const readyScreen = document.getElementById('ready-screen');
-  const pauseModal = document.getElementById('pause-modal');
-  const btnStart = document.getElementById('btn-start');
-  const btnResume = document.getElementById('btn-resume');
-  const btnReset = document.getElementById('btn-reset');
-  const SEED = Number(params.get('seed')) || 1;
-  const SVGI = (name, cls) => window.GAICONS.svg(name, cls);
   const SFX = window.GASFX;
+  const SEED = Number(params.get('seed')) || 1;
 
-  const ACTION_ICONS = {
-    'aksi-rapid-test': 'actRapid',
-    'aksi-icu': 'actIcu',
-    'aksi-antivirus': 'actAntivirus',
-    'aksi-vaksin': 'actVaksin',
-    'aksi-masker': 'actMasker',
-    'aksi-air': 'actAir',
-    'aksi-fogging': 'actFogging',
-    'aksi-dekontaminasi': 'actDekon',
-    'aksi-lockdown': 'actLockdown',
-    'aksi-tutup-rute': 'actRute',
-    'aksi-screening': 'actScreening',
-    'aksi-edukasi': 'actEdukasi',
-    'aksi-stimulus': 'actStimulus',
-    'aksi-tim-cepat': 'actTim',
-  };
-  // Narrow consoles carry a short operating name; the full name and its
-  // consequence card stay one tap away in the tooltip.
-  const ACTION_SHORT = {
-    'aksi-rapid-test': 'Rapid Test',
-    'aksi-icu': 'ICU',
-    'aksi-antivirus': 'Antivirus',
-    'aksi-vaksin': 'Vaksin',
-    'aksi-masker': 'Masker/APD',
-    'aksi-air': 'Air Bersih',
-    'aksi-fogging': 'Fogging',
-    'aksi-dekontaminasi': 'Dekon.',
-    'aksi-lockdown': 'Lockdown',
-    'aksi-tutup-rute': 'Tutup Rute',
-    'aksi-screening': 'Screening',
-    'aksi-edukasi': 'Edukasi',
-    'aksi-stimulus': 'Stimulus',
-    'aksi-tim-cepat': 'Tim Cepat',
-  };
-  const TAB_ICONS = { medis: 'tabMedis', lingkungan: 'tabLingkungan', transportasi: 'tabTransportasi', sosial: 'tabSosial' };
-  const PATHOGEN_ICONS = {
-    'flu-mutan': 'virus',
-    'kolera-hiper': 'droplet',
-    'demam-vektor': 'bug',
-    'spora-klandestin': 'spore',
-    'virus-zoonosis': 'paw',
-    'patogen-hibrida': 'hybrid',
-  };
-  // Real-world anchors for the six fictional pathogens: why each one appears,
-  // how it physically travels, and why the matching intervention breaks its chain.
+  const glCanvas = document.getElementById('world');
+  const hudCanvas = document.getElementById('hud');
+  const g = hudCanvas.getContext('2d');
+
+  // Canvas positioning happens in JS so the stylesheet can stay at 3 lines.
+  for (const [cv, z] of [[glCanvas, 0], [hudCanvas, 10]]) {
+    Object.assign(cv.style, {
+      position: 'fixed', inset: '0', display: 'block', zIndex: String(z),
+      touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none',
+    });
+  }
+  hudCanvas.style.cursor = 'grab';
+
+  const COLORS = { aman: '#22C55E', waspada: '#FACC15', mewabah: '#F97316', kritis: '#EF4444' };
+  const COLORS3 = { aman: 0x22c55e, waspada: 0xfacc15, mewabah: 0xf97316, kritis: 0xef4444 };
+  const ROUTE_COLORS = { udara: 0x38bdf8, laut: 0x22c55e, darat: 0xfacc15 };
+  const SPEED_MS = { pause: 0, '1x': 4500, '2x': 2000, '3x': 900 };
+  const R = 2;
+
+  // Real-world anchors for the six fictional pathogens (preserved from the
+  // previous build): cause, transmission mechanism, and why the cure works.
   const PATHOGEN_EDU = {
     'flu-mutan': {
       real: 'Seperti influenza musiman yang bermutasi (mis. flu burung H5N1)',
@@ -157,123 +88,578 @@
     'aksi-stimulus': 'Bantuan ekonomi warga & kas',
     'aksi-tim-cepat': 'Unit reaksi cepat ke wilayah terpilih',
   };
-  // Actions aimed at one transmission route: using one against a pathogen that
-  // does not travel that route is the classic wrong-target mistake.
   const TARGETED_ACTIONS = new Set(['aksi-masker', 'aksi-air', 'aksi-fogging', 'aksi-dekontaminasi', 'aksi-screening', 'aksi-icu', 'aksi-antivirus', 'aksi-vaksin', 'aksi-tim-cepat']);
+  const HEAL_ACTIONS = new Set(['aksi-icu', 'aksi-antivirus', 'aksi-vaksin', 'aksi-tim-cepat']);
 
-  // Static chrome that never changes during a run: emblem, meter glyphs, the sound
-  // toggle, and the icon bullets of the briefing card and the guide.
-  const btnSound = document.getElementById('btn-sound');
-  const soundIcon = document.getElementById('sound-icon');
-  const btnSoundMenu = document.getElementById('btn-sound-menu');
-  function paintSound() {
-    const on = !SFX.muted;
-    soundIcon.innerHTML = SVGI(on ? 'soundOn' : 'soundOff');
-    btnSound.setAttribute('aria-pressed', String(on));
-    btnSound.dataset.gaSound = on ? 'on' : 'off';
-    if (btnSoundMenu) {
-      btnSoundMenu.textContent = on ? 'Suara: Aktif' : 'Suara: Nonaktif';
-      btnSoundMenu.setAttribute('aria-pressed', String(on));
-    }
+  // --- Deterministic pseudo-random for procedural art (view layer only) ---
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
   }
-  function decorateChrome() {
-    const mark = document.getElementById('brand-mark');
-    if (mark) mark.innerHTML = SVGI('shield');
-    clockEl.insertAdjacentHTML('afterbegin', `<span class="meter-ic">${SVGI('day')}</span>`);
-    for (const [id, name] of [['meter-panic', 'panic'], ['meter-cash', 'cash'], ['meter-alive', 'people']]) {
-      document.getElementById(id)?.insertAdjacentHTML('afterbegin', `<span class="meter-ic">${SVGI(name)}</span>`);
-    }
-    document.querySelectorAll('.ready-rules li').forEach((li, i) => {
-      li.insertAdjacentHTML('afterbegin', `<span class="li-ic">${SVGI(['target', 'virus', 'shield'][i] || 'info')}</span>`);
-    });
-    document.querySelectorAll('#guide-modal h3').forEach((h, i) => {
-      h.insertAdjacentHTML('afterbegin', `<span class="li-ic">${SVGI(['statusAman', 'virus', 'statusKritis'][i] || 'info')}</span>`);
-    });
-    document.getElementById('tutorial-bar')
-      ?.insertAdjacentHTML('afterbegin', `<span class="li-ic">${SVGI('megaphone')}</span>`);
-    // The outbreak guide is an encyclopedia of compact cards, one per pathogen.
-    const guideBox = document.getElementById('guide-pathogens');
-    if (guideBox && !guideBox.childElementCount) {
-      guideBox.innerHTML = window.GAME_RULES.PATHOGEN_CATALOG.map((p) => {
-        const edu = PATHOGEN_EDU[p.id] || {};
-        const weak = (p.weaknesses || []).map((id) => window.GAME_RULES.ACTION_CATALOG.find((a) => a.id === id)?.label || id).join(' · ');
-        return `<article class="guide-card">
-          <h4><span class="li-ic">${SVGI(PATHOGEN_ICONS[p.id] || 'virus')}</span>${p.name}</h4>
-          <p class="guide-real">${edu.real || ''}</p>
-          <p><b>Sebab:</b> ${edu.cause || ''}</p>
-          <p><b>Penularan:</b> ${edu.spread || ''}</p>
-          <p><b>Cara atasi:</b> ${edu.cure || ''}</p>
-          <p class="guide-weak">Paling efektif: ${weak}</p>
-        </article>`;
-      }).join('');
-    }
-    paintSound();
-  }
-
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const pathogenById = (id) => window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === id);
   const actionLabel = (id) => window.GAME_RULES.ACTION_CATALOG.find((a) => a.id === id)?.label || id;
 
-  function showEduCard(pathogenId) {
-    const pat = pathogenById(pathogenId);
-    const edu = PATHOGEN_EDU[pathogenId];
-    if (!pat || !edu) return;
-    document.getElementById('edu-title').innerHTML =
-      `<span class="li-ic">${SVGI(PATHOGEN_ICONS[pathogenId] || 'virus')}</span>${pat.name} Terdeteksi`;
-    document.getElementById('edu-real').textContent = edu.real;
-    document.getElementById('edu-cause').textContent = edu.cause;
-    document.getElementById('edu-spread').textContent = edu.spread;
-    document.getElementById('edu-cure').textContent = edu.cure;
-    eduCard.hidden = false;
-    eduCard.classList.remove('enter');
-    void eduCard.offsetWidth;
-    eduCard.classList.add('enter');
-    gsapIn(eduCard);
-  }
+  // =====================================================================
+  // THREE.JS SCENE — ruang angkasa, bintang, globe hologram, atmosfer
+  // =====================================================================
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x02050c);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
+  let camZoom = 7.6;
+  let targetZoom = 7.6;
+  camera.position.set(0, 0.4, camZoom);
+  camera.lookAt(0, 0, 0);
+  scene.add(new THREE.AmbientLight(0x8fa3bf, 0.55));
+  const sun = new THREE.DirectionalLight(0xd6ecff, 0.8);
+  sun.position.set(6, 3, 5);
+  scene.add(sun);
+  const rim = new THREE.PointLight(0x2288ff, 0.9, 40);
+  rim.position.set(-7, -3, -4);
+  scene.add(rim);
 
-  function showFeedback(kind, html) {
-    actionFeedback.dataset.tone = kind;
-    actionFeedback.innerHTML = html;
-    actionFeedback.hidden = false;
-    actionFeedback.classList.remove('enter');
-    void actionFeedback.offsetWidth;
-    actionFeedback.classList.add('enter');
-    gsapIn(actionFeedback);
-    if (feedbackTimer) clearTimeout(feedbackTimer);
-    feedbackTimer = setTimeout(() => { actionFeedback.hidden = true; }, 7000);
-  }
-  decorateChrome();
-  btnSound.addEventListener('click', () => {
-    SFX.toggle();
-    paintSound();
-    if (!SFX.muted) SFX.play('select');
-  });
-  btnSoundMenu?.addEventListener('click', () => {
-    SFX.toggle();
-    paintSound();
-    if (!SFX.muted) SFX.play('select');
-  });
-  document.getElementById('btn-close-edu')?.addEventListener('click', () => { eduCard.hidden = true; });
-  document.getElementById('btn-close-region')?.addEventListener('click', () => {
-    regionCardOpen = false;
-    layout();
-  });
-  btnEduRegion?.addEventListener('click', () => {
-    const sel = K.S?.regions.find((r) => r.id === K.S.selectedId);
-    if (sel?.pathogen) showEduCard(sel.pathogen);
-  });
-  // Clicking empty map closes the floating detail card; clicking a region opens it.
-  canvas.addEventListener('pointerdown', () => {
-    if (regionCardOpen) {
-      regionCardOpen = false;
-      layout();
+  // Starfield
+  {
+    const rand = mulberry32(20261213);
+    const count = 1600;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const c = new THREE.Color();
+    for (let i = 0; i < count; i += 1) {
+      const v = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1)
+        .normalize().multiplyScalar(28 + rand() * 70);
+      pos.set([v.x, v.y, v.z], i * 3);
+      c.setHSL(0.55 + rand() * 0.12, rand() * 0.5, 0.55 + rand() * 0.4);
+      col.set([c.r, c.g, c.b], i * 3);
     }
-  });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const stars = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: 0.22, vertexColors: true, sizeAttenuation: true,
+      transparent: true, opacity: 0.9, depthWrite: false,
+    }));
+    scene.add(stars);
+  }
 
-  // Live map actors: the region markers are the painted subjects of this scene, so each
-  // one carries the last action that touched it and a revision the input witnesses can
-  // compare before and after a click.
+  const globeGroup = new THREE.Group();
+  scene.add(globeGroup);
+
+  // Procedural holographic earth texture drawn on an offscreen canvas.
+  function makeEarthTexture() {
+    const W = 2048; const H = 1024;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const rand = mulberry32(777);
+    const grad = c.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#030b16');
+    grad.addColorStop(0.5, '#062033');
+    grad.addColorStop(1, '#030b16');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, W, H);
+    // Ocean sparkle noise
+    c.fillStyle = 'rgba(56,189,248,0.05)';
+    for (let i = 0; i < 2600; i += 1) {
+      c.beginPath();
+      c.arc(rand() * W, rand() * H, rand() * 1.8 + 0.4, 0, Math.PI * 2);
+      c.fill();
+    }
+    const ll2xy = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+    // Continental silhouettes: clustered overlapping discs per landmass.
+    const continents = [
+      // lon, lat, spreadX(deg), spreadY(deg), blobs, baseRadius(px)
+      [-102, 47, 34, 16, 150, 30], [-84, 66, 20, 8, 70, 20], [-62, -14, 16, 20, 120, 26],
+      [-72, -38, 8, 12, 50, 16], [18, 52, 24, 11, 110, 22], [22, 6, 24, 24, 170, 28],
+      [92, 38, 48, 18, 230, 30], [78, 60, 34, 10, 110, 22], [112, -2, 24, 9, 90, 17],
+      [134, -25, 18, 11, 90, 22], [47, -19, 7, 9, 36, 14], [138, 38, 9, 8, 44, 13],
+    ];
+    for (const [lon, lat, sx, sy, n, br] of continents) {
+      const [cx, cy] = ll2xy(lon, lat);
+      for (let i = 0; i < n; i += 1) {
+        const gx = (rand() + rand() - 1) * sx * (W / 360);
+        const gy = (rand() + rand() - 1) * sy * (H / 180);
+        const fall = 1 - Math.min(1, Math.hypot(gx / (sx * W / 360), gy / (sy * H / 180)));
+        const r = br * (0.35 + rand() * 0.65) * (0.45 + fall * 0.75);
+        c.fillStyle = rand() < 0.5 ? 'rgba(14,92,108,0.96)' : 'rgba(9,66,88,0.96)';
+        c.beginPath();
+        c.arc(cx + gx, cy + gy, r, 0, Math.PI * 2);
+        c.fill();
+      }
+      // Inner lighter core for a holographic relief feel
+      c.fillStyle = 'rgba(52,168,182,0.30)';
+      c.beginPath();
+      c.ellipse(cx, cy, sx * (W / 360) * 0.55, sy * (H / 180) * 0.55, 0, 0, Math.PI * 2);
+      c.fill();
+      // Dot-matrix texture over land
+      c.fillStyle = 'rgba(125,230,250,0.28)';
+      for (let i = 0; i < n * 1.6; i += 1) {
+        const gx = (rand() + rand() - 1) * sx * (W / 360) * 0.85;
+        const gy = (rand() + rand() - 1) * sy * (H / 180) * 0.85;
+        c.beginPath();
+        c.arc(cx + gx, cy + gy, 1.6, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    // Coast glow strokes
+    c.strokeStyle = 'rgba(34,211,238,0.25)';
+    c.lineWidth = 2;
+    for (const [lon, lat, sx, sy] of continents) {
+      const [cx, cy] = ll2xy(lon, lat);
+      c.beginPath();
+      c.ellipse(cx, cy, sx * (W / 360) * 0.72, sy * (H / 180) * 0.72, 0, 0, Math.PI * 2);
+      c.stroke();
+    }
+    // Graticule (lat/lon grid) + brighter equator
+    c.lineWidth = 1;
+    for (let lon = -180; lon <= 180; lon += 15) {
+      const [x] = ll2xy(lon, 0);
+      c.strokeStyle = lon === 0 ? 'rgba(103,232,249,0.30)' : 'rgba(103,232,249,0.11)';
+      c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+    }
+    for (let lat = -75; lat <= 75; lat += 15) {
+      const [, y] = ll2xy(0, lat);
+      c.strokeStyle = lat === 0 ? 'rgba(103,232,249,0.30)' : 'rgba(103,232,249,0.11)';
+      c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+    }
+    // Polar caps
+    const cap = c.createLinearGradient(0, 0, 0, 90);
+    cap.addColorStop(0, 'rgba(186,230,253,0.55)');
+    cap.addColorStop(1, 'rgba(186,230,253,0)');
+    c.fillStyle = cap;
+    c.fillRect(0, 0, W, 90);
+    const cap2 = c.createLinearGradient(0, H, 0, H - 90);
+    cap2.addColorStop(0, 'rgba(186,230,253,0.5)');
+    cap2.addColorStop(1, 'rgba(186,230,253,0)');
+    c.fillStyle = cap2;
+    c.fillRect(0, H - 90, W, 90);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return tex;
+  }
+
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(R, 72, 48),
+    new THREE.MeshPhongMaterial({
+      map: makeEarthTexture(), emissive: 0x06222f, emissiveIntensity: 0.38,
+      shininess: 7, specular: 0x0a1c28,
+    }),
+  );
+  globeGroup.add(earth);
+
+  // Fresnel atmosphere halo (backside additive shell).
+  const atmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(R * 1.22, 64, 48),
+    new THREE.ShaderMaterial({
+      uniforms: { glowColor: { value: new THREE.Color(0x2f9dff) } },
+      vertexShader: 'varying vec3 vNormal; void main(){ vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 glowColor; varying vec3 vNormal; void main(){ float intensity = pow(0.72 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.5); gl_FragColor = vec4(glowColor, 1.0) * intensity; }',
+      side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
+    }),
+  );
+  globeGroup.add(atmosphere);
+
+  // --- Regions: lat/lon spread wide across the sphere (no label stacking) ---
+  const REGION_LL = {
+    amut: [40, -100], amaz: [-10, -63], atla: [49, 2], medi: [39, 17],
+    sava: [-3, 23], kauk: [43, 44], indu: [27, 71], timu: [33, 121],
+    meko: [15, 104], sela: [2, 107], nusantara: [-4, 120], osea: [-26, 147],
+  };
+  function latLonToVec3(lat, lon, radius) {
+    const phi = ((90 - lat) * Math.PI) / 180;
+    const theta = ((lon + 180) * Math.PI) / 180;
+    return new THREE.Vector3(
+      -radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.sin(theta),
+    );
+  }
+
+  const regionObjs = new Map();
+  const hitMeshes = [];
+  const UP = new THREE.Vector3(0, 1, 0);
+  const ZAX = new THREE.Vector3(0, 0, 1);
+  for (const def of window.GAME_RULES.REGION_DEFS) {
+    const [lat, lon] = REGION_LL[def.id];
+    const normal = latLonToVec3(lat, lon, 1);
+    const surface = normal.clone().multiplyScalar(R);
+    const grp = new THREE.Group();
+    grp.position.copy(surface);
+    grp.quaternion.setFromUnitVectors(ZAX, normal);
+    globeGroup.add(grp);
+
+    const marker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.042, 20, 14),
+      new THREE.MeshBasicMaterial({ color: COLORS3.aman }),
+    );
+    marker.position.set(0, 0, 0.07);
+    grp.add(marker);
+
+    const hit = new THREE.Mesh(
+      new THREE.SphereGeometry(0.26, 12, 8),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }),
+    );
+    hit.position.set(0, 0, 0.08);
+    hit.userData.regionId = def.id;
+    grp.add(hit);
+    hitMeshes.push(hit);
+
+    // Light pillar (height encodes severity, updated in sync/animate).
+    const pillarMat = new THREE.MeshBasicMaterial({
+      color: COLORS3.aman, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    });
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 1, 14, 1, true), pillarMat);
+    pillar.quaternion.setFromUnitVectors(UP, ZAX); // local +Y -> outward (+Z of grp)
+    pillar.position.set(0, 0, 0.05);
+    grp.add(pillar);
+
+    // Sonar rings lying tangent to the surface.
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: COLORS3.aman, transparent: true, opacity: 0.7,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.085, 0.11, 48), ringMat);
+    ring.position.set(0, 0, 0.035);
+    grp.add(ring);
+
+    const selRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.23, 0.016, 8, 48),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.95 }),
+    );
+    selRing.position.set(0, 0, 0.06);
+    selRing.visible = false;
+    grp.add(selRing);
+
+    // Persistent mask dome + lockdown barrier (toggled by state).
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.36, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.MeshBasicMaterial({
+        color: 0x34d399, transparent: true, opacity: 0.20,
+        wireframe: true, depthWrite: false, side: THREE.DoubleSide,
+      }),
+    );
+    dome.quaternion.setFromUnitVectors(UP, ZAX);
+    dome.position.set(0, 0, 0.01);
+    dome.visible = false;
+    grp.add(dome);
+
+    const barrier = new THREE.Mesh(
+      new THREE.TorusGeometry(0.29, 0.028, 10, 56),
+      new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.85 }),
+    );
+    barrier.position.set(0, 0, 0.12);
+    barrier.visible = false;
+    grp.add(barrier);
+
+    const rapidMark = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.075),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee }),
+    );
+    rapidMark.position.set(0.2, 0.2, 0.5);
+    rapidMark.visible = false;
+    grp.add(rapidMark);
+
+    regionObjs.set(def.id, {
+      def, normal, surface, grp, marker, hit, pillar, pillarMat, ring, ringMat,
+      selRing, dome, barrier, rapidMark,
+      pillarH: 0.2, pillarTargetH: 0.2, phase: Math.random() * Math.PI * 2,
+    });
+  }
+
+  // --- Routes: QuadraticBezierCurve3 arcs with flowing light particles ---
+  const routeObjs = [];
+  const localPosOf = (id) => regionObjs.get(id).surface.clone().multiplyScalar(1.02);
+  for (const def of window.GAME_RULES.ROUTE_DEFS) {
+    const a = localPosOf(def.from);
+    const b = localPosOf(def.to);
+    const mid = a.clone().add(b).multiplyScalar(0.5);
+    const ang = a.angleTo(b);
+    mid.setLength(R * (1.16 + ang * 0.24));
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+    const pts = curve.getPoints(56);
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: ROUTE_COLORS[def.mode], transparent: true, opacity: 0.45 });
+    const line = new THREE.Line(geo, mat);
+    globeGroup.add(line);
+    const particles = [];
+    for (let k = 0; k < 2; k += 1) {
+      const p = new THREE.Mesh(
+        new THREE.SphereGeometry(0.032, 10, 8),
+        new THREE.MeshBasicMaterial({ color: ROUTE_COLORS[def.mode], transparent: true, opacity: 0.9 }),
+      );
+      globeGroup.add(p);
+      particles.push({ mesh: p, offset: k * 0.5 + (routeObjs.length % 7) * 0.11 });
+    }
+    routeObjs.push({ def, curve, line, mat, particles });
+  }
+
+  // Face the opening outbreak (Nusantara) at boot.
+  {
+    const n = regionObjs.get('nusantara').normal.clone();
+    const targetDir = new THREE.Vector3(0, 0.22, 1).normalize();
+    globeGroup.quaternion.setFromUnitVectors(n, targetDir);
+  }
+
+  // =====================================================================
+  // 3D ACTION EFFECTS (spawned in globe space, following the region)
+  // =====================================================================
+  const effects = [];
+  function disposeObj(obj) {
+    obj.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); }
+    });
+    obj.parent?.remove(obj);
+  }
+  function tangentRing(ro, color, inner = 0.3, outer = 0.35) {
+    const m = new THREE.Mesh(
+      new THREE.RingGeometry(inner, outer, 56),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }),
+    );
+    m.position.set(0, 0, 0.06);
+    ro.grp.add(m);
+    return m;
+  }
+  function spawnEffect(actionId, regionId) {
+    const ro = regionObjs.get(regionId);
+    const S = K.S;
+    if (!ro || !S) return;
+    const now = performance.now();
+    const fx = { actionId, regionId, start: now, dur: 1750, update: null, objects: [] };
+    const track = (o) => { fx.objects.push(o); return o; };
+    if (actionId === 'aksi-rapid-test') {
+      const rings = [0, 1, 2].map((k) => track(tangentRing(ro, 0x22d3ee, 0.16, 0.2)));
+      fx.update = (t) => rings.forEach((m, k) => {
+        const lt = (t * 2.4 + k / 3) % 1;
+        m.scale.setScalar(1 + lt * 3.2);
+        m.material.opacity = 0.9 * (1 - lt) * (1 - t * 0.4);
+      });
+    } else if (actionId === 'aksi-masker') {
+      const dome = track(new THREE.Mesh(
+        new THREE.SphereGeometry(0.38, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55, wireframe: true, depthWrite: false }),
+      ));
+      dome.quaternion.setFromUnitVectors(UP, ZAX);
+      dome.position.set(0, 0, 0.02);
+      ro.grp.add(dome);
+      const ring = track(tangentRing(ro, 0x34d399, 0.2, 0.24));
+      fx.update = (t) => {
+        dome.scale.setScalar(1 + Math.sin(Math.min(1, t * 1.4) * Math.PI) * 0.25);
+        dome.material.opacity = 0.55 * (1 - t * t);
+        ring.scale.setScalar(1 + t * 1.6);
+        ring.material.opacity = 0.8 * (1 - t);
+      };
+    } else if (actionId === 'aksi-air') {
+      const rings = [0, 1, 2].map((k) => track(tangentRing(ro, 0x38bdf8, 0.14, 0.18)));
+      // Elliptical ripple look: squash rings along local Y.
+      rings.forEach((m) => { m.scale.y = 0.55; });
+      fx.update = (t) => rings.forEach((m, k) => {
+        const lt = (t * 2.2 + k / 3) % 1;
+        const s = 1 + lt * 3;
+        m.scale.set(s, 0.55 * s, 1);
+        m.material.opacity = 0.85 * (1 - lt);
+      });
+    } else if (actionId === 'aksi-fogging') {
+      const rand = mulberry32((now | 0) ^ 0x9e37);
+      const n = 42;
+      const positions = new Float32Array(n * 3);
+      const seeds = [];
+      for (let i = 0; i < n; i += 1) {
+        const a = rand() * Math.PI * 2;
+        const rr = rand() * 0.34;
+        positions.set([Math.cos(a) * rr, Math.sin(a) * rr, rand() * 0.1], i * 3);
+        seeds.push({ a, rr, sp: 0.25 + rand() * 0.5, ph: rand() * Math.PI * 2 });
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const points = track(new THREE.Points(geo, new THREE.PointsMaterial({
+        color: 0xdbeafe, size: 0.11, transparent: true, opacity: 0.85, depthWrite: false,
+      })));
+      points.position.set(0, 0, 0.08);
+      ro.grp.add(points);
+      fx.update = (t) => {
+        const attr = geo.attributes.position;
+        for (let i = 0; i < n; i += 1) {
+          const s = seeds[i];
+          const rise = t * s.sp;
+          attr.setXYZ(i, Math.cos(s.a + t * 0.7) * (s.rr + t * 0.12), Math.sin(s.a + t * 0.7) * (s.rr + t * 0.12), 0.1 + rise + Math.sin(t * 6 + s.ph) * 0.02);
+        }
+        attr.needsUpdate = true;
+        points.material.opacity = 0.85 * (1 - t);
+      };
+    } else if (actionId === 'aksi-tim-cepat') {
+      const fromId = window.GAME_RULES.ROUTE_DEFS.find((r) => r.to === regionId || r.from === regionId);
+      const roRoute = routeObjs.find((r) => r.def === fromId);
+      const drone = track(new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.11),
+        new THREE.MeshBasicMaterial({ color: 0x67e8f9 }),
+      ));
+      drone.scale.set(1.9, 0.65, 0.65);
+      globeGroup.add(drone);
+      const glow = track(new THREE.Mesh(
+        new THREE.SphereGeometry(0.2, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }),
+      ));
+      globeGroup.add(glow);
+      const reverse = fromId && fromId.to === regionId;
+      fx.curve = roRoute ? roRoute.curve : null;
+      fx.update = (t) => {
+        if (!fx.curve) return;
+        const u = reverse ? 1 - t : t;
+        const p = fx.curve.getPoint(clamp(u, 0, 1));
+        drone.position.copy(p).multiplyScalar(1.03);
+        drone.rotation.z += 0.12;
+        drone.rotation.y += 0.06;
+        glow.position.copy(drone.position);
+        glow.material.opacity = 0.4 * Math.sin(Math.min(1, t) * Math.PI);
+        drone.material.color.setHex(t > 0.85 ? 0x86efac : 0x67e8f9);
+      };
+    } else if (actionId === 'aksi-lockdown' || actionId === 'aksi-tutup-rute') {
+      const tor = track(new THREE.Mesh(
+        new THREE.TorusGeometry(0.32, 0.045, 10, 56),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.95 }),
+      ));
+      tor.position.set(0, 0, 0.14);
+      ro.grp.add(tor);
+      const ring = track(tangentRing(ro, 0xef4444, 0.24, 0.28));
+      fx.update = (t) => {
+        tor.scale.setScalar(1 + Math.sin(t * Math.PI * 3) * 0.12);
+        tor.material.opacity = 0.95 * (1 - t * 0.35);
+        ring.scale.setScalar(1 + t * 2);
+        ring.material.opacity = 0.8 * (1 - t);
+      };
+    } else if (HEAL_ACTIONS.has(actionId)) {
+      const glow = track(new THREE.Mesh(
+        new THREE.SphereGeometry(0.34, 24, 16),
+        new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
+      ));
+      glow.position.set(0, 0, 0.22);
+      ro.grp.add(glow);
+      const beam = track(new THREE.Mesh(
+        new THREE.CylinderGeometry(0.07, 0.12, 1, 14, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+      ));
+      beam.quaternion.setFromUnitVectors(UP, ZAX);
+      beam.position.set(0, 0, 0.55);
+      beam.scale.set(1, 1, 1);
+      ro.grp.add(beam);
+      fx.update = (t) => {
+        glow.scale.setScalar(1 + t * 1.5);
+        glow.material.opacity = 0.55 * (1 - t);
+        beam.material.opacity = 0.6 * (1 - t);
+        beam.scale.y = 1 + t * 0.8;
+        beam.position.z = 0.55 + t * 0.3;
+      };
+    } else if (actionId === 'aksi-dekontaminasi') {
+      const sq = track(new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.3),
+        new THREE.MeshBasicMaterial({ color: 0xf97316, wireframe: true, transparent: true, opacity: 0.85 }),
+      ));
+      sq.position.set(0, 0, 0.3);
+      ro.grp.add(sq);
+      const ring = track(tangentRing(ro, 0xf97316, 0.18, 0.22));
+      fx.update = (t) => {
+        sq.rotation.z = t * 2.2;
+        sq.rotation.x = t * 1.1;
+        sq.material.opacity = 0.85 * (1 - t);
+        ring.scale.setScalar(1 + t * 2.2);
+        ring.material.opacity = 0.8 * (1 - t);
+      };
+    } else {
+      const color = actionId === 'aksi-edukasi' ? 0xfacc15 : 0x38bdf8;
+      const ring = track(tangentRing(ro, color, 0.18, 0.22));
+      fx.update = (t) => {
+        ring.scale.setScalar(1 + t * 2.6);
+        ring.material.opacity = 0.9 * (1 - t);
+      };
+    }
+    effects.push(fx);
+  }
+  function updateEffects(now) {
+    for (let i = effects.length - 1; i >= 0; i -= 1) {
+      const fx = effects[i];
+      const t = (now - fx.start) / fx.dur;
+      if (t >= 1) {
+        fx.objects.forEach(disposeObj);
+        effects.splice(i, 1);
+        continue;
+      }
+      fx.update?.(clamp(t, 0, 1));
+    }
+  }
+
+  // Sync 3D visuals (colors / pillar targets / persistent defences) with rules state.
+  function severityOf(r) {
+    const active = r.kritis + (r.tested ? r.asimtomatik : r.asimtomatik * 0.45);
+    return clamp(active / Math.max(1, r.popTotal), 0, 1);
+  }
+  function syncVisuals() {
+    const S = K.S;
+    if (!S) return;
+    const rById = new Map(S.regions.map((r) => [r.id, r]));
+    for (const [id, ro] of regionObjs) {
+      const r = rById.get(id);
+      if (!r) continue;
+      const col = COLORS3[r.statusColor] || COLORS3.aman;
+      ro.marker.material.color.setHex(col);
+      ro.pillarMat.color.setHex(col);
+      ro.ringMat.color.setHex(col);
+      const sev = severityOf(r);
+      ro.pillarTargetH = 0.16 + sev * 2.4 + (r.statusColor === 'kritis' ? 0.35 : r.statusColor === 'mewabah' ? 0.2 : 0);
+      ro.dome.visible = r.maskLevel > 0;
+      ro.barrier.visible = Boolean(r.lockdown);
+      ro.rapidMark.visible = S.rapidTeamRegion === id;
+      ro.selRing.visible = uiSelectedId === id;
+    }
+    for (const ro2 of routeObjs) {
+      const ra = rById.get(ro2.def.from);
+      const rb = rById.get(ro2.def.to);
+      const active = ra && rb && (severityOf(ra) > 0.01 || severityOf(rb) > 0.01) && !ra.lockdown && !rb.lockdown;
+      ro2.active = Boolean(active);
+      ro2.mat.color.setHex(ro2.def.closed ? 0x475569 : ROUTE_COLORS[ro2.def.mode]);
+      ro2.mat.opacity = ro2.def.closed ? 0.16 : active ? 0.8 : 0.38;
+      const pcol = ro2.def.closed ? 0x64748b : active && ((ra?.kritis || 0) + (rb?.kritis || 0) > 10) ? 0xef4444 : ROUTE_COLORS[ro2.def.mode];
+      ro2.particles.forEach((p) => p.mesh.material.color.setHex(pcol));
+    }
+  }
+
+  // =====================================================================
+  // VIEW STATE
+  // =====================================================================
+  let flow = 'ready'; // ready | playing | ended
+  let simSpeed = '1x';
+  let uiSelectedId = null; // null = action menu hidden
+  let eduPathogenId = null;
+  let guideOpen = false;
+  let guideIndex = 0;
+  let feedback = null; // {tone, text, until}
+  let alertState = null; // {text, until}
+  let booting = true;
+  let internalReset = false;
+  let lastTickAt = 0;
+  let lastPhaseTier = null;
+  let shakeUntil = 0;
+  let dispCash = 260;
+  let dispPanic = 14;
+  const seenPathogens = new Set();
+  const actionStats = { right: 0, wrong: 0, rightByAction: {}, wrongByAction: {}, wrongExamples: [] };
   const actorLife = new Map();
   let actorRevision = 0;
+  const SPEED_LABELS = [['pause', '❚❚'], ['1x', '1x'], ['2x', '2x'], ['3x', '3x']];
+
+  function setFlow(next) {
+    flow = next;
+    document.documentElement.dataset.gaState = next;
+  }
   function noteActorAction(action) {
     const id = action?.id || '';
     if (!id) return;
@@ -283,1361 +669,1089 @@
       const prior = actorLife.get(regionId);
       actorLife.set(regionId, { action: id, revision: Math.max(actorRevision, (prior?.revision || 0) + 1) });
     };
-    const selected = K.S?.selectedId || K.S?.regions?.[0]?.id;
-    if (id.startsWith('pilih-')) {
-      touch(action?.at || id.slice(6));
-    } else if (id === 'tunggu') {
-      for (const region of K.S?.regions || []) touch(region.id);
-    } else {
-      // Actions and tab changes resolve against the selected region's console.
-      touch(selected);
-    }
+    if (id.startsWith('pilih-')) touch(action?.at || id.slice(6));
+    else if (id === 'tunggu') for (const r of K.S?.regions || []) touch(r.id);
+    else touch(K.S?.selectedId || K.S?.regions?.[0]?.id);
   }
-
-  const COLORS = {
-    aman: '#22C55E',
-    waspada: '#FACC15',
-    mewabah: '#F97316',
-    kritis: '#EF4444',
-    udara: '#38BDF8',
-    laut: '#22C55E',
-    darat: '#FACC15',
-  };
-
-  const SPEED_MS = { pause: 0, '1x': 4500, '2x': 2000, '3x': 900 };
-  let simSpeed = '1x';
-  let lastTickAt = 0;
-  let lastActionFeedback = null;
-  let lastActionAt = 0;
-  let currentMode = 'desktop';
-  let compactPhone = false;
-  let safeBand = { top: 200, bottom: 600 };
-  let flow = 'ready';
-  let lastSoundStatus = 'playing';
-  // Floating region detail and education cards: the map stays clean until the
-  // player opens a region (or a new pathogen is identified).
-  let regionCardOpen = false;
-  const seenPathogens = new Set();
-  let feedbackTimer = null;
-  const actionStats = { right: 0, wrong: 0, rightByAction: {}, wrongByAction: {}, wrongExamples: [] };
-  const mapEffects = [];
-  const floaters = [];
-  let lastHudSnapshot = null;
-  let lastPhaseTier = null;
-  let regionCardWasHidden = true;
-
-  // GSAP (loaded from CDN) polishes card and banner entrances; without it the
-  // CSS panel-rise animations carry the same motion, so play never depends
-  // on the network.
-  const hasGsap = () => typeof window.gsap !== 'undefined';
-  function gsapIn(el) {
-    if (!el || reducedMotion.matches || !hasGsap()) return;
-    window.gsap.fromTo(el, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out', overwrite: true, clearProps: 'transform' });
+  function showFeedback(tone, text) {
+    feedback = { tone, text, until: performance.now() + 7000 };
   }
-  function shakeWorld() {
-    const world = document.getElementById('world');
-    if (!world || reducedMotion.matches) return;
-    if (hasGsap()) {
-      window.gsap.timeline()
-        .to(world, { x: -6, y: 2, duration: 0.05, ease: 'power1.inOut' })
-        .to(world, { x: 5, y: -2, duration: 0.05, ease: 'power1.inOut' })
-        .to(world, { x: -3, y: 1, duration: 0.05, ease: 'power1.inOut' })
-        .to(world, { x: 0, y: 0, duration: 0.07, ease: 'power1.out' });
-    } else {
-      world.classList.remove('shake');
-      void world.offsetWidth;
-      world.classList.add('shake');
-      setTimeout(() => world.classList.remove('shake'), 420);
-    }
+  function showEdu(pathogenId) {
+    if (!pathogenById(pathogenId)) return;
+    eduPathogenId = pathogenId;
+    guideOpen = false;
   }
-
-  // Smooth HUD numbers: each meter eases toward its new value instead of snapping.
-  // The DOM always settles on the exact number, so the meters stay readable.
-  const hudTween = { panic: { val: null, target: null }, cash: { val: null, target: null }, alive: { val: null, target: null } };
-  function paintHudNumbers() {
-    valPanic.textContent = `${Math.round(hudTween.panic.val)}%`;
-    valCash.textContent = `${Math.round(hudTween.cash.val)} M`;
-    valAlive.textContent = `${Math.round(hudTween.alive.val)}%`;
+  function clearUiState() {
+    uiSelectedId = null;
+    eduPathogenId = null;
+    guideOpen = false;
+    feedback = null;
+    alertState = null;
+    seenPathogens.clear();
+    effects.forEach((fx) => fx.objects.forEach(disposeObj));
+    effects.length = 0;
+    actionStats.right = 0; actionStats.wrong = 0;
+    actionStats.rightByAction = {}; actionStats.wrongByAction = {}; actionStats.wrongExamples = [];
+    actorLife.clear(); actorRevision = 0;
+    lastPhaseTier = null;
+    if (K.S) { lastPhaseTier = K.S.phaseTier; dispCash = K.S.cash; dispPanic = K.S.panic; }
   }
-  function setHudTarget(key, target) {
-    const m = hudTween[key];
-    if (m.val === null || reducedMotion.matches) m.val = target;
-    m.target = target;
-    paintHudNumbers();
-  }
-  function easeHudNumbers() {
-    let moved = false;
-    for (const m of Object.values(hudTween)) {
-      if (m.target === null) continue;
-      const delta = m.target - m.val;
-      if (Math.abs(delta) < 0.4) {
-        if (m.val !== m.target) { m.val = m.target; moved = true; }
-        continue;
-      }
-      m.val += delta * 0.16;
-      moved = true;
-    }
-    if (moved) paintHudNumbers();
-  }
-
-  // Map motion bookkeeping: a status change pops its node, and each new day sweeps
-  // a light band across the board so the turn boundary is visible.
-  const nodeStatusSeen = new Map();
-  const nodePopAt = new Map();
-  const nodeColorAnim = new Map();
-  const hexRgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
-  const mixHex = (a, b, t) => {
-    const ca = hexRgb(a); const cb = hexRgb(b);
-    return `rgb(${ca.map((v, i) => Math.round(v + (cb[i] - v) * t)).join(',')})`;
-  };
-  let lastDaySeen = 0;
-  let daySweepAt = 0;
-  let lastTabShown = '';
-  let lastSelShown = '';
-
-  // Custom run controls: ready -> playing <-> paused, ended -> playing.
-  // Nothing advances outside `playing`, and `data-ga-state` mirrors what the player sees.
-  function setFlow(next) {
-    if (next !== 'paused' && pauseModal.open) pauseModal.close();
-    flow = next;
-    document.documentElement.dataset.gaState = next;
-    readyScreen.hidden = next !== 'ready';
-    if (next === 'paused' && !pauseModal.open) pauseModal.showModal();
-    if (next === 'ready') btnStart.focus({ preventScroll: true });
-    layout();
-    // Leaving the pause dialog returns keyboard focus to its opener, now that the HUD is visible again.
-    if (next === 'playing') {
-      document.getElementById('pause')?.focus({ preventScroll: true });
-    }
-  }
-
-  // Keyboard focus must survive the per-step DOM rebuild, so the map stays reachable after a move.
-  function focusFirstAction() {
-    const target = hotspots.querySelector('[data-ga-action="pilih-nusantara"]') ||
-      hotspots.querySelector('[data-ga-action]');
-    target?.focus({ preventScroll: true });
-  }
-
-  function startRun() {
-    if (flow !== 'ready') return;
+  function resetRun() {
+    internalReset = true;
+    try { K.api.reset(SEED); } finally { internalReset = false; }
+    clearUiState();
     setFlow('playing');
-    // The tutorial strip is hidden on the ready screen; lay out again so the map rows start below it.
-    layout();
-    focusFirstAction();
+    syncVisuals();
+  }
+  function doStep(id) {
+    if (!K.api.step(id)) { SFX.play('denied'); return false; }
+    return true;
+  }
+  function selectRegion(id, fromAgent = false) {
+    uiSelectedId = id;
+    faceRegionId = id;
+    lastInteractAt = performance.now();
+    if (K.S && K.S.selectedId !== id) {
+      // Kernel step emits the 'step' event, whose handler also opens the menu.
+      if (!K.api.step(`pilih-${id}`)) SFX.play('select');
+    } else if (!fromAgent) {
+      SFX.play('select');
+    }
+    syncVisuals();
   }
 
-  function pauseRun() {
-    if (flow !== 'playing' || K.api.status() !== 'playing') return;
-    setFlow('paused');
-  }
-
-  function resumeRun() {
-    if (flow === 'paused') setFlow('playing');
-  }
-
-  let resettingFromGame = false;
-  function resetRun(toReady) {
-    resettingFromGame = true;
-    K.api.reset(SEED);
-    resettingFromGame = false;
-    setFlow(toReady ? 'ready' : 'playing');
-    if (!toReady) focusFirstAction();
-  }
-
-  const WORLD = { w: 1600, h: 900 };
-  const cam = { s: 1, ox: 0, oy: 0, W: 0, H: 0 };
-
-  function resize() {
-    const dpr = window.devicePixelRatio || 1;
-    cam.W = innerWidth;
-    cam.H = innerHeight;
-    canvas.width = Math.round(cam.W * dpr);
-    canvas.height = Math.round(cam.H * dpr);
-    canvas.style.width = `${cam.W}px`;
-    canvas.style.height = `${cam.H}px`;
-    currentMode = cam.W < 640 ? 'phone' : cam.H < 500 ? 'landscape' : 'desktop';
-    // The SVG landmass only ever sits under the free-form desktop layout.
-    // (toggleAttribute: hidden does not reflect through the property on SVG.)
-    if (mapSvg) mapSvg.toggleAttribute('hidden', currentMode !== 'desktop');
-    compactPhone = currentMode === 'phone' && cam.H < 680;
-    document.documentElement.dataset.gaMode = currentMode;
-    cam.s = Math.min(cam.W / WORLD.w, cam.H / WORLD.h);
-    cam.ox = (cam.W - WORLD.w * cam.s) / 2;
-    cam.oy = (cam.H - WORLD.h * cam.s) / 2;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function updateSafeBand() {
-    // On phones the wait control lives in the console so the top controls fit on one row,
-    // and the day clock rides beside the title so the meters fit on one row. Very short
-    // phones move the wait control up and retire the console header to give the map room.
-    const hudHome = document.querySelector('.top-controls');
-    const consoleTop = document.querySelector('.console-top');
-    const brandBox = document.querySelector('.brand-box');
-    const metersRow = document.querySelector('.meters-row');
-    compactPhone = currentMode === 'phone' && innerHeight < 680;
-    document.documentElement.dataset.gaCompact = compactPhone ? 'true' : 'false';
-    if (compactPhone) {
-      if (hudHome && hudActions.parentElement !== hudHome) hudHome.append(hudActions);
-    } else if (currentMode !== 'desktop') {
-      if (consoleTop && hudActions.parentElement !== consoleTop) consoleTop.prepend(hudActions);
-    } else if (hudHome && hudActions.parentElement !== hudHome) {
-      hudHome.append(hudActions);
-    }
-    if (currentMode === 'phone') {
-      if (brandBox && clockEl.parentElement !== brandBox) brandBox.append(clockEl);
-    } else if (metersRow && clockEl.parentElement !== metersRow) {
-      metersRow.prepend(clockEl);
-    }
-    const hudRect = hudEl.getBoundingClientRect();
-    statusStrip.style.top = `${Math.ceil(hudRect.bottom + 6)}px`;
-    const stripRect = statusStrip.getBoundingClientRect();
-    const consoleRect = consoleEl.getBoundingClientRect();
-    // The strip already sits below the HUD, so only a small node-radius gap is needed.
-    const topEdge = Math.max(hudRect.bottom, stripRect.bottom);
-    const tight = currentMode === 'landscape';
-    safeBand = {
-      top: Math.ceil(topEdge + (tight ? 26 : compactPhone ? 32 : currentMode === 'phone' ? 34 : 30)),
-      // Landscape labels hang below the dot, so the centre band stops above them
-      // instead of letting a label land on the tab row.
-      bottom: Math.floor(consoleRect.top - (tight ? 53 : compactPhone ? 40 : currentMode === 'phone' ? 34 : 26)),
-    };
-    window.__GA_BAND__ = { top: safeBand.top, bottom: safeBand.bottom, consoleTop: Math.round(consoleRect.top), mode: currentMode, tight };
-  }
-
-  function regionPos(r, index = 0) {
-    if (currentMode === 'phone') {
-      const colW = (cam.W - 108) / 2;
-      const topY = safeBand.top;
-      const span = Math.max(96, safeBand.bottom - topY);
-      const rowH = span / 3;
-      return {
-        x: 54 + r.px * colW,
-        y: topY + r.py * rowH,
-      };
-    }
-    if (currentMode === 'landscape') {
-      const topY = safeBand.top;
-      const span = safeBand.bottom - topY;
-      if (span < 52) {
-        // One row of twelve keeps every 44px target out of the tab row when the
-        // sideways HUD leaves less than two rows of map band.
-        const colW = (cam.W - 88) / 11;
-        return { x: 44 + index * colW, y: topY + Math.max(0, span) / 2 };
-      }
-      const col = index % 6;
-      const row = Math.floor(index / 6);
-      const colW = (cam.W - 140) / 5;
-      return {
-        x: 70 + col * colW,
-        y: row ? safeBand.bottom : topY,
-      };
-    }
-    const rawX = cam.ox + r.x * cam.s;
-    const rawY = cam.oy + r.y * cam.s;
-    return {
-      x: Math.max(54, Math.min(cam.W - 54, rawX)),
-      y: Math.max(safeBand.top, Math.min(safeBand.bottom, rawY)),
-    };
-  }
-
-  // One signature effect per order, played on the region it was used on:
-  // radar scans for rapid tests, a shield dome for masks, blue ripples for
-  // clean water, smoke puffs for fogging, and a healing cross for treatment.
-  function drawActionEffects(now, posMap) {
-    for (let i = mapEffects.length - 1; i >= 0; i -= 1) {
-      const fx = mapEffects[i];
-      const age = now - fx.start;
-      if (age < 0 || age > 1600) { mapEffects.splice(i, 1); continue; }
-      const p = posMap.get(fx.regionId);
-      if (!p) continue;
-      const t = reducedMotion.matches ? 0.35 : Math.min(1, age / 1600);
-      const fade = 1 - t;
-      g.save();
-      g.globalAlpha = Math.max(0, fade);
-      if (fx.actionId === 'aksi-rapid-test') {
-        g.strokeStyle = '#22D3EE';
-        g.lineWidth = 2.5;
-        for (let k = 0; k < 3; k += 1) {
-          const rr = 8 + ((t * 3 + k / 3) % 1) * 44;
-          g.beginPath();
-          g.arc(p.x, p.y, rr, 0, Math.PI * 2);
-          g.stroke();
-        }
-        g.beginPath();
-        g.moveTo(p.x - 30, p.y); g.lineTo(p.x + 30, p.y);
-        g.moveTo(p.x, p.y - 30); g.lineTo(p.x, p.y + 30);
-        g.stroke();
-      } else if (fx.actionId === 'aksi-masker') {
-        g.strokeStyle = '#34D399';
-        g.lineWidth = 4;
-        g.shadowColor = '#34D399';
-        g.shadowBlur = 12;
-        g.beginPath();
-        g.arc(p.x, p.y, 26 + t * 6, Math.PI * 0.85, Math.PI * 2.15);
-        g.stroke();
-        g.beginPath();
-        g.arc(p.x, p.y, 32 + t * 6, Math.PI * 1.1, Math.PI * 1.9);
-        g.stroke();
-      } else if (fx.actionId === 'aksi-air') {
-        g.strokeStyle = '#38BDF8';
-        g.lineWidth = 2.5;
-        for (let k = 0; k < 3; k += 1) {
-          const rr = 8 + ((t * 3 + k / 3) % 1) * 38;
-          g.beginPath();
-          g.ellipse(p.x, p.y + 4, rr * 1.35, rr * 0.55, 0, 0, Math.PI * 2);
-          g.stroke();
-        }
-      } else if (fx.actionId === 'aksi-fogging') {
-        for (let k = 0; k < 9; k += 1) {
-          const drift = ((k * 37) % 40) - 20;
-          const rise = reducedMotion.matches ? 6 : t * 42;
-          g.fillStyle = k % 2 ? 'rgba(148,163,184,0.55)' : 'rgba(226,232,240,0.45)';
-          g.beginPath();
-          g.arc(p.x + drift + rise * 0.3, p.y - 6 - rise - (k % 3) * 5, 5 + (k % 4) * 2 + t * 5, 0, Math.PI * 2);
-          g.fill();
-        }
-      } else if (['aksi-icu', 'aksi-antivirus', 'aksi-vaksin', 'aksi-tim-cepat'].includes(fx.actionId)) {
-        g.fillStyle = '#22C55E';
-        g.shadowColor = '#22C55E';
-        g.shadowBlur = 12;
-        const s = 10 + t * 2;
-        g.fillRect(p.x - 3.5, p.y - s, 7, s * 2);
-        g.fillRect(p.x - s, p.y - 3.5, s * 2, 7);
-        g.strokeStyle = '#86EFAC';
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(p.x, p.y, 20 + t * 16, 0, Math.PI * 2);
-        g.stroke();
-      } else if (fx.actionId === 'aksi-dekontaminasi') {
-        g.strokeStyle = '#F97316';
-        g.lineWidth = 3;
-        g.save();
-        g.translate(p.x, p.y);
-        g.rotate(reducedMotion.matches ? 0 : t * 0.9);
-        const s = 24 + t * 6;
-        g.strokeRect(-s, -s, s * 2, s * 2);
-        g.restore();
-      } else if (fx.actionId === 'aksi-lockdown' || fx.actionId === 'aksi-tutup-rute') {
-        g.strokeStyle = '#EF4444';
-        g.lineWidth = 3;
-        g.setLineDash([6, 5]);
-        g.beginPath();
-        g.arc(p.x, p.y, 24 + t * 8, 0, Math.PI * 2);
-        g.stroke();
-        g.setLineDash([]);
-      } else {
-        g.strokeStyle = '#67E8F9';
-        g.lineWidth = 2.5;
-        g.beginPath();
-        g.arc(p.x, p.y, 14 + t * 36, 0, Math.PI * 2);
-        g.stroke();
-      }
-      g.restore();
-    }
-    // Floating cash/panic numbers rise off the region that was just treated.
-    for (let i = floaters.length - 1; i >= 0; i -= 1) {
-      const f = floaters[i];
-      const age = now - f.start;
-      if (age < 0 || age > 1500) { floaters.splice(i, 1); continue; }
-      const p = posMap.get(f.regionId);
-      if (!p) continue;
-      const t = Math.min(1, age / 1500);
-      g.save();
-      g.globalAlpha = 1 - t;
-      g.font = '700 17px "Segoe UI", system-ui, sans-serif';
-      g.textAlign = 'center';
-      g.lineWidth = 4;
-      g.strokeStyle = 'rgba(4,10,18,0.85)';
-      const fy = p.y - 34 - (reducedMotion.matches ? 0 : t * 36) + f.slot * 18;
-      g.strokeText(f.text, p.x, fy);
-      g.fillStyle = f.color;
-      g.fillText(f.text, p.x, fy);
-      g.restore();
-    }
-  }
-
-  function drawWorld(now) {
-    const S = K.S;
-    if (!S) return;
-
-    // The canvas is a transparent effects layer: the SVG landmass and the
-    // CSS atmosphere gradient sit underneath, routes and nodes paint above.
-    g.clearRect(0, 0, cam.W, cam.H);
-
-    // The tactical grid drifts very slowly so the board feels alive at rest.
-    const gridStep = 48;
-    const gridOx = reducedMotion.matches ? 0 : (now / 240) % gridStep;
-    const gridOy = reducedMotion.matches ? 0 : (now / 360) % gridStep;
-    g.strokeStyle = 'rgba(37, 64, 94, 0.25)';
-    g.lineWidth = 1;
-    g.beginPath();
-    for (let x = -gridStep + gridOx; x < cam.W; x += gridStep) { g.moveTo(x, 0); g.lineTo(x, cam.H); }
-    for (let y = -gridStep + gridOy; y < cam.H; y += gridStep) { g.moveTo(0, y); g.lineTo(cam.W, y); }
-    g.stroke();
-
-    const posMap = new Map(S.regions.map((r, i) => [r.id, regionPos(r, i)]));
-    const regionMap = new Map(S.regions.map((r) => [r.id, r]));
-
-    if (!lastDaySeen) lastDaySeen = S.day;
-    else if (lastDaySeen !== S.day) { lastDaySeen = S.day; daySweepAt = now; }
-
-    for (const r of S.regions) {
-      const seen = nodeStatusSeen.get(r.id);
-      if (seen === undefined) nodeStatusSeen.set(r.id, r.statusColor);
-      else if (seen !== r.statusColor) {
-        nodeStatusSeen.set(r.id, r.statusColor);
-        nodePopAt.set(r.id, now);
-        // Status colours melt into each other instead of snapping.
-        nodeColorAnim.set(r.id, { from: COLORS[seen] || COLORS.aman, to: COLORS[r.statusColor] || COLORS.aman, at: now });
-      }
-    }
-
-    for (let idx = 0; idx < S.routes.length; idx++) {
-      const rt = S.routes[idx];
-      const a = posMap.get(rt.from);
-      const b = posMap.get(rt.to);
-      const ra = regionMap.get(rt.from);
-      const rb = regionMap.get(rt.to);
-      if (!a || !b) continue;
-      const mx = (a.x + b.x) / 2;
-      const my = (a.y + b.y) / 2 - (rt.mode === 'udara' ? 30 : 0);
-      g.save();
-      g.strokeStyle = rt.closed ? '#475569' : COLORS[rt.mode];
-      g.globalAlpha = rt.closed ? 0.35 : 0.45;
-      g.lineWidth = rt.mode === 'udara' ? 2.2 : 1.6;
-      if (rt.mode === 'laut') g.setLineDash([6, 6]);
-      if (rt.closed) g.setLineDash([3, 5]);
-      g.beginPath();
-      g.moveTo(a.x, a.y);
-      g.quadraticCurveTo(mx, my, b.x, b.y);
-      g.stroke();
-      g.restore();
-
-      const activeFlow = !rt.closed && !ra.lockdown && !rb.lockdown && (ra.asimtomatik + ra.kritis + rb.asimtomatik + rb.kritis > 0);
-      // A dashed current keeps running along every open route, so the network reads as alive
-      // between turns instead of freezing on the last frame.
-      if (!rt.closed && !reducedMotion.matches) {
-        g.save();
-        g.strokeStyle = COLORS[rt.mode];
-        g.globalAlpha = 0.34;
-        g.lineWidth = rt.mode === 'udara' ? 2.6 : 2;
-        g.setLineDash([5, 11]);
-        g.lineDashOffset = -((now / 62 + idx * 7) % 16);
-        g.beginPath();
-        g.moveTo(a.x, a.y);
-        g.quadraticCurveTo(mx, my, b.x, b.y);
-        g.stroke();
-        g.restore();
-      }
-      // Glowing travellers run every open route: blue = air, green = sea/water,
-      // yellow = land/vector. Infected routes shine brighter and faster.
-      if (!rt.closed && !ra.lockdown && !rb.lockdown && !reducedMotion.matches) {
-        const travColor = activeFlow && ra.kritis + rb.kritis > 10 ? '#EF4444' : COLORS[rt.mode];
-        for (let k = 0; k < 2; k += 1) {
-          const speed = activeFlow ? 2400 : 4200;
-          const tVal = ((now / speed + idx * 0.17 + k * 0.5) % 1);
-          const u = 1 - tVal;
-          const px = u * u * a.x + 2 * u * tVal * mx + tVal * tVal * b.x;
-          const py = u * u * a.y + 2 * u * tVal * my + tVal * tVal * b.y;
-          g.save();
-          g.fillStyle = travColor;
-          g.globalAlpha = activeFlow ? 0.95 : 0.55;
-          g.shadowColor = travColor;
-          g.shadowBlur = 8;
-          g.beginPath();
-          g.arc(px, py, activeFlow ? 3.8 : 3, 0, Math.PI * 2);
-          g.fill();
-          g.restore();
-        }
-      }
-      // A lockdown blockade flashes a red ✕ over every route it severs.
-      const blockade = mapEffects.find((e) => (e.actionId === 'aksi-lockdown' || e.actionId === 'aksi-tutup-rute')
-        && (e.regionId === rt.from || e.regionId === rt.to) && now - e.start < 1400);
-      if (blockade && !reducedMotion.matches) {
-        const bt = Math.min(1, (now - blockade.start) / 1400);
-        g.save();
-        g.strokeStyle = '#EF4444';
-        g.globalAlpha = 1 - bt * 0.55;
-        g.lineWidth = 3.5;
-        g.shadowColor = '#EF4444';
-        g.shadowBlur = 10;
-        const bx = mx; const by = my + 15;
-        g.beginPath();
-        g.moveTo(bx - 9, by - 9); g.lineTo(bx + 9, by + 9);
-        g.moveTo(bx + 9, by - 9); g.lineTo(bx - 9, by + 9);
-        g.stroke();
-        g.restore();
-      }
-    }
-
-    // A slow radar sweep keeps the map alive between turns: the tactical picture is
-    // continuously being re-read instead of freezing on the last frame.
-    if (!reducedMotion.matches) {
-      const cx = cam.W * 0.5;
-      const cy = cam.H * 0.44;
-      const radius = Math.hypot(cam.W, cam.H);
-      const angle = (now / 20000) * Math.PI * 2;
-      const span = 0.17;
-      const beam = g.createRadialGradient(cx, cy, 0, cx, cy, radius);
-      beam.addColorStop(0, 'rgba(34, 211, 238, 0.11)');
-      beam.addColorStop(0.55, 'rgba(34, 211, 238, 0.07)');
-      beam.addColorStop(1, 'rgba(34, 211, 238, 0)');
-      g.save();
-      g.fillStyle = beam;
-      g.beginPath();
-      g.moveTo(cx, cy);
-      g.arc(cx, cy, radius, angle - span, angle);
-      g.closePath();
-      g.fill();
-      g.strokeStyle = 'rgba(103, 232, 249, 0.20)';
-      g.lineWidth = 1.5;
-      g.beginPath();
-      g.moveTo(cx, cy);
-      g.lineTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
-      g.stroke();
-      g.restore();
-    }
-
-    for (let ri = 0; ri < S.regions.length; ri++) {
-      const r = S.regions[ri];
-      const p = posMap.get(r.id);
-      const colorAnim = nodeColorAnim.get(r.id);
-      const colorAge = colorAnim ? (now - colorAnim.at) / 650 : 1;
-      const color = colorAnim && colorAge < 1 && !reducedMotion.matches
-        ? mixHex(colorAnim.from, colorAnim.to, Math.min(1, Math.max(0, colorAge)))
-        : (COLORS[r.statusColor] || COLORS.aman);
-      const isSelected = r.id === S.selectedId;
-      const pulse = reducedMotion.matches ? 0 : Math.sin(now / 380 + p.x) * 3;
-      // A node that just changed state springs out and settles, drawing the eye
-      // to the region the last turn actually touched.
-      const popAge = now - (nodePopAt.get(r.id) ?? -1e9);
-      const popT = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, popAge / 620));
-      const pop = 1 - Math.pow(1 - popT, 3);
-      const popBoost = popAge < 620 ? (1 - pop) * 9 : 0;
-      const baseRadius = (r.statusColor === 'aman' ? 15 : 21 + pulse) + popBoost;
-
-      if (popAge >= 0 && popAge < 620) {
-        g.save();
-        g.strokeStyle = color;
-        g.globalAlpha = 0.7 * (1 - popT);
-        g.lineWidth = 3;
-        g.beginPath();
-        g.arc(p.x, p.y, baseRadius + 2 + pop * 30, 0, Math.PI * 2);
-        g.stroke();
-        g.restore();
-      }
-
-      // An expanding ring marks every region with live infection at a glance;
-      // outbreak and critical regions broadcast a second, tighter pulse.
-      if (!reducedMotion.matches && r.asimtomatik + r.kritis > 0) {
-        const ring = ((now / 2800 + ri * 0.23) % 1);
-        g.strokeStyle = color;
-        g.globalAlpha = 0.45 * (1 - ring);
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(p.x, p.y, baseRadius + 5 + ring * 24, 0, Math.PI * 2);
-        g.stroke();
-        if (r.statusColor === 'kritis' || r.statusColor === 'mewabah') {
-          const ring2 = ((now / 1500 + ri * 0.41) % 1);
-          g.globalAlpha = 0.65 * (1 - ring2);
-          g.lineWidth = 3;
-          g.beginPath();
-          g.arc(p.x, p.y, baseRadius + 2 + ring2 * 15, 0, Math.PI * 2);
-          g.stroke();
-        }
-        g.globalAlpha = 1;
-      }
-
-      g.save();
-      if (r.statusColor === 'mewabah' || r.statusColor === 'kritis') {
-        g.shadowColor = color;
-        g.shadowBlur = 22;
-      }
-      g.fillStyle = color;
-      g.globalAlpha = 0.18;
-      g.beginPath();
-      g.arc(p.x, p.y, baseRadius, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-
-      if (isSelected) {
-        g.save();
-        g.strokeStyle = '#22D3EE';
-        g.lineWidth = 2.5;
-        g.setLineDash([9, 7]);
-        // The selection ring turns slowly, so the active region is easy to find.
-        g.lineDashOffset = reducedMotion.matches ? 0 : -((now / 55) % 16);
-        g.beginPath();
-        g.arc(p.x, p.y, baseRadius + 6, 0, Math.PI * 2);
-        g.stroke();
-        g.restore();
-      }
-
-      if (r.lockdown) {
-        g.strokeStyle = '#F87171';
-        g.lineWidth = 2;
-        g.setLineDash([4, 3]);
-        g.beginPath();
-        g.arc(p.x, p.y, 16, 0, Math.PI * 2);
-        g.stroke();
-        g.setLineDash([]);
-      }
-
-      g.fillStyle = '#070D14';
-      g.strokeStyle = color;
-      g.lineWidth = 3;
-      g.beginPath();
-      g.arc(p.x, p.y, 10, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
-
-      g.fillStyle = color;
-      g.beginPath();
-      g.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
-      g.fill();
-
-      if (S.rapidTeamRegion === r.id) {
-        g.fillStyle = '#22D3EE';
-        g.fillRect(p.x + 11, p.y - 16, 9, 9);
-      }
-
-      // Persistent defence pips: masking, water, fogging, decontamination,
-      // screening and antivirals each light one block. They stay visible without
-      // motion, so the world still answers an order under reduced motion.
-      const defences = (r.maskLevel > 0 ? 1 : 0) + (r.waterLevel > 0 ? 1 : 0)
-        + (r.foggingLevel > 0 ? 1 : 0) + (r.deconLevel > 0 ? 1 : 0)
-        + (r.screening ? 1 : 0) + ((r.antiviralDays || 0) > 0 ? 1 : 0);
-      for (let di = 0; di < defences; di++) {
-        g.fillStyle = di % 2 ? '#A5F3FC' : '#22D3EE';
-        g.fillRect(p.x - 26 + di * 11, p.y + 14, 9, 9);
-      }
-    }
-
-    drawActionEffects(now, posMap);
-
-    if (lastActionFeedback && !reducedMotion.matches) {
-      const age = (now - lastActionAt) / 650;
-      if (age >= 0 && age < 1) {
-        const rp = posMap.get(lastActionFeedback);
-        if (rp) {
-          g.strokeStyle = '#67E8F9';
-          g.globalAlpha = 1 - age;
-          g.lineWidth = 3;
-          g.beginPath();
-          g.arc(rp.x, rp.y, 14 + age * 36, 0, Math.PI * 2);
-          g.stroke();
-          g.globalAlpha = 1;
-        }
-      }
-    }
-
-    // Day sweep: a soft cyan band crosses the board once per turn.
-    const sweepAge = daySweepAt ? now - daySweepAt : Infinity;
-    if (sweepAge >= 0 && sweepAge < 1150 && !reducedMotion.matches) {
-      const tSweep = sweepAge / 1150;
-      const ease = tSweep < 0.5 ? 2 * tSweep * tSweep : 1 - Math.pow(-2 * tSweep + 2, 2) / 2;
-      const bandW = 240;
-      const x = -bandW + ease * (cam.W + bandW * 2);
-      const sweep = g.createLinearGradient(x, 0, x + bandW, 0);
-      sweep.addColorStop(0, 'rgba(34, 211, 238, 0)');
-      sweep.addColorStop(0.5, 'rgba(34, 211, 238, 0.10)');
-      sweep.addColorStop(1, 'rgba(34, 211, 238, 0)');
-      g.save();
-      g.fillStyle = sweep;
-      g.fillRect(x, 0, bandW, cam.H);
-      g.strokeStyle = 'rgba(103, 232, 249, 0.28)';
-      g.lineWidth = 1.5;
-      g.beginPath();
-      g.moveTo(x + bandW * 0.5, 0);
-      g.lineTo(x + bandW * 0.5, cam.H);
-      g.stroke();
-      g.restore();
-    }
-
-    // When global panic passes 75% the whole board breathes red at the edges.
-    if (S.panic > 75) {
-      const strength = Math.min(1, (S.panic - 75) / 25);
-      const pulse = reducedMotion.matches ? 0.7 : 0.72 + 0.28 * Math.sin(now / 650);
-      const alpha = 0.42 * strength * pulse;
-      const cx = cam.W * 0.5; const cy = cam.H * 0.46;
-      const vg = g.createRadialGradient(cx, cy, Math.min(cam.W, cam.H) * 0.34, cx, cy, Math.max(cam.W, cam.H) * 0.72);
-      vg.addColorStop(0, 'rgba(220, 38, 38, 0)');
-      vg.addColorStop(1, `rgba(220, 38, 38, ${alpha.toFixed(3)})`);
-      g.save();
-      g.fillStyle = vg;
-      g.fillRect(0, 0, cam.W, cam.H);
-      g.restore();
-    }
-
-    const st = K.api.status();
-    if (st === 'won') {
-      g.fillStyle = 'rgba(34, 197, 94, 0.14)';
-      g.fillRect(0, 0, cam.W, cam.H);
-    } else if (st === 'lost') {
-      g.fillStyle = 'rgba(239, 68, 68, 0.32)';
-      g.fillRect(0, 0, cam.W, cam.H);
-      g.strokeStyle = '#F87171';
-      g.lineWidth = 8;
-      g.strokeRect(4, 4, cam.W - 8, cam.H - 8);
-    }
-  }
-
-  function showTooltip(actDef) {
-    if (!actDef) { tooltipCard.hidden = true; return; }
-    tooltipCard.innerHTML = `
-      <strong>${actDef.label}</strong>
-      <p class="tt-func"><span class="tt-ic">${SVGI(ACTION_ICONS[actDef.id] || 'info')}</span>Fungsi Utama: ${ACTION_FUNC[actDef.id] || actDef.effective}</p>
-      <p class="tt-eff"><span class="tt-ic">${SVGI('statusAman')}</span>Efektif Melawan: ${actDef.effective}</p>
-      <p class="tt-cost"><span class="tt-ic">${SVGI('cash')}</span>Biaya: ${actDef.cost} M <span class="tt-side">· Dampak: ${actDef.sideEffect}</span></p>
-    `;
-    tooltipCard.hidden = false;
-  }
-
-  function renderEndChart(history) {
-    if (!history || history.length < 2) {
-      endChart.innerHTML = '';
-      return;
-    }
-    const w = 460;
-    const h = 150;
-    const pad = 16;
-    const maxVal = Math.max(20, ...history.map((d) => Math.max(d.infected, d.immune)));
-    const pts = (key) => history.map((d, i) => {
-      const x = pad + (i / (history.length - 1)) * (w - pad * 2);
-      const y = h - pad - (d[key] / maxVal) * (h - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(' ');
-    endChart.innerHTML = `
-      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#25405E" />
-      <polyline class="chart-line chart-line--infected" pathLength="1" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round" points="${pts('infected')}" />
-      <polyline class="chart-line chart-line--immune" pathLength="1" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linejoin="round" points="${pts('immune')}" />
-      <text x="${pad}" y="14" fill="#EF4444" font-size="12">Merah: Infeksi Aktif</text>
-      <text x="175" y="14" fill="#22C55E" font-size="12">Hijau: Sembuh / Imun</text>
-    `;
-  }
-
-  function layout() {
-    const S = K.S;
-    if (!S) return;
-    // Remember keyboard focus before the action DOM is rebuilt so it is not dropped on the floor.
-    const active = document.activeElement;
-    const refocus = active && active !== document.body && active.dataset?.gaAction &&
-      active.matches(':focus-visible') ? active.dataset.gaAction : null;
-    const st = K.api.status();
-    if (st !== 'playing' && flow !== 'ended' && flow !== 'ready') {
-      flow = 'ended';
-      document.documentElement.dataset.gaState = 'ended';
-      if (pauseModal.open) pauseModal.close();
-    }
-
-    clockEl.textContent = t('hud.day', { day: S.day, tier: S.phaseTier === 1 ? 'I' : S.phaseTier === 2 ? 'II' : 'III' });
-    goalEl.textContent = S.userActed ? t('goal.next') : t('goal.start');
-    goalEl.hidden = flow === 'ended';
-
-    setHudTarget('panic', S.panic);
-    meterPanic.dataset.gaLevel = S.panic >= 70 ? 'danger' : 'ok';
-    warnPanic.hidden = S.panic < 70;
-
-    // The cash warning has to precede any fatal purchase (the priciest action is 75 M).
-    setHudTarget('cash', S.cash);
-    meterCash.dataset.gaLevel = S.cash <= 100 ? 'danger' : 'ok';
-    warnCash.hidden = S.cash > 100;
-
-    setHudTarget('alive', S.alivePopRatio * 100);
-    meterAlive.dataset.gaLevel = S.alivePopRatio <= 0.45 ? 'danger' : 'ok';
-    warnAlive.hidden = S.alivePopRatio > 0.45;
-
-    if (!S.tutorialSkipped && flow === 'playing') {
-      tutText.textContent = t(`tutorial.step${S.tutorialStep}`);
-      tutBar.hidden = false;
-    } else {
-      tutBar.hidden = true;
-    }
-
-    const sel = S.regions.find((r) => r.id === S.selectedId) || S.regions[0];
-    if (S.userActed && S.lastUserAction && flow === 'playing') {
-      confirmPill.dataset.gaConfirmed = S.lastUserAction;
-      confirmPill.textContent = `Fokus: ${sel.name}`;
-      confirmPill.hidden = false;
-    } else {
-      delete confirmPill.dataset.gaConfirmed;
-      confirmPill.hidden = true;
-    }
-
-    if (S.alerts.length && flow === 'playing') {
-      alertBanner.innerHTML = `<span class="li-ic">${SVGI('statusKritis')}</span>${S.alerts[0].text}`;
-      alertBanner.hidden = false;
-    } else {
-      alertBanner.hidden = true;
-    }
-
-    hudActions.innerHTML = '';
-    const legal = K.api.legalActions();
-    const legalSet = new Set(legal.map((a) => a.id));
-    if (legalSet.has('tunggu')) {
-      const waitBtn = document.createElement('button');
-      waitBtn.type = 'button';
-      waitBtn.className = 'ctrl-btn wait-btn';
-      waitBtn.setAttribute('data-ga-action', 'tunggu');
-      waitBtn.innerHTML = `<span class="btn-ic">${SVGI('wait')}</span>`;
-      waitBtn.append(document.createTextNode(t('action.wait')));
-      hudActions.append(waitBtn);
-    }
-
-    const patName = sel.tested && sel.pathogen
-      ? (window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === sel.pathogen)?.name ?? sel.pathogen)
-      : (sel.asimtomatik + sel.kritis > 0 ? 'Belum Teridentifikasi' : 'Nihil');
-    const patIcon = sel.tested && sel.pathogen ? (PATHOGEN_ICONS[sel.pathogen] || 'virus') : 'virus';
-    const asymText = sel.tested ? `${sel.asimtomatik}` : '???';
-    const aliveHere = sel.sehat + sel.asimtomatik + sel.kritis + sel.imun;
-    const sumChips = [
-      [patIcon, `Patogen: ${patName}`],
-      ['people', `Sehat ${sel.sehat}`],
-      [sel.tested ? 'target' : 'info', `Tanpa Gejala ${asymText}`],
-      ['actIcu', `Kritis ${sel.kritis}`],
-      ['shield', `Imun ${sel.imun}`],
-      ['people', `Populasi ${Math.round((aliveHere / Math.max(1, sel.popTotal)) * 100)}%`],
-    ];
-    regionSummaryText.innerHTML =
-      `<span class="sum-name"><span class="sum-ic ${sel.statusColor}">${SVGI(`status${sel.statusColor[0].toUpperCase()}${sel.statusColor.slice(1)}`)}</span>` +
-      `${sel.name} <em>${t(`cat.${sel.category}`)} · ${t(`status.${sel.statusColor}`)}</em></span>` +
-      sumChips.map(([ic, text]) => `<span class="sum-chip"><span class="sum-ic">${SVGI(ic)}</span>${text}</span>`).join('');
-    // Detail lives in a floating card that only opens for a clicked region.
-    regionSummary.hidden = !(regionCardOpen && flow === 'playing');
-    if (!regionSummary.hidden && regionCardWasHidden) gsapIn(regionSummary);
-    regionCardWasHidden = regionSummary.hidden;
-    if (sel.tested && sel.pathogen) {
-      btnEduRegion.hidden = false;
-      btnEduRegion.innerHTML = `<span class="btn-ic">${SVGI(PATHOGEN_ICONS[sel.pathogen] || 'virus')}</span>Pelajari: ${patName} — Sebab &amp; Cara Atasi`;
-    } else {
-      btnEduRegion.hidden = true;
-    }
-    lastHudSnapshot = { cash: S.cash, panic: S.panic };
-    // A changed tab or a newly selected region lets its panel rise into place.
-    const panelKey = `${S.activeTab}|${sel.id}`;
-    const panelChanged = panelKey !== lastSelShown;
-    lastSelShown = panelKey;
-
-    tabRow.innerHTML = '';
-    for (const tabKey of window.GAME_RULES.TABS) {
-      const tb = document.createElement('button');
-      tb.type = 'button';
-      tb.className = `tab-btn${S.activeTab === tabKey ? ' active' : ''}`;
-      tb.setAttribute('role', 'tab');
-      tb.setAttribute('aria-selected', String(S.activeTab === tabKey));
-      if (S.activeTab !== tabKey) tb.setAttribute('data-ga-action', `tab-${tabKey}`);
-      // Small screens give each tab one compact line, so use the short names.
-      const tabKeyName = currentMode === 'phone' ? `tab.tiny.${tabKey}`
-        : currentMode === 'desktop' ? `tab.${tabKey}` : `tab.short.${tabKey}`;
-      const tabIcon = document.createElement('span');
-      tabIcon.className = 'tab-ic';
-      tabIcon.innerHTML = SVGI(TAB_ICONS[tabKey] || 'info');
-      tb.append(tabIcon, document.createTextNode(t(tabKeyName)));
-      const tabPreview = document.createElement('span');
-      tabPreview.className = 'tab-meta';
-      tabPreview.dataset.gaPreview = '';
-      tabPreview.dataset.gaImpact = 'low';
-      const tabCount = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === tabKey).length;
-      tabPreview.textContent = `${tabCount}`;
-      tabPreview.title = `${tabCount} aksi`;
-      tb.append(tabPreview);
-      tabRow.append(tb);
-    }
-
-    // A tooltip belongs to the button under the pointer or focus; rebuilding the row makes it stale.
-    showTooltip(null);
-    actionRow.innerHTML = '';
-    const tabActs = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === S.activeTab);
-    for (const act of tabActs) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'act-btn';
-      btn.setAttribute('data-ga-action', act.id);
-      // An operation costs cash up front; keep the button visible with its info card
-      // but disabled until the treasury can pay for it.
-      btn.disabled = st !== 'playing' || S.cash < act.cost;
-      if (S.userActed && S.tutorialStep === 2 && act.id === 'aksi-rapid-test' && !sel.tested) {
-        const prompt = document.createElement('span');
-        prompt.className = 'prompt-pill';
-        prompt.dataset.gaPrompt = act.id;
-        prompt.textContent = 'Jalankan Rapid Test';
-        btn.append(prompt);
-      }
-      const title = document.createElement('strong');
-      // Cards enter in a short stagger when the panel changes, so a tab switch reads as a move.
-      if (panelChanged && !reducedMotion.matches) {
-        btn.style.animationDelay = `${tabActs.indexOf(act) * 34}ms`;
-      }
-      title.textContent = currentMode === 'desktop'
-        ? act.label
-        : (ACTION_SHORT[act.id] || act.label);
-      const head = document.createElement('span');
-      head.className = 'act-head';
-      const icon = document.createElement('span');
-      icon.className = 'act-icon';
-      icon.innerHTML = SVGI(ACTION_ICONS[act.id] || 'info');
-      head.append(icon, title);
-      const preview = document.createElement('span');
-      preview.className = 'act-meta';
-      preview.dataset.gaPreview = '';
-      const netCash = (act.cashReturn || 0) - act.cost;
-      const cashDelta = document.createElement('span');
-      cashDelta.dataset.gaDelta = 'cash';
-      cashDelta.dataset.gaValue = String(netCash);
-      cashDelta.textContent = `Kas ${netCash >= 0 ? '+' : ''}${netCash}`;
-      preview.append(cashDelta);
-      if (act.panicDelta || (act.id === 'aksi-edukasi' && S.hoaxActive)) {
-        const rawPanic = (act.panicDelta || 0) + (act.id === 'aksi-edukasi' && S.hoaxActive ? -8 : 0);
-        const panicDelta = Math.round((Math.max(0, Math.min(100, S.panic + rawPanic)) - S.panic) * 10) / 10;
-        if (panicDelta !== 0) {
-          const pDelta = document.createElement('span');
-          pDelta.dataset.gaDelta = 'panic';
-          pDelta.dataset.gaValue = String(panicDelta);
-          pDelta.textContent = ` · Panik ${panicDelta > 0 ? '+' : ''}${panicDelta}`;
-          preview.append(pDelta);
-        }
-      }
-      btn.append(head, preview);
-      // Hover is meaningless on a touch screen; focus still opens the card when the player taps.
-      if (matchMedia('(hover: hover)').matches && navigator.maxTouchPoints === 0) {
-        btn.addEventListener('mouseenter', () => showTooltip(act));
-      }
-      btn.addEventListener('focus', () => showTooltip(act));
-      btn.addEventListener('mouseleave', () => showTooltip(null));
-      btn.addEventListener('blur', () => showTooltip(null));
-      actionRow.append(btn);
-    }
-
-    if (panelChanged && !reducedMotion.matches) {
-      actionRow.classList.remove('enter');
-      void actionRow.offsetWidth;
-      actionRow.classList.add('enter');
-      regionSummaryText.classList.remove('enter');
-      void regionSummaryText.offsetWidth;
-      regionSummaryText.classList.add('enter');
-      gsapIn(actionRow);
-    }
-
-    // Measure HUD, status strip, and bottom console before positioning map hotspots
-    updateSafeBand();
-
-    hotspots.innerHTML = '';
-    bubbles.innerHTML = '';
-    for (let i = 0; i < S.regions.length; i++) {
-      const r = S.regions[i];
-      if (r.id === S.selectedId) continue;
-      const p = regionPos(r, i);
-      const b = document.createElement('button');
-      b.type = 'button';
-      const actionId = `pilih-${r.id}`;
-      b.setAttribute('data-ga-action', actionId);
-      b.dataset.gaWorldObject = r.id;
-      b.className = 'hotspot';
-      const size = currentMode === 'desktop' ? 50 : 44;
-      Object.assign(b.style, {
-        left: `${Math.round(p.x - size / 2)}px`,
-        top: `${Math.round(p.y - size / 2)}px`,
-        width: `${size}px`,
-        height: `${size}px`,
-      });
-      const lbl = document.createElement('span');
-      lbl.className = 'node-label';
-      lbl.dataset.gaPreview = '';
-      lbl.dataset.gaImpact = r.statusColor === 'aman' ? 'low' : r.statusColor === 'waspada' ? 'medium' : 'high';
-      const nameLine = document.createElement('span');
-      // The short name keeps every region label on one line and clear of its
-      // neighbours; the full name and its stats stay in the region summary.
-      const narrowName = currentMode === 'phone' || currentMode === 'landscape';
-      nameLine.textContent = t(`region.short.${r.id}`);
-      const statusLine = document.createElement('span');
-      statusLine.className = 'node-status';
-      statusLine.textContent = t(`status.${r.statusColor}`);
-      lbl.append(nameLine, statusLine);
-      if (!S.userActed && actionId === 'pilih-nusantara') {
-        const prompt = document.createElement('span');
-        prompt.className = 'prompt-pill';
-        prompt.dataset.gaPrompt = actionId;
-        prompt.textContent = narrowName ? 'Klik' : 'Klik di sini';
-        // On narrow layouts the cue sits inside its label so it cannot cover the row above.
-        (narrowName ? lbl : b).append(prompt);
-      }
-      b.append(lbl);
-      hotspots.append(b);
-    }
-
-    // Edge columns would push their region label past the viewport and hide the
-    // consequence preview, so nudge each label back inside the screen.
-    const baseShift = currentMode === 'landscape' ? 6 : currentMode === 'phone' ? 14 : 10;
-    const labelBox = hotspots.querySelectorAll('.node-label');
-    const labelShift = new Map();
-    for (const lbl of labelBox) {
-      lbl.style.transform = '';
-      const r = lbl.getBoundingClientRect();
-      const pad = 4;
-      let dx = 0, dy = 0;
-      if (r.left < pad) dx = pad - r.left;
-      else if (r.right > cam.W - pad) dx = cam.W - pad - r.right;
-      if (r.top < pad) dy = pad - r.top;
-      else if (r.bottom > cam.H - pad) dy = cam.H - pad - r.bottom;
-      labelShift.set(lbl, { r, dx, dy, push: 0 });
-    }
-    // On the free-form world map two labels can still cover each other when the
-    // window is between the phone and wide-desktop sizes. Line the lower one up
-    // under the label it collides with instead of letting the names overlap.
-    if (currentMode === 'desktop') {
-      const placed = [];
-      const maxBottom = safeBand.bottom + 22;
-      for (const lbl of labelBox) {
-        const s = labelShift.get(lbl);
-        let top = s.r.top + (s.dx || s.dy ? baseShift + s.dy : 0) + s.push;
-        let bottom = s.r.bottom + (s.dx || s.dy ? baseShift + s.dy : 0) + s.push;
-        const left = s.r.left + s.dx;
-        const right = s.r.right + s.dx;
-        for (let guard = 0; guard < 6; guard += 1) {
-          const hit = placed.find((p) => Math.min(right, p.right) - Math.max(left, p.left) > 1
-            && Math.min(bottom, p.bottom) - Math.max(top, p.top) > 1);
-          if (!hit) break;
-          s.push += hit.bottom - top + 2;
-          top += hit.bottom - top + 2;
-          bottom = top + (s.r.bottom - s.r.top);
-        }
-        if (bottom > maxBottom) {
-          const lift = bottom - maxBottom;
-          s.push -= lift;
-          top -= lift;
-          bottom -= lift;
-        }
-        placed.push({ left, right, top, bottom });
-      }
-    }
-    for (const lbl of labelBox) {
-      const s = labelShift.get(lbl);
-      if (s.dx || s.dy || s.push) {
-        lbl.style.transform = `translate(${Math.round(s.dx)}px, ${Math.round(baseShift + s.dy + s.push)}px)`;
-      }
-    }
-
-    if (refocus && flow !== 'ended' && active && !document.contains(active)) {
-      const next = hotspots.querySelector(`[data-ga-action="${refocus}"]`) ||
-        actionRow.querySelector(`[data-ga-action="${refocus}"]`) ||
-        hotspots.querySelector('[data-ga-action]');
-      next?.focus({ preventScroll: true });
-    }
-
-    if (flow !== 'ended') {
-      endScreen.hidden = true;
-      delete endCause.dataset.gaCause;
-    } else {
-      endScreen.hidden = false;
-      resultEl.textContent = t(`ending.${st}`);
-      if (st === 'lost') {
-        const causeKey = S.lossReason || (S.panic >= 100 ? 'panic' : S.cash < 0 ? 'cash' : 'alive');
-        endCause.dataset.gaCause = causeKey === 'panic' ? 'panic' : causeKey === 'cash' ? 'cash' : 'alivePopRatio';
-        endCause.textContent = t(`cause.${causeKey}`);
-      } else {
-        delete endCause.dataset.gaCause;
-        endCause.textContent = t('cause.victory');
-      }
-      const bestKey = 'garda-wabah-best-days';
-      let bestDays = S.day;
-      try {
-        bestDays = Math.max(S.day, Number(localStorage.getItem(bestKey) || 0));
-        localStorage.setItem(bestKey, String(bestDays));
-      } catch {}
-      endStats.innerHTML = `
-        <div class="stat-box"><strong><span class="li-ic">${SVGI('day')}</span>Hari Bertahan</strong><div>${S.day} Hari</div></div>
-        <div class="stat-box"><strong><span class="li-ic">${SVGI('trophy')}</span>Rekor Terbaik</strong><div>${bestDays} Hari</div></div>
-        <div class="stat-box"><strong><span class="li-ic">${SVGI('people')}</span>Populasi Selamat</strong><div>${Math.round(S.alivePopRatio * 100)}%</div></div>
-        <div class="stat-box"><strong><span class="li-ic">${SVGI('cash')}</span>Kas Tersisa</strong><div>${Math.round(S.cash)} M</div></div>
-      `;
-      renderEndChart(S.history);
-      const eradNames = S.eradicated.map((pid) => window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === pid)?.name || pid);
-      endEradicated.textContent = eradNames.length
-        ? `Wabah Dibasmi: ${eradNames.join(', ')}`
-        : 'Wabah Dibasmi: Belum ada wabah padam sepenuhnya';
-      // Strategy verdict for both endings: the intervention that broke the
-      // chain most often, and the wrong-target habits that let it spread.
-      const bestEntry = Object.entries(actionStats.rightByAction).sort((a, b) => b[1] - a[1])[0];
-      const bestText = bestEntry ? `${actionLabel(bestEntry[0])} ×${bestEntry[1]}` : 'Belum ada — coba Rapid Test lalu aksi yang cocok dengan patogen';
-      const wrongText = actionStats.wrong > 0
-        ? `${actionStats.wrong} kali (${actionStats.wrongExamples.join(', ')})`
-        : 'Tidak ada yang salah sasaran';
-      const strategyHtml = `
-          <ul class="analysis-rows">
-            <li class="analysis-row" data-tone="ok"><span class="analysis-ic">${SVGI('statusAman')}</span><span>Paling efektif memutus rantai</span><b>${bestText}</b></li>
-            <li class="analysis-row" data-tone="${actionStats.wrong ? 'bad' : 'ok'}"><span class="analysis-ic">${SVGI('statusWaspada')}</span><span>Salah sasaran</span><b>${wrongText}</b></li>
-          </ul>`;
-      // A lost run explains itself: which meter broke, what it cost, and the one
-      // habit that would have changed the outcome.
-      if (st === 'lost') {
-        const causeKey = S.lossReason || (S.panic >= 100 ? 'panic' : S.cash < 0 ? 'cash' : 'alive');
-        const critical = S.regions.reduce((n, r) => n + r.kritis, 0);
-        const hiddenCases = S.regions.reduce((n, r) => n + r.asimtomatik, 0);
-        const raging = S.regions.filter((r) => r.statusColor !== 'aman').length;
-        const rows = [
-          ['statusKritis', 'Kepanikan global', `${Math.round(S.panic)}%`, S.panic >= 100 ? 'bad' : S.panic >= 60 ? 'warn' : 'ok'],
-          ['cash', 'Kas operasi', `${Math.round(S.cash)} M`, S.cash < 0 ? 'bad' : S.cash < 40 ? 'warn' : 'ok'],
-          ['people', 'Populasi selamat', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio < 0.35 ? 'bad' : S.alivePopRatio < 0.6 ? 'warn' : 'ok'],
-          ['actIcu', 'Kasus kritis terbawa', String(critical), critical > 0 ? 'warn' : 'ok'],
-          ['virus', 'Wilayah masih terjangkit', `${raging} dari ${S.regions.length}`, raging > 0 ? 'warn' : 'ok'],
-        ];
-        const tips = {
-          panic: 'Kepanikan menembus batas. Edukasi publik dan komunikasi krisis seharusnya dijalankan sebelum lockdown beruntun.',
-          cash: 'Kas habis. Intervensi mahal sebaiknya ditahan sampai wilayah benar-benar terkonfirmasi terinfeksi.',
-          alive: 'Populasi kolaps. Tes massal dan isolasi harus lebih awal, sebelum kasus tanpa gejala berubah menjadi kritis.',
-        };
-        endAnalysis.innerHTML = `
-          <h3><span class="li-ic">${SVGI('statusWaspada')}</span>Analisis Penyebab Kekalahan</h3>
-          <ul class="analysis-rows">
-            ${rows.map(([ic, label, value, tone]) => `<li class="analysis-row" data-tone="${tone}"><span class="analysis-ic">${SVGI(ic)}</span><span>${label}</span><b>${value}</b></li>`).join('')}
-          </ul>
-          ${hiddenCases > 0 ? `<p class="analysis-note">${SVGI('info')} ${hiddenCases} kasus tanpa gejala tidak terpantau saat operasi berakhir.</p>` : ''}
-          <p class="analysis-tip">${SVGI('megaphone')} ${tips[causeKey] || tips.alive}</p>
-          ${strategyHtml}
-        `;
-        endAnalysis.hidden = false;
-      } else {
-        endAnalysis.innerHTML = `
-          <h3><span class="li-ic">${SVGI('statusAman')}</span>Evaluasi Strategi</h3>
-          ${strategyHtml}
-          <p class="analysis-tip">${SVGI('megaphone')} Kuncinya: ungkap kasus tanpa gejala lebih dulu, lalu cocokkan aksi dengan jalur penularan patogen.</p>
-        `;
-        endAnalysis.hidden = false;
-      }
-      btnContinueEndless.hidden = st !== 'won';
-    }
-  }
-
-  document.body.addEventListener('pointerdown', (e) => {
-    const act = e.target.closest('[data-ga-action]');
-    if (act) act.setAttribute('aria-pressed', 'true');
-  });
-
-  addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-    // A native <dialog> is modal but does not cycle Tab itself; keep focus inside the pause panel.
-    if (e.key === 'Tab' && pauseModal.open) {
-      const items = [...pauseModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
-        .filter((el) => !el.disabled && el.getClientRects().length);
-      if (items.length) {
-        const first = items[0], last = items[items.length - 1];
-        const active = document.activeElement;
-        if (e.shiftKey && (active === first || !pauseModal.contains(active))) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && (active === last || !pauseModal.contains(active))) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-      return;
-    }
-    if (e.key === 'Escape') {
-      if (flow === 'playing') { e.preventDefault(); pauseRun(); }
-      else if (flow === 'paused') { e.preventDefault(); resumeRun(); }
-      return;
-    }
-    if ((e.key === 'Enter' || e.key === ' ') && flow === 'ready' &&
-        !e.target.closest('button, a, input, select, textarea')) {
-      e.preventDefault();
-      startRun();
-      return;
-    }
-    if (e.key.toLowerCase() === 'r' && (flow === 'paused' || flow === 'ended')) {
-      e.preventDefault();
-      resetRun(true);
-    }
-  });
-
-  document.body.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-ga-action]')) {
-      const ctrl = e.target.closest('button');
-      if (ctrl && !ctrl.disabled) SFX.play('tap');
-    }
-    const spd = e.target.closest('.spd-btn');
-    if (spd) {
-      simSpeed = spd.dataset.speed;
-      for (const b of document.querySelectorAll('.spd-btn')) b.classList.toggle('active', b === spd);
-      if (K.S) K.S.speed = simSpeed;
-      return;
-    }
-    if (e.target.closest('#btn-skip-tutorial')) {
-      if (K.S) { K.S.tutorialSkipped = true; layout(); }
-      return;
-    }
-    if (e.target.closest('#btn-guide')) {
-      guideModal.hidden = false;
-      return;
-    }
-    if (e.target.closest('#btn-close-guide')) {
-      guideModal.hidden = true;
-      return;
-    }
-    if (e.target.closest('#btn-start')) {
-      startRun();
-      return;
-    }
-    if (e.target.closest('#pause')) {
-      pauseRun();
-      return;
-    }
-    if (e.target.closest('#btn-resume')) {
-      resumeRun();
-      return;
-    }
-    if (e.target.closest('#btn-reset')) {
-      resetRun(true);
-      return;
-    }
-    if (e.target.closest('#btn-continue-endless')) {
-      if (K.S) {
-        K.S.endlessMode = true;
-        endScreen.hidden = true;
-        setFlow('playing');
-      }
-      return;
-    }
-    if (e.target.closest('[data-ga-restart]')) {
-      resetRun(false);
-      return;
-    }
-    const actEl = e.target.closest('[data-ga-action]');
-    if (actEl) {
-      const id = actEl.getAttribute('data-ga-action');
-      if (!K.api.step(id)) SFX.play('denied');
-    }
-  });
-
+  // =====================================================================
+  // KERNEL EVENTS -> 3D effects, feedback, education, sounds
+  // =====================================================================
   K.on((ev, action) => {
     lastTickAt = performance.now();
-    // An external reset (harness, agent, or the toolbar) must show the start screen again,
-    // otherwise a finished run keeps the old result on top of a fresh state.
-    if (ev === 'reset' && !resettingFromGame) {
-      actorLife.clear();
-      actorRevision = 0;
-      nodeStatusSeen.clear();
-      nodePopAt.clear();
-      nodeColorAnim.clear();
-      mapEffects.length = 0;
-      floaters.length = 0;
-      seenPathogens.clear();
-      regionCardOpen = false;
-      eduCard.hidden = true;
-      actionFeedback.hidden = true;
-      actionStats.right = 0;
-      actionStats.wrong = 0;
-      actionStats.rightByAction = {};
-      actionStats.wrongByAction = {};
-      actionStats.wrongExamples = [];
-      lastHudSnapshot = null;
-      lastPhaseTier = null;
-      regionCardWasHidden = true;
-      lastDaySeen = 0;
-      daySweepAt = 0;
-      lastSoundStatus = 'playing';
-      // A fresh run from the harness, agent or toolbar is a playable board, not a title card:
-      // the HUD, hotspots and console must be ready for the next trusted input.
-      setFlow('playing');
+    if (ev === 'reset') {
+      clearUiState();
+      if (!booting && !internalReset) setFlow('playing');
+      syncVisuals();
       return;
     }
     if (ev === 'restore') {
-      // Snapshots can come from any beat of a run (harness, agents, replay). Show the screen that
-      // belongs to the restored status instead of leaving the previous end or ready overlay up.
+      clearUiState();
       setFlow(K.api.status() === 'playing' ? 'playing' : 'ended');
+      if (K.S) uiSelectedId = K.S.selectedId;
+      syncVisuals();
       return;
     }
-    if (ev === 'step' && flow === 'ready') setFlow('playing');
-    if (ev === 'step' && K.S) {
-      noteActorAction(action);
-      lastActionFeedback = action?.at || K.S.selectedId;
-      lastActionAt = performance.now();
-      const actId = action?.id || '';
-      if (actId.startsWith('pilih-')) regionCardOpen = true;
-      // A stage jump means the pathogen mutated: shake the board once.
-      const mutated = lastPhaseTier !== null && K.S.phaseTier > lastPhaseTier;
-      lastPhaseTier = K.S.phaseTier;
-      if (mutated) shakeWorld();
-      let verdictSound = null;
-      // Signature map effect + floating numbers for every intervention.
-      if (actId.startsWith('aksi-') && lastActionFeedback) {
-        mapEffects.push({ regionId: lastActionFeedback, actionId: actId, start: performance.now() });
-        let slot = 0;
-        if (lastHudSnapshot) {
-          const cashDelta = Math.round(K.S.cash - lastHudSnapshot.cash);
-          const panicDelta = Math.round((K.S.panic - lastHudSnapshot.panic) * 10) / 10;
-          if (cashDelta !== 0) {
-            floaters.push({ regionId: lastActionFeedback, text: `${cashDelta > 0 ? '+' : ''}${cashDelta} M`, color: cashDelta < 0 ? '#FCA5A5' : '#86EFAC', start: performance.now(), slot: slot++ });
-          }
-          if (panicDelta !== 0) {
-            floaters.push({ regionId: lastActionFeedback, text: `Kepanikan ${panicDelta > 0 ? '+' : ''}${panicDelta}%`, color: panicDelta > 0 ? '#FDE047' : '#7DD3FC', start: performance.now(), slot: slot++ });
-          }
-        }
-        // Educational verdict: right target breaks the chain, wrong route does not.
-        const reg = K.S.regions.find((r) => r.id === lastActionFeedback);
-        const pat = reg?.tested && reg.pathogen ? pathogenById(reg.pathogen) : null;
-        const weakLabels = pat ? pat.weaknesses.map(actionLabel).join(' · ') : '';
-        if (actId === 'aksi-rapid-test' && reg?.tested) {
-          verdictSound = 'radar';
-          showFeedback('good', `<span class="li-ic">${SVGI('target')}</span><span><b>Tersingkap!</b> ${reg.asimtomatik} kasus tanpa gejala kini terlihat — sekarang cocokkan aksi dengan jenis penularannya.</span>`);
-        } else if (pat && pat.weaknesses.includes(actId)) {
-          verdictSound = 'confirm';
-          actionStats.right += 1;
-          actionStats.rightByAction[actId] = (actionStats.rightByAction[actId] || 0) + 1;
-          showFeedback('good', `<span class="li-ic">${SVGI(PATHOGEN_ICONS[pat.id] || 'virus')}</span><span><b>Tepat sasaran.</b> ${PATHOGEN_EDU[pat.id]?.cure || ''}</span>`);
-        } else if (pat && TARGETED_ACTIONS.has(actId)) {
-          actionStats.wrong += 1;
-          actionStats.wrongByAction[actId] = (actionStats.wrongByAction[actId] || 0) + 1;
-          if (!actionStats.wrongExamples.includes(actionLabel(actId))) actionStats.wrongExamples.push(actionLabel(actId));
-          const immuneNote = pat.immunities.includes(actId)
-            ? `<b>${actionLabel(actId)} tidak mempan</b> terhadap ${pat.name} — penularannya bukan lewat jalur itu.`
-            : `<b>${actionLabel(actId)} kurang tepat</b> untuk ${pat.name}.`;
-          showFeedback('bad', `<span class="li-ic">${SVGI('statusKritis')}</span><span>${immuneNote} Gunakan ${weakLabels}.</span>`);
-        } else if (reg && reg.asimtomatik + reg.kritis === 0 && actId !== 'aksi-edukasi' && actId !== 'aksi-stimulus') {
-          showFeedback('info', `<span class="li-ic">${SVGI('info')}</span><span><b>Belum terkonfirmasi.</b> ${reg.name} tampak aman — simpan kas untuk wilayah yang benar-benar terjangkit.</span>`);
-        } else if (!pat && reg && actId !== 'aksi-rapid-test') {
-          showFeedback('info', `<span class="li-ic">${SVGI('virus')}</span><span><b>Patogen belum teridentifikasi.</b> Jalankan Posko Rapid Test dulu agar tahu jalur penularannya.</span>`);
-        }
-      }
-      // A pathogen identified for the first time opens its 3-step education card.
-      const fresh = K.S.regions.find((r) => r.tested && r.pathogen && !seenPathogens.has(r.pathogen));
-      if (fresh) {
-        for (const r of K.S.regions) if (r.tested && r.pathogen) seenPathogens.add(r.pathogen);
-        showEduCard(fresh.pathogen);
-      }
-      const events = K.S.events || [];
-      for (const e of events) {
-        if (e.kind === 'alert' || e.kind === 'eradicated') {
-          ceremony.textContent = K.S.alerts[0]?.text || '';
-          ceremony.classList.remove('go');
-          void ceremony.offsetWidth;
-          ceremony.classList.add('go');
-        }
-      }
-      // Each kind of move gets its own cue, so the console can be read with eyes on the map.
-      if (verdictSound) SFX.play(verdictSound);
-      else if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
-      else if (events.some((e) => e.kind === 'alert')) SFX.play('alert');
-      else if (mutated) SFX.play('mutate');
-      else if (action?.id === 'tunggu') SFX.play('day');
-      else if (action?.id?.startsWith('pilih-')) SFX.play('select');
-      else if (action?.id?.startsWith('tab-')) SFX.play('tab');
-      else SFX.play('action');
+    if (ev !== 'step' || !K.S) return;
+    if (flow === 'ready') setFlow('playing');
+    noteActorAction(action);
+    const actId = action?.id || '';
+    const S = K.S;
+
+    if (actId.startsWith('pilih-')) {
+      uiSelectedId = S.selectedId;
+      faceRegionId = S.selectedId;
+    } else if (actId.startsWith('aksi-')) {
+      if (!uiSelectedId) uiSelectedId = S.selectedId;
+      spawnEffect(actId, S.selectedId);
+      // Green healing pulse also fires when a region recovers to aman.
     }
-    layout();
-    const soundStatus = K.api.status();
-    if (soundStatus !== lastSoundStatus) {
-      lastSoundStatus = soundStatus;
-      if (soundStatus === 'won') SFX.play('win');
-      else if (soundStatus === 'lost') SFX.play('lose');
+
+    const mutated = lastPhaseTier !== null && S.phaseTier > lastPhaseTier;
+    if (mutated) { lastPhaseTier = S.phaseTier; shakeUntil = performance.now() + 450; }
+    else lastPhaseTier = S.phaseTier;
+
+    let verdictSound = null;
+    if (actId.startsWith('aksi-')) {
+      const reg = S.regions.find((r) => r.id === S.selectedId);
+      const pat = reg?.tested && reg.pathogen ? pathogenById(reg.pathogen) : null;
+      const weakLabels = pat ? pat.weaknesses.map(actionLabel).join(' · ') : '';
+      if (actId === 'aksi-rapid-test' && reg?.tested) {
+        verdictSound = 'radar';
+        showFeedback('good', `Tersingkap! ${reg.asimtomatik} kasus tanpa gejala kini terlihat — sekarang cocokkan aksi dengan jenis penularannya.`);
+      } else if (pat && pat.weaknesses.includes(actId)) {
+        verdictSound = 'confirm';
+        actionStats.right += 1;
+        actionStats.rightByAction[actId] = (actionStats.rightByAction[actId] || 0) + 1;
+        showFeedback('good', `Tepat sasaran. ${PATHOGEN_EDU[pat.id]?.cure || ''}`);
+      } else if (pat && TARGETED_ACTIONS.has(actId)) {
+        verdictSound = 'denied';
+        actionStats.wrong += 1;
+        actionStats.wrongByAction[actId] = (actionStats.wrongByAction[actId] || 0) + 1;
+        if (!actionStats.wrongExamples.includes(actionLabel(actId))) actionStats.wrongExamples.push(actionLabel(actId));
+        const immuneNote = pat.immunities.includes(actId)
+          ? `${actionLabel(actId)} tidak mempan terhadap ${pat.name} — penularannya bukan lewat jalur itu.`
+          : `${actionLabel(actId)} kurang tepat untuk ${pat.name}.`;
+        showFeedback('bad', `${immuneNote} Gunakan ${weakLabels}.`);
+      } else if (reg && reg.asimtomatik + reg.kritis === 0 && actId !== 'aksi-edukasi' && actId !== 'aksi-stimulus') {
+        showFeedback('info', `Belum terkonfirmasi. ${reg.name} tampak aman — simpan kas untuk wilayah yang benar-benar terjangkit.`);
+      } else if (!pat && reg && actId !== 'aksi-rapid-test') {
+        showFeedback('info', `Patogen belum teridentifikasi. Jalankan Posko Rapid Test dulu agar tahu jalur penularannya.`);
+      }
+      if (actId === 'aksi-edukasi' && S.panic < 60 && pat) {
+        // keep the verdict above; edukasi on a known pathogen at low panic is informational
+      }
     }
+
+    // Newly identified pathogen -> education card (3 parts).
+    const fresh = S.regions.find((r) => r.tested && r.pathogen && !seenPathogens.has(r.pathogen));
+    if (fresh) {
+      for (const r of S.regions) if (r.tested && r.pathogen) seenPathogens.add(r.pathogen);
+      showEdu(fresh.pathogen);
+      verdictSound = verdictSound || 'siren';
+    }
+
+    const events = S.events || [];
+    if (events.some((e) => e.kind === 'alert' || e.kind === 'eradicated') && S.alerts[0]) {
+      alertState = { text: S.alerts[0].text, until: performance.now() + 6500 };
+    } else if (mutated && S.alerts[0]) {
+      alertState = { text: S.alerts[0].text, until: performance.now() + 6500 };
+    }
+
+    if (verdictSound) SFX.play(verdictSound);
+    else if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
+    else if (events.some((e) => e.kind === 'alert')) SFX.play('siren');
+    else if (mutated) SFX.play('mutate');
+    else if (actId === 'tunggu' && S.day > 1) SFX.play('day');
+    else if (actId.startsWith('pilih-')) SFX.play('select');
+    else if (actId.startsWith('tab-')) SFX.play('tab');
+    else if (actId.startsWith('aksi-')) SFX.play('action');
+
+    const st = K.api.status();
+    if (st === 'won') SFX.play('win');
+    else if (st === 'lost') SFX.play('lose');
+    if (st !== 'playing' && flow === 'playing') setFlow('ended');
+
+    syncVisuals();
   });
 
+  // =====================================================================
+  // HUD CANVAS — drawing helpers & hit registry
+  // =====================================================================
+  let W = 0; let H = 0;
+  const hitRects = [];
+  const mouse = { x: -999, y: -999 };
+  function rr(x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.arcTo(x + w, y, x + w, y + h, rad);
+    g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad);
+    g.arcTo(x, y, x + w, y, rad);
+    g.closePath();
+  }
+  function panel(x, y, w, h, border = 'rgba(34,211,238,0.75)', fill = 'rgba(6,16,28,0.88)') {
+    rr(x, y, w, h, 12);
+    g.fillStyle = fill;
+    g.fill();
+    g.strokeStyle = border;
+    g.lineWidth = 1.5;
+    g.stroke();
+  }
+  function text(str, x, y, { font = '600 14px system-ui, sans-serif', color = '#E6F1FA', align = 'left' } = {}) {
+    g.font = font;
+    g.textAlign = align;
+    g.textBaseline = 'middle';
+    g.fillStyle = color;
+    g.fillText(str, x, y);
+  }
+  function wrapLines(str, maxW, font) {
+    g.font = font;
+    const words = String(str).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (g.measureText(test).width > maxW && line) { lines.push(line); line = word; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function drawWrapped(str, x, y, maxW, { font = '400 14px system-ui, sans-serif', color = '#CBD5E1', lineH = 19 } = {}) {
+    const lines = wrapLines(str, maxW, font);
+    lines.forEach((ln, i) => text(ln, x, y + i * lineH, { font, color }));
+    return y + lines.length * lineH;
+  }
+  const inRect = (px, py, r) => px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
+  function hudButton(x, y, w, h, label, { run = null, active = false, disabled = false, font = '700 14px system-ui, sans-serif', align = 'center', color = '#E6F1FA', denyOnDisabled = true } = {}) {
+    const rect = { x, y, w, h };
+    const hover = !disabled && inRect(mouse.x, mouse.y, rect);
+    rr(x, y, w, h, 9);
+    g.fillStyle = disabled ? 'rgba(30,41,59,0.55)' : active ? '#155e75' : hover ? '#164e63' : 'rgba(15,32,51,0.92)';
+    g.fill();
+    g.strokeStyle = active ? '#22d3ee' : disabled ? 'rgba(100,116,139,0.5)' : 'rgba(56,130,170,0.8)';
+    g.lineWidth = active ? 2 : 1.2;
+    g.stroke();
+    const tx = align === 'center' ? x + w / 2 : x + 12;
+    text(label, tx, y + h / 2 + 1, { font, color: disabled ? '#64748B' : color, align });
+    if (run) {
+      hitRects.push({
+        ...rect,
+        run: () => { if (disabled) { if (denyOnDisabled) SFX.play('denied'); return; } run(); },
+      });
+    }
+    return hover;
+  }
+  function chip(x, y, w, h, label, value, valColor = '#E6F1FA', danger = false) {
+    rr(x, y, w, h, 9);
+    g.fillStyle = danger ? 'rgba(62,18,24,0.9)' : 'rgba(9,20,34,0.9)';
+    g.fill();
+    g.strokeStyle = danger ? '#ef4444' : 'rgba(56,130,170,0.7)';
+    g.lineWidth = danger ? 1.8 : 1.2;
+    g.stroke();
+    let labFont = '600 11px system-ui, sans-serif';
+    let valFont = '800 16px system-ui, sans-serif';
+    g.font = labFont;
+    const labW = g.measureText(label).width;
+    g.font = valFont;
+    const valW = g.measureText(value).width;
+    if (labW + valW > w - 20) {
+      labFont = '600 9.5px system-ui, sans-serif';
+      valFont = '800 13px system-ui, sans-serif';
+    }
+    text(label, x + 12, y + h / 2, { font: labFont, color: '#8FA6BE' });
+    text(value, x + w - 12, y + h / 2, { font: valFont, color: valColor, align: 'right' });
+  }
+
+  // --- Projections: 3D region positions -> 2D screen (labels follow globe) ---
+  let lastProj = new Map();
+  const _v = new THREE.Vector3();
+  const _toCam = new THREE.Vector3();
+  function computeProjections() {
+    const map = new Map();
+    globeGroup.updateMatrixWorld(true);
+    for (const [id, ro] of regionObjs) {
+      const world = ro.surface.clone().applyQuaternion(globeGroup.quaternion);
+      _toCam.copy(camera.position).sub(world);
+      const facing = world.clone().normalize().dot(_toCam.normalize());
+      _v.copy(world).project(camera);
+      const x = (_v.x * 0.5 + 0.5) * W;
+      const y = (-_v.y * 0.5 + 0.5) * H;
+      map.set(id, { x, y, facing, visible: facing > 0.08 && _v.z < 1 && x > -80 && x < W + 80 && y > -80 && y < H + 80 });
+    }
+    lastProj = map;
+    return map;
+  }
+
+  function topBarH() {
+    return W >= 1136 ? 58 : W >= 720 ? 104 : 132;
+  }
+  function drawTopBar(now) {
+    const S = K.S;
+    if (!S) return;
+    const barH = topBarH();
+    g.fillStyle = 'rgba(4,10,20,0.85)';
+    g.fillRect(0, 0, W, barH);
+    g.fillStyle = 'rgba(34,211,238,0.55)';
+    g.fillRect(0, barH - 2, W, 2);
+
+    // Rolling numbers.
+    dispCash += (S.cash - dispCash) * 0.12;
+    if (Math.abs(S.cash - dispCash) < 0.6) dispCash = S.cash;
+    dispPanic += (S.panic - dispPanic) * 0.12;
+    if (Math.abs(S.panic - dispPanic) < 0.3) dispPanic = S.panic;
+
+    const tier = S.phaseTier === 1 ? 'I' : S.phaseTier === 2 ? 'II' : 'III';
+    if (W >= 1136) {
+      text('GARDA WABAH', 16, 20, { font: '800 19px system-ui, sans-serif', color: '#22D3EE' });
+      text('Komando Wabah Global', 16, 42, { font: '500 12px system-ui, sans-serif', color: '#8FA6BE' });
+      let x = 196;
+      const cy = 11; const ch = 36;
+      const widths = [134, 112, 140, 126];
+      chip(x, cy, widths[0], ch, 'HARI', `${S.day} · ${tier}`, '#E6F1FA');
+      x += widths[0] + 8;
+      chip(x, cy, widths[1], ch, 'KAS', `${Math.round(dispCash)} M`, S.cash <= 100 ? '#FCA5A5' : '#7DD3FC', S.cash <= 100);
+      x += widths[1] + 8;
+      chip(x, cy, widths[2], ch, 'KEPANIKAN', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
+      x += widths[2] + 8;
+      chip(x, cy, widths[3], ch, 'POPULASI', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
+      x += widths[3] + 12;
+      drawTopControls(x, cy, ch, false);
+    } else if (W >= 720) {
+      // Two rows: title + meters on top, controls below.
+      text('GARDA WABAH', 14, 18, { font: '800 19px system-ui, sans-serif', color: '#22D3EE' });
+      text('Komando Wabah Global', 14, 40, { font: '500 12px system-ui, sans-serif', color: '#8FA6BE' });
+      let x = 186;
+      const widths = [118, 104, 124, 112];
+      chip(x, 8, widths[0], 36, 'HARI', `${S.day} · ${tier}`, '#E6F1FA');
+      x += widths[0] + 7;
+      chip(x, 8, widths[1], 36, 'KAS', `${Math.round(dispCash)} M`, S.cash <= 100 ? '#FCA5A5' : '#7DD3FC', S.cash <= 100);
+      x += widths[1] + 7;
+      chip(x, 8, widths[2], 36, 'PANIK', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
+      x += widths[2] + 7;
+      chip(x, 8, widths[3], 36, 'POPULASI', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
+      drawTopControls(14, 56, 38, false);
+    } else {
+      // Three slim rows: title/day, meters, controls.
+      text('GARDA WABAH', 12, 19, { font: '800 17px system-ui, sans-serif', color: '#22D3EE' });
+      chip(W - 150, 6, 138, 28, 'HARI', `${S.day} · ${tier}`, '#E6F1FA');
+      const cw = (W - 24 - 16) / 3;
+      chip(12, 42, cw, 34, 'KAS', `${Math.round(dispCash)}M`, S.cash <= 100 ? '#FCA5A5' : '#7DD3FC', S.cash <= 100);
+      chip(12 + cw + 8, 42, cw, 34, 'PANIK', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
+      chip(12 + (cw + 8) * 2, 42, cw, 34, 'POP', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
+      drawTopControls(12, 84, 40, true);
+    }
+    void now;
+  }
+  function drawTopControls(startX, y, h, narrowRow = false) {
+    const btnW = 38;
+    const guideW = narrowRow ? 94 : 134;
+    const soundW = narrowRow ? 42 : 46;
+    const restartW = narrowRow ? 38 : 40;
+    const groupW = 4 * (btnW + 6) + 6 + guideW + 8 + soundW + 8 + restartW;
+    let x = narrowRow ? startX : Math.min(startX, W - groupW - 14);
+    for (const [id, label] of SPEED_LABELS) {
+      hudButton(x, y, btnW, h, label, {
+        active: simSpeed === id,
+        font: '800 13px system-ui, sans-serif',
+        run: () => {
+          simSpeed = id;
+          if (K.S) K.S.speed = id;
+          lastTickAt = performance.now();
+          SFX.play('tap');
+        },
+      });
+      x += btnW + 6;
+    }
+    x += 6;
+    hudButton(x, y, guideW, h, narrowRow ? '? Panduan' : 'Panduan Wabah', {
+      active: guideOpen,
+      font: '700 13px system-ui, sans-serif',
+      run: () => {
+        guideOpen = !guideOpen;
+        if (guideOpen) {
+          const sel = K.S?.regions.find((r) => r.id === uiSelectedId) || K.S?.regions.find((r) => r.tested && r.pathogen);
+          const idx = sel?.pathogen ? window.GAME_RULES.PATHOGEN_CATALOG.findIndex((p) => p.id === sel.pathogen) : 0;
+          guideIndex = Math.max(0, idx);
+          eduPathogenId = null;
+        }
+        SFX.play('tab');
+      },
+    });
+    x += guideW + 8;
+    hudButton(x, y, soundW, h, SFX.muted ? '♪✕' : '♪', {
+      font: '800 16px system-ui, sans-serif',
+      run: () => { SFX.toggle(); if (!SFX.muted) SFX.play('select'); },
+    });
+    x += soundW + 8;
+    hudButton(x, y, restartW, h, '↻', {
+      font: '800 17px system-ui, sans-serif',
+      run: () => { SFX.play('tap'); resetRun(); },
+    });
+  }
+
+  function drawLabels() {
+    const S = K.S;
+    if (!S) return;
+    const placed = [];
+    const items = [];
+    for (const r of S.regions) {
+      const p = lastProj.get(r.id);
+      if (!p || !p.visible) continue;
+      const short = t(`region.short.${r.id}`);
+      const status = t(`status.${r.statusColor}`);
+      g.font = '700 12px system-ui, sans-serif';
+      const label = `${short}`;
+      const w = g.measureText(label).width + 30;
+      const h = 22;
+      let lx = clamp(p.x - w / 2, 6, W - w - 6);
+      let ly = clamp(p.y - 44, topBarH() + 8, H - 30);
+      // Anti-overlap: push down when colliding with an already placed label.
+      for (let guard = 0; guard < 5; guard += 1) {
+        const hit = placed.find((q) => Math.abs(q.lx - lx) < (q.w + w) / 2 && Math.abs(q.ly - ly) < 26);
+        if (!hit) break;
+        ly = hit.ly + 27;
+        if (ly > H - 30) ly = p.y - 44;
+      }
+      placed.push({ lx, ly, w });
+      items.push({ r, p, lx, ly, w, h, label, status });
+    }
+    for (const it of items) {
+      const col = COLORS[it.r.statusColor];
+      const selected = uiSelectedId === it.r.id;
+      // Stem from label to the 3D point.
+      g.strokeStyle = selected ? '#22D3EE' : 'rgba(143,166,190,0.55)';
+      g.lineWidth = 1.2;
+      g.beginPath();
+      g.moveTo(it.lx + it.w / 2, it.ly + it.h - 2);
+      g.lineTo(clamp(it.p.x, it.lx + 8, it.lx + it.w - 8), it.p.y - 10);
+      g.stroke();
+      rr(it.lx, it.ly, it.w, it.h, 7);
+      g.fillStyle = selected ? 'rgba(8,47,73,0.95)' : 'rgba(7,17,30,0.88)';
+      g.fill();
+      g.strokeStyle = selected ? '#22D3EE' : col;
+      g.lineWidth = selected ? 2 : 1.4;
+      g.stroke();
+      // Status dot
+      g.fillStyle = col;
+      g.beginPath();
+      g.arc(it.lx + 11, it.ly + it.h / 2, 4.5, 0, Math.PI * 2);
+      g.fill();
+      text(it.label, it.lx + 20, it.ly + it.h / 2 + 1, { font: '700 12px system-ui, sans-serif', color: selected ? '#A5F3FC' : '#E6F1FA' });
+      if (it.r.lockdown) text('🔒', it.lx + it.w - 10, it.ly + it.h / 2, { font: '11px system-ui, sans-serif', align: 'right' });
+    }
+  }
+
+  function drawRegionMenu() {
+    const S = K.S;
+    if (!S || !uiSelectedId) return;
+    const sel = S.regions.find((r) => r.id === uiSelectedId);
+    if (!sel) return;
+    const proj = lastProj.get(sel.id);
+    const compact = H < 560;
+    const btnH = compact ? 36 : 42;
+    const acts = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === S.activeTab);
+    const panelW = Math.min(352, W - 20);
+    const panelH = 196 + acts.length * (btnH + 7) + (compact ? 6 : 14);
+    let x = W - panelW - 14;
+    let y = Math.min(Math.max((proj?.visible ? proj.y - panelH / 2 : H - panelH - 80), topBarH() + 8), H - panelH - 12);
+    if (proj?.visible) {
+      x = proj.x + 22;
+      if (x + panelW > W - 10) x = proj.x - panelW - 22;
+      x = clamp(x, 8, W - panelW - 8);
+    }
+    // Connector to the 3D point.
+    if (proj?.visible) {
+      g.strokeStyle = 'rgba(34,211,238,0.8)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(proj.x, proj.y);
+      g.lineTo(x < proj.x ? x + panelW : x, clamp(proj.y, y + 22, y + panelH - 22));
+      g.stroke();
+      g.fillStyle = '#22D3EE';
+      g.beginPath(); g.arc(proj.x, proj.y, 4, 0, Math.PI * 2); g.fill();
+    }
+    panel(x, y, panelW, panelH);
+    let cy = y + 14;
+    text(sel.name, x + 14, cy + 12, { font: '800 17px system-ui, sans-serif', color: '#E6F1FA' });
+    hudButton(x + panelW - 42, cy, 30, 30, '✕', {
+      font: '800 13px system-ui, sans-serif',
+      run: () => { uiSelectedId = null; SFX.play('tap'); syncVisuals(); },
+    });
+    cy += 34;
+    const statusCol = COLORS[sel.statusColor];
+    g.fillStyle = statusCol;
+    g.beginPath(); g.arc(x + 20, cy + 8, 5, 0, Math.PI * 2); g.fill();
+    text(`${t(`cat.${sel.category}`)} · ${t(`status.${sel.statusColor}`)}`, x + 32, cy + 9, { font: '600 12px system-ui, sans-serif', color: '#A9BED3' });
+    cy += 28;
+    const aliveHere = sel.sehat + sel.asimtomatik + sel.kritis + sel.imun;
+    const asymText = sel.tested ? `${sel.asimtomatik}` : '???';
+    text(`Sehat ${sel.sehat} · Tanpa Gejala ${asymText}`, x + 14, cy + 2, { font: '600 13px system-ui, sans-serif', color: '#CBD5E1' });
+    cy += 20;
+    text(`Kritis ${sel.kritis} · Imun ${sel.imun} · Populasi ${Math.round((aliveHere / Math.max(1, sel.popTotal)) * 100)}%`, x + 14, cy + 2, { font: '600 13px system-ui, sans-serif', color: '#CBD5E1' });
+    cy += 22;
+    const defs = [];
+    if (sel.maskLevel) defs.push(`Masker Lv${sel.maskLevel}`);
+    if (sel.waterLevel) defs.push(`Air Lv${sel.waterLevel}`);
+    if (sel.foggingLevel) defs.push(`Fogging Lv${sel.foggingLevel}`);
+    if (sel.deconLevel) defs.push(`Dekon Lv${sel.deconLevel}`);
+    if (sel.screening) defs.push('Screening');
+    if (sel.antiviralDays > 0) defs.push(`Antivirus ${sel.antiviralDays}h`);
+    if (sel.lockdown) defs.push('LOCKDOWN');
+    text(defs.length ? defs.join(' · ') : 'Belum ada pertahanan aktif', x + 14, cy + 2, { font: '500 12px system-ui, sans-serif', color: defs.length ? '#7DD3FC' : '#64748B' });
+    cy += 24;
+    // Pathogen line + education shortcut.
+    if (sel.tested && sel.pathogen) {
+      const pat = pathogenById(sel.pathogen);
+      g.fillStyle = '#F87171';
+      g.beginPath(); g.arc(x + 20, cy + 11, 5, 0, Math.PI * 2); g.fill();
+      text(pat?.name || sel.pathogen, x + 32, cy + 12, { font: '700 13px system-ui, sans-serif', color: '#FCA5A5' });
+      hudButton(x + panelW - 108, cy, 94, 24, 'Edukasi ▸', {
+        font: '700 12px system-ui, sans-serif',
+        run: () => { showEdu(sel.pathogen); SFX.play('tab'); },
+      });
+    } else {
+      const msg = sel.asimtomatik + sel.kritis > 0 ? 'Patogen: belum teridentifikasi — Rapid Test dulu' : 'Patogen: Nihil terdeteksi';
+      text(msg, x + 14, cy + 12, { font: '600 12px system-ui, sans-serif', color: '#94A3B8' });
+    }
+    cy += 34;
+    // Tabs
+    const tabGap = 6;
+    const tabW = (panelW - 28 - tabGap * 3) / 4;
+    window.GAME_RULES.TABS.forEach((tabKey, i) => {
+      hudButton(x + 14 + i * (tabW + tabGap), cy, tabW, 30, t(`tab.tiny.${tabKey}`), {
+        active: S.activeTab === tabKey,
+        font: '700 12px system-ui, sans-serif',
+        run: () => { if (S.activeTab !== tabKey) doStep(`tab-${tabKey}`); else SFX.play('tap'); },
+      });
+    });
+    cy += 38;
+    // Actions of the active tab, with hover tooltip.
+    let hoverAct = null;
+    for (const act of acts) {
+      const disabled = S.cash < act.cost || K.api.status() !== 'playing';
+      const rect = { x: x + 14, y: cy, w: panelW - 28, h: btnH };
+      const hover = inRect(mouse.x, mouse.y, rect);
+      if (hover && !disabled) hoverAct = act;
+      hudButton(rect.x, cy, rect.w, btnH, '', {
+        disabled,
+        run: () => doStep(act.id),
+        denyOnDisabled: true,
+      });
+      text(act.label, rect.x + 12, cy + btnH / 2, { font: '700 14px system-ui, sans-serif', color: disabled ? '#64748B' : '#E6F1FA' });
+      const net = (act.cashReturn || 0) - act.cost;
+      text(`${act.cost} M${net > 0 ? ` (+${net})` : ''}`, rect.x + rect.w - 12, cy + btnH / 2, {
+        font: '700 13px system-ui, sans-serif', color: disabled ? '#64748B' : '#7DD3FC', align: 'right',
+      });
+      cy += btnH + 7;
+    }
+    cy += 2;
+    const halfW = (panelW - 28 - 8) / 2;
+    hudButton(x + 14, cy, halfW, 38, 'Hari +1 ▸', {
+      font: '800 14px system-ui, sans-serif',
+      run: () => doStep('tunggu'),
+    });
+    hudButton(x + 14 + halfW + 8, cy, halfW, 38, 'Tutup', {
+      font: '700 14px system-ui, sans-serif',
+      run: () => { uiSelectedId = null; SFX.play('tap'); syncVisuals(); },
+    });
+    // Hover tooltip under the panel.
+    if (hoverAct) {
+      const lines = [
+        ['strong', hoverAct.label],
+        ['func', `Fungsi: ${ACTION_FUNC[hoverAct.id] || hoverAct.effective}`],
+        ['eff', `Efektif melawan: ${hoverAct.effective}`],
+        ['cost', `Biaya kas: ${hoverAct.cost} M`],
+        ['side', `Dampak sampingan: ${hoverAct.sideEffect}`],
+      ];
+      const tw = Math.min(330, panelW);
+      const th = 146;
+      let tx = x;
+      let ty = y + panelH + 10;
+      if (ty + th > H - 10) ty = y - th - 10;
+      tx = clamp(tx, 8, W - tw - 8);
+      panel(tx, ty, tw, th, 'rgba(34,211,238,0.9)', 'rgba(4,12,22,0.96)');
+      let ly = ty + 10;
+      for (const [kind, str] of lines) {
+        const font = kind === 'strong' ? '800 14px system-ui, sans-serif' : '500 12px system-ui, sans-serif';
+        const color = kind === 'eff' ? '#86EFAC' : kind === 'cost' ? '#7DD3FC' : kind === 'side' ? '#FDE047' : kind === 'func' ? '#A5F3FC' : '#E6F1FA';
+        ly = drawWrapped(str, tx + 12, ly + 11, tw - 24, { font, color, lineH: 15 });
+      }
+    }
+  }
+
+  function drawEduSections(x, y, w, pathogenId) {
+    const pat = pathogenById(pathogenId);
+    const edu = PATHOGEN_EDU[pathogenId];
+    if (!pat || !edu) return y;
+    let cy = y;
+    text(edu.real, x, cy + 8, { font: 'italic 500 12px system-ui, sans-serif', color: '#8FA6BE' });
+    cy += 28;
+    const sections = [
+      ['1 · SEBAB MUNCULNYA', edu.cause, '#FDBA74', 'rgba(58,36,16,0.9)'],
+      ['2 · PENYEBAB PENULARAN', edu.spread, '#FDE68A', 'rgba(51,48,10,0.9)'],
+      ['3 · CARA ATASI & LOGIKANYA', edu.cure, '#86EFAC', 'rgba(12,46,30,0.9)'],
+    ];
+    for (const [badge, body, col, bg] of sections) {
+      g.font = '800 11px system-ui, sans-serif';
+      const bw = g.measureText(badge).width + 20;
+      rr(x, cy, bw, 20, 10);
+      g.fillStyle = bg; g.fill();
+      g.strokeStyle = col; g.lineWidth = 1; g.stroke();
+      text(badge, x + 10, cy + 11, { font: '800 11px system-ui, sans-serif', color: col });
+      cy += 27;
+      cy = drawWrapped(body, x + 2, cy + 8, w - 4, { font: '400 13.5px system-ui, sans-serif', color: '#D7E3F0', lineH: 18 });
+      cy += 8;
+    }
+    const weak = pat.weaknesses.map(actionLabel).join(' · ');
+    cy = drawWrapped(`Paling efektif: ${weak}`, x + 2, cy + 8, w - 4, { font: '700 12.5px system-ui, sans-serif', color: '#86EFAC', lineH: 17 });
+    return cy;
+  }
+
+  function drawEduCard() {
+    if (!eduPathogenId || guideOpen) return;
+    const pat = pathogenById(eduPathogenId);
+    if (!pat) return;
+    const w = Math.min(376, W - 24);
+    const y = topBarH() + 8;
+    const h = Math.min(H - y - 12, 452);
+    const x = W - w - 12;
+    panel(x, y, w, h);
+    text(`${pat.name} Terdeteksi`, x + 16, y + 24, { font: '800 16px system-ui, sans-serif', color: '#22D3EE' });
+    hudButton(x + w - 42, y + 10, 30, 30, '✕', {
+      font: '800 13px system-ui, sans-serif',
+      run: () => { eduPathogenId = null; SFX.play('tap'); },
+    });
+    drawEduSections(x + 16, y + 48, w - 32, eduPathogenId);
+  }
+
+  function drawGuide() {
+    if (!guideOpen) return;
+    g.fillStyle = 'rgba(2,5,12,0.62)';
+    g.fillRect(0, 0, W, H);
+    const w = Math.min(720, W - 24);
+    const h = Math.min(560, H - 90);
+    const x = (W - w) / 2;
+    const y = Math.max(64, (H - h) / 2);
+    panel(x, y, w, h, 'rgba(34,211,238,0.9)', 'rgba(5,14,25,0.97)');
+    text('Panduan Wabah — Ensiklopedia 6 Patogen', x + 18, y + 26, { font: '800 17px system-ui, sans-serif', color: '#22D3EE' });
+    hudButton(x + w - 44, y + 12, 32, 32, '✕', {
+      font: '800 14px system-ui, sans-serif',
+      run: () => { guideOpen = false; SFX.play('tap'); },
+    });
+    // Pathogen selector (wrap 3x2 on narrow panels).
+    const names = ['Flu Mutan', 'Kolera Hiper', 'Demam Vektor', 'Spora Klandestin', 'Virus Zoonosis', 'Patogen Hibrida'];
+    const perRow = w < 520 ? 3 : 6;
+    const rows = Math.ceil(6 / perRow);
+    const sw = (w - 36 - (perRow - 1) * 6) / perRow;
+    const shortNames = ['Flu', 'Kolera', 'Vektor', 'Spora', 'Zoonosis', 'Hibrida'];
+    for (let i = 0; i < 6; i += 1) {
+      const col = i % perRow;
+      const row = Math.floor(i / perRow);
+      hudButton(x + 18 + col * (sw + 6), y + 52 + row * 36, sw, 30, perRow === 6 ? names[i] : shortNames[i], {
+        active: guideIndex === i,
+        font: '700 12px system-ui, sans-serif',
+        run: () => { guideIndex = i; SFX.play('tab'); },
+      });
+    }
+    const pat = window.GAME_RULES.PATHOGEN_CATALOG[guideIndex];
+    const top = y + 52 + rows * 36 + 8;
+    text(pat.name, x + 18, top + 12, { font: '800 16px system-ui, sans-serif', color: '#FCA5A5' });
+    text(`Jalur utama: ${pat.vector} · Tingkat sebar ${Math.round(pat.spreadRate * 100)}% · Fatalitas ${Math.round(pat.lethalityRate * 100)}%`, x + 18, top + 36, { font: '500 12px system-ui, sans-serif', color: '#8FA6BE' });
+    drawEduSections(x + 18, top + 52, w - 36, pat.id);
+    const navY = y + h - 48;
+    hudButton(x + 18, navY, 130, 34, '‹ Sebelumnya', {
+      font: '700 13px system-ui, sans-serif',
+      run: () => { guideIndex = (guideIndex + 5) % 6; SFX.play('tab'); },
+    });
+    text(`${guideIndex + 1} / 6`, x + w / 2, navY + 17, { font: '700 13px system-ui, sans-serif', color: '#8FA6BE', align: 'center' });
+    hudButton(x + w - 148, navY, 130, 34, 'Berikutnya ›', {
+      font: '700 13px system-ui, sans-serif',
+      run: () => { guideIndex = (guideIndex + 1) % 6; SFX.play('tab'); },
+    });
+  }
+
+  function drawPillBanner(cx, y, str, tone, maxW = 640) {
+    const border = tone === 'good' ? '#22C55E' : tone === 'bad' ? '#EF4444' : '#22D3EE';
+    const w = Math.min(maxW, W - 24);
+    const lines = wrapLines(str, w - 32, '600 13.5px system-ui, sans-serif');
+    const h = lines.length * 19 + 18;
+    const x = clamp(cx - w / 2, 12, W - w - 12);
+    panel(x, y, w, h, border, tone === 'bad' ? 'rgba(36,16,22,0.94)' : tone === 'good' ? 'rgba(10,31,22,0.94)' : 'rgba(6,16,28,0.94)');
+    lines.forEach((ln, i) => text(ln, x + 16, y + 18 + i * 19, { font: '600 13.5px system-ui, sans-serif', color: '#E6F1FA' }));
+    return y + h;
+  }
+
+  function drawStartOverlay() {
+    g.fillStyle = 'rgba(2,5,12,0.55)';
+    g.fillRect(0, 0, W, H);
+    const w = Math.min(580, W - 28);
+    const h = 386;
+    const x = (W - w) / 2;
+    const y = clamp((H - h) / 2, 70, H - h - 14);
+    panel(x, y, w, h, '#22D3EE', 'rgba(5,14,25,0.95)');
+    text('GARDA WABAH', x + w / 2, y + 38, { font: '800 30px system-ui, sans-serif', color: '#22D3EE', align: 'center' });
+    text('Komando Pengendalian Wabah Global — Globe 3D', x + w / 2, y + 66, { font: '600 14px system-ui, sans-serif', color: '#8FA6BE', align: 'center' });
+    let cy = y + 92;
+    cy = drawWrapped('Seret untuk memutar globe · klik titik wilayah untuk membuka menu aksi · arahkan kamera dengan zoom roda.', x + 26, cy, w - 52, { font: '500 13.5px system-ui, sans-serif', color: '#CBD5E1', lineH: 19 });
+    cy += 10;
+    const rules = [
+      ['Ungkap dulu, baru putuskan:', 'Posko Rapid Test menyingkap kasus tanpa gejala (???) di wilayah terpilih.'],
+      ['Cocokkan aksi dengan patogen:', 'setiap wabah punya Sebab, Penularan, dan Cara Atasi sendiri — baca kartunya.'],
+      ['Jaga tiga meter:', 'Kepanikan 100%, Kas negatif, atau Populasi di bawah 35% mengakhiri operasi.'],
+    ];
+    for (const [b, rest] of rules) {
+      text('▸', x + 28, cy + 9, { font: '800 14px system-ui, sans-serif', color: '#22D3EE' });
+      const lines = wrapLines(`${b} ${rest}`, w - 92, '500 14px system-ui, sans-serif');
+      lines.forEach((ln, i) => text(ln, x + 48, cy + 9 + i * 20, { font: '500 14px system-ui, sans-serif', color: i === 0 ? '#E6F1FA' : '#CBD5E1' }));
+      cy += lines.length * 20 + 8;
+    }
+    hudButton(x + w / 2 - 130, y + h - 62, 260, 46, 'MULAI OPERASI', {
+      font: '800 16px system-ui, sans-serif',
+      run: () => { setFlow('playing'); SFX.play('confirm'); },
+    });
+  }
+
+  function drawEndOverlay() {
+    const S = K.S;
+    if (!S) return;
+    const st = K.api.status();
+    if (st === 'playing') return;
+    g.fillStyle = 'rgba(2,5,12,0.62)';
+    g.fillRect(0, 0, W, H);
+    const w = Math.min(660, W - 24);
+    const h = Math.min(600, H - 60);
+    const x = (W - w) / 2;
+    const y = Math.max(30, (H - h) / 2);
+    panel(x, y, w, h, st === 'won' ? '#22C55E' : '#EF4444', 'rgba(5,14,25,0.97)');
+    text(t(`ending.${st}`), x + w / 2, y + 30, { font: '800 21px system-ui, sans-serif', color: st === 'won' ? '#86EFAC' : '#FCA5A5', align: 'center' });
+    let cy = y + 58;
+    const causeKey = st === 'lost' ? (S.lossReason || (S.panic >= 100 ? 'panic' : S.cash < 0 ? 'cash' : 'alive')) : 'victory';
+    cy = drawWrapped(t(`cause.${causeKey}`), x + 22, cy, w - 44, { font: '600 13.5px system-ui, sans-serif', color: '#FCA5A5', lineH: 18 }) + 6;
+    // Stats row (4 boxes, 2x2 on narrow).
+    let bestDays = S.day;
+    try {
+      bestDays = Math.max(S.day, Number(localStorage.getItem('garda-wabah-best-days') || 0));
+      localStorage.setItem('garda-wabah-best-days', String(bestDays));
+    } catch { /* private mode */ }
+    const stats = [
+      ['Hari Bertahan', `${S.day} Hari`],
+      ['Rekor Terbaik', `${bestDays} Hari`],
+      ['Populasi Selamat', `${Math.round(S.alivePopRatio * 100)}%`],
+      ['Kas Tersisa', `${Math.round(S.cash)} M`],
+    ];
+    const perRow = w < 480 ? 2 : 4;
+    const sw = (w - 44 - (perRow - 1) * 8) / perRow;
+    stats.forEach(([label, val], i) => {
+      const col = i % perRow; const row = Math.floor(i / perRow);
+      const bx = x + 22 + col * (sw + 8); const by = cy + row * 52;
+      rr(bx, by, sw, 44, 8);
+      g.fillStyle = 'rgba(16,32,51,0.85)'; g.fill();
+      g.strokeStyle = 'rgba(56,130,170,0.6)'; g.stroke();
+      text(label, bx + sw / 2, by + 13, { font: '600 11px system-ui, sans-serif', color: '#8FA6BE', align: 'center' });
+      text(val, bx + sw / 2, by + 32, { font: '800 16px system-ui, sans-serif', color: '#E6F1FA', align: 'center' });
+    });
+    cy += Math.ceil(4 / perRow) * 52 + 8;
+    // Chart: infected vs immune.
+    const chartH = 96;
+    rr(x + 22, cy, w - 44, chartH + 26, 8);
+    g.fillStyle = 'rgba(7,13,20,0.9)'; g.fill();
+    g.strokeStyle = 'rgba(56,130,170,0.6)'; g.stroke();
+    text('Kurva Infeksi Aktif vs Sembuh/Imun', x + 34, cy + 14, { font: '700 12px system-ui, sans-serif', color: '#A9BED3' });
+    const hist = S.history || [];
+    if (hist.length > 1) {
+      const maxVal = Math.max(20, ...hist.map((d) => Math.max(d.infected, d.immune)));
+      const plot = (key, color) => {
+        g.strokeStyle = color; g.lineWidth = 2.2; g.beginPath();
+        hist.forEach((d, i) => {
+          const px = x + 34 + (i / (hist.length - 1)) * (w - 68);
+          const py = cy + 24 + (chartH - (d[key] / maxVal) * (chartH - 14));
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        });
+        g.stroke();
+      };
+      plot('infected', '#EF4444');
+      plot('immune', '#22C55E');
+    }
+    cy += chartH + 34;
+    const eradNames = S.eradicated.map((pid) => pathogenById(pid)?.name || pid);
+    cy = drawWrapped(eradNames.length ? `Wabah dibasmi: ${eradNames.join(', ')}` : 'Wabah dibasmi: belum ada wabah padam sepenuhnya.', x + 22, cy, w - 44, { font: '600 12.5px system-ui, sans-serif', color: '#86EFAC', lineH: 17 }) + 4;
+    // Strategy evaluation.
+    const bestEntry = Object.entries(actionStats.rightByAction).sort((a, b) => b[1] - a[1])[0];
+    const bestText = bestEntry ? `${actionLabel(bestEntry[0])} ×${bestEntry[1]}` : 'Belum ada — coba Rapid Test lalu aksi yang cocok';
+    const wrongText = actionStats.wrong > 0 ? `${actionStats.wrong} kali (${actionStats.wrongExamples.join(', ')})` : 'Tidak ada yang salah sasaran';
+    cy = drawWrapped(`Evaluasi strategi — Paling efektif: ${bestText}. Salah sasaran: ${wrongText}.`, x + 22, cy, w - 44, { font: '600 12.5px system-ui, sans-serif', color: '#E6F1FA', lineH: 17 }) + 2;
+    const tips = {
+      panic: 'Kepanikan menembus batas. Edukasi publik dan komunikasi krisis seharusnya dijalankan sebelum lockdown beruntun.',
+      cash: 'Kas habis. Intervensi mahal sebaiknya ditahan sampai wilayah benar-benar terkonfirmasi terinfeksi.',
+      alive: 'Populasi kolaps. Tes massal dan isolasi harus lebih awal, sebelum kasus tanpa gejala berubah menjadi kritis.',
+      victory: 'Kuncinya: ungkap kasus tanpa gejala lebih dulu, lalu cocokkan aksi dengan jalur penularan patogen.',
+    };
+    cy = drawWrapped(tips[causeKey] || tips.alive, x + 22, cy, w - 44, { font: '500 12.5px system-ui, sans-serif', color: '#CBD5E1', lineH: 17 });
+    const btnY = y + h - 56;
+    if (st === 'won') {
+      hudButton(x + 22, btnY, 170, 42, 'Lanjut Endless', {
+        font: '700 14px system-ui, sans-serif',
+        run: () => { if (K.S) K.S.endlessMode = true; setFlow('playing'); SFX.play('confirm'); },
+      });
+      hudButton(x + w - 282, btnY, 260, 42, 'MAIN LAGI', {
+        font: '800 15px system-ui, sans-serif',
+        run: () => resetRun(),
+      });
+    } else {
+      hudButton(x + w / 2 - 130, btnY, 260, 42, 'MAIN LAGI', {
+        font: '800 15px system-ui, sans-serif',
+        run: () => resetRun(),
+      });
+    }
+    void cy;
+  }
+
+  function drawHUD(now) {
+    g.clearRect(0, 0, W, H);
+    hitRects.length = 0;
+    computeProjections();
+    const S = K.S;
+    // Panic vignette breathing at the edges when the public is near breaking.
+    if (S && S.panic > 75 && !reducedMotion.matches) {
+      const strength = Math.min(1, (S.panic - 75) / 25);
+      const pulse = 0.72 + 0.28 * Math.sin(now / 650);
+      const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.34, W / 2, H / 2, Math.max(W, H) * 0.72);
+      vg.addColorStop(0, 'rgba(220,38,38,0)');
+      vg.addColorStop(1, `rgba(220,38,38,${(0.4 * strength * pulse).toFixed(3)})`);
+      g.fillStyle = vg;
+      g.fillRect(0, 0, W, H);
+    }
+    drawTopBar(now);
+    drawLabels();
+    const playing = flow === 'playing' && S && K.api.status() === 'playing';
+    if (playing) {
+      if (uiSelectedId) drawRegionMenu();
+      else if (S.tutorialSkipped) {
+        // Idle hint where the menu will appear (hidden while the tutorial pill shows).
+        const hint = S.userActed ? 'Klik titik wilayah di globe untuk membuka menu aksi · seret untuk memutar' : t('goal.start');
+        g.font = '600 13px system-ui, sans-serif';
+        const hw = Math.min(560, g.measureText(hint).width + 36);
+        const hx = clamp(W / 2 - hw / 2, 12, W - hw - 12);
+        panel(hx, H - 52, hw, 34, 'rgba(34,211,238,0.45)', 'rgba(6,16,28,0.78)');
+        text(hint, W / 2, H - 35, { font: '600 13px system-ui, sans-serif', color: '#A5F3FC', align: 'center' });
+      }
+      if (!S.tutorialSkipped) {
+        const str = t(`tutorial.step${S.tutorialStep}`);
+        const tw = Math.min(540, W - 24);
+        const lines = wrapLines(str, tw - 130, '600 12.5px system-ui, sans-serif');
+        const th = Math.max(38, lines.length * 17 + 16);
+        const tx = 12; const ty = H - th - 12;
+        panel(tx, ty, tw, th, 'rgba(250,204,21,0.8)', 'rgba(28,24,8,0.9)');
+        lines.forEach((ln, i) => text(ln, tx + 12, ty + 16 + i * 17, { font: '600 12.5px system-ui, sans-serif', color: '#FDE68A' }));
+        hudButton(tx + tw - 104, ty + th / 2 - 15, 92, 30, 'Lewati', {
+          font: '700 12px system-ui, sans-serif',
+          run: () => { if (K.S) K.S.tutorialSkipped = true; SFX.play('tap'); },
+        });
+      }
+    }
+    if (alertState && now < alertState.until && flow === 'playing') {
+      drawPillBanner(W / 2, topBarH() + 8, alertState.text, 'bad');
+    }
+    if (feedback && now < feedback.until && (flow === 'playing' || flow === 'ended')) {
+      const fy = H - (W < 720 ? 150 : 64) - (feedback.text.length > 110 ? 34 : 0) - (S.tutorialSkipped ? 0 : 58);
+      drawPillBanner(W / 2, fy, feedback.text, feedback.tone);
+    }
+    if (eduPathogenId) drawEduCard();
+    if (guideOpen) drawGuide();
+    if (S && K.api.status() !== 'playing') drawEndOverlay();
+    else if (flow === 'ready') drawStartOverlay();
+  }
+
+  // =====================================================================
+  // POINTER INTERACTION — drag rotate, wheel/pinch zoom, click vs drag,
+  // raycast region picking, HUD button dispatch.
+  // =====================================================================
+  const raycaster = new THREE.Raycaster();
+  const pointers = new Map();
+  let dragging = false;
+  let dragMoved = 0;
+  let dragStartAt = 0;
+  let lastPX = 0; let lastPY = 0;
+  let velYaw = 0; let velPitch = 0;
+  let lastInteractAt = 0;
+  let faceRegionId = null;
+  let pinchDist = 0;
+  let lastRotateSnd = 0;
+
+  function rotateGlobe(dx, dy) {
+    const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.0044);
+    const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * 0.0044);
+    qy.multiply(qx);
+    globeGroup.quaternion.premultiply(qy);
+  }
+  function updateFaceAlign() {
+    if (!faceRegionId) return;
+    const ro = regionObjs.get(faceRegionId);
+    if (!ro) { faceRegionId = null; return; }
+    const worldDir = ro.surface.clone().applyQuaternion(globeGroup.quaternion).normalize();
+    const targetDir = new THREE.Vector3(0, 0.18, 1).normalize();
+    if (worldDir.angleTo(targetDir) < 0.02) { faceRegionId = null; return; }
+    const delta = new THREE.Quaternion().setFromUnitVectors(worldDir, targetDir);
+    const desired = delta.multiply(globeGroup.quaternion);
+    globeGroup.quaternion.slerp(desired, 0.075);
+  }
+
+  function handleClick(x, y) {
+    // HUD buttons first (topmost = last drawn/registered).
+    for (let i = hitRects.length - 1; i >= 0; i -= 1) {
+      if (inRect(x, y, hitRects[i])) { hitRects[i].run(); return; }
+    }
+    if (flow === 'ready' || (K.S && K.api.status() !== 'playing')) return;
+    // Raycast 3D region hit spheres.
+    const ndc = new THREE.Vector2((x / W) * 2 - 1, -(y / H) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(hitMeshes, false);
+    // Ignore hits on the far side of the globe (occluded by the earth mesh).
+    for (const hit of hits) {
+      const id = hit.object.userData.regionId;
+      const ro = regionObjs.get(id);
+      const world = ro.surface.clone().applyQuaternion(globeGroup.quaternion);
+      const facing = world.clone().normalize().dot(camera.position.clone().sub(world).normalize());
+      if (facing > 0.05) { selectRegion(id); return; }
+    }
+    // Empty space: hide the action menu.
+    if (uiSelectedId) {
+      uiSelectedId = null;
+      SFX.play('tap');
+      syncVisuals();
+    }
+  }
+
+  hudCanvas.addEventListener('pointerdown', (e) => {
+    try { hudCanvas.setPointerCapture(e.pointerId); } catch { /* synthetic pointers have no capture */ }
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    if (pointers.size === 1) {
+      dragging = true;
+      dragMoved = 0;
+      dragStartAt = performance.now();
+      lastPX = e.clientX; lastPY = e.clientY;
+      velYaw = 0; velPitch = 0;
+      faceRegionId = null;
+      hudCanvas.style.cursor = 'grabbing';
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+      dragMoved = 999; // pinch never counts as a click
+    }
+    lastInteractAt = performance.now();
+  });
+  hudCanvas.addEventListener('pointermove', (e) => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    if (!pointers.has(e.pointerId)) {
+      // Hover cursor over HUD buttons.
+      const overBtn = hitRects.some((r) => inRect(e.clientX, e.clientY, r));
+      hudCanvas.style.cursor = overBtn ? 'pointer' : 'grab';
+      return;
+    }
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    lastInteractAt = performance.now();
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0) targetZoom = clamp(targetZoom * (pinchDist / Math.max(1, d)), 3.4, 9.5);
+      pinchDist = d;
+      return;
+    }
+    if (!dragging) return;
+    const dx = e.clientX - lastPX;
+    const dy = e.clientY - lastPY;
+    lastPX = e.clientX; lastPY = e.clientY;
+    dragMoved += Math.abs(dx) + Math.abs(dy);
+    if (dragMoved > 4) rotateGlobe(dx, dy);
+    velYaw = velYaw * 0.7 + dx * 0.0044 * 0.3;
+    velPitch = velPitch * 0.7 + dy * 0.0044 * 0.3;
+    // Soft rotation tick while spinning the globe.
+    if (dragMoved > 24 && performance.now() - lastRotateSnd > 170) {
+      lastRotateSnd = performance.now();
+      SFX.play('rotate');
+    }
+  });
+  function endPointer(e) {
+    const wasDragging = dragging;
+    const wasClick = wasDragging && pointers.size === 1 && dragMoved < 7 && (performance.now() - dragStartAt) < 600;
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) {
+      dragging = false;
+      hudCanvas.style.cursor = 'grab';
+      if (wasClick) handleClick(e.clientX, e.clientY);
+      // Inertia continues in the frame loop from velYaw/velPitch.
+    }
+    lastInteractAt = performance.now();
+  }
+  hudCanvas.addEventListener('pointerup', endPointer);
+  hudCanvas.addEventListener('pointercancel', endPointer);
+  hudCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    targetZoom = clamp(targetZoom + e.deltaY * 0.005, 3.4, 9.5);
+    lastInteractAt = performance.now();
+  }, { passive: false });
+  hudCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    if (e.key === 'Escape') {
+      if (guideOpen) guideOpen = false;
+      else if (eduPathogenId) eduPathogenId = null;
+      else if (uiSelectedId) { uiSelectedId = null; syncVisuals(); }
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && flow === 'ready' && !e.target.closest?.('button')) {
+      e.preventDefault();
+      setFlow('playing');
+      SFX.play('confirm');
+      return;
+    }
+    if (e.key.toLowerCase() === 'r' && (flow === 'ended' || (K.S && K.api.status() !== 'playing'))) resetRun();
+  });
+
+  // =====================================================================
+  // RESIZE + FRAME LOOP
+  // =====================================================================
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setSize(W, H, false);
+    glCanvas.style.width = `${W}px`;
+    glCanvas.style.height = `${H}px`;
+    hudCanvas.width = Math.round(W * dpr);
+    hudCanvas.height = Math.round(H * dpr);
+    hudCanvas.style.width = `${W}px`;
+    hudCanvas.style.height = `${H}px`;
+    camera.aspect = W / Math.max(1, H);
+    camera.updateProjectionMatrix();
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resize);
+
+  let lastFrameAt = 0;
   function frame(now) {
-    easeHudNumbers();
-    drawWorld(now);
+    const dt = clamp(now - (lastFrameAt || now), 0, 50);
+    lastFrameAt = now;
+    const S = K.S;
+
+    // Inertia after a drag flick.
+    if (!dragging && (Math.abs(velYaw) > 0.00005 || Math.abs(velPitch) > 0.00005)) {
+      const steps = dt / 16.7;
+      rotateGlobe(velYaw / 0.0044 * steps, velPitch / 0.0044 * steps);
+      const decay = Math.pow(0.94, steps);
+      velYaw *= decay; velPitch *= decay;
+    }
+    // Auto-face a clicked region, else slow idle rotation.
+    if (faceRegionId) updateFaceAlign();
+    else if (!dragging && now - lastInteractAt > 3500 && !reducedMotion.matches) {
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.045 * (dt / 1000));
+      globeGroup.quaternion.premultiply(q);
+    }
+    // Smooth zoom.
+    camZoom += (targetZoom - camZoom) * 0.09;
+    camera.position.set(0, 0.4, camZoom);
+    camera.lookAt(0, 0, 0);
+    // Mutation shake.
+    if (now < shakeUntil && !reducedMotion.matches) {
+      camera.position.x = Math.sin(now / 18) * 0.05;
+      camera.position.y = 0.4 + Math.cos(now / 23) * 0.04;
+    } else {
+      camera.position.x = 0;
+    }
+
+    // Region animation: pillar height easing, sonar pulse, bobbing markers.
+    const tNow = now / 1000;
+    for (const [, ro] of regionObjs) {
+      ro.pillarH += (ro.pillarTargetH - ro.pillarH) * 0.08;
+      const hgt = Math.max(0.05, ro.pillarH);
+      ro.pillar.scale.set(1, hgt, 1);
+      ro.pillar.position.z = 0.05 + hgt / 2;
+      ro.pillarMat.opacity = 0.28 + 0.12 * Math.sin(tNow * 2.4 + ro.phase);
+      const pulse = (tNow * 0.45 + ro.phase) % 1;
+      ro.ring.scale.setScalar(1 + pulse * 1.45);
+      ro.ringMat.opacity = 0.6 * (1 - pulse);
+      if (ro.barrier.visible) ro.barrier.scale.setScalar(1 + Math.sin(tNow * 3 + ro.phase) * 0.07);
+      if (ro.rapidMark.visible) {
+        ro.rapidMark.rotation.x = tNow * 1.6 + ro.phase;
+        ro.rapidMark.rotation.y = tNow * 2.1;
+        ro.rapidMark.position.z = 0.5 + Math.sin(tNow * 2.5 + ro.phase) * 0.07;
+      }
+      if (ro.selRing.visible) {
+        ro.selRing.scale.setScalar(1 + Math.sin(tNow * 3) * 0.06);
+        ro.selRing.rotation.z = tNow * 0.8;
+      }
+    }
+    // Route particles flowing along the bezier arcs.
+    for (const ro of routeObjs) {
+      const show = !ro.def.closed;
+      for (const p of ro.particles) {
+        p.mesh.visible = show;
+        if (!show) continue;
+        const speed = ro.active ? 0.00016 : 0.00006;
+        const u = (now * speed + p.offset) % 1;
+        p.mesh.position.copy(ro.curve.getPoint(u)).multiplyScalar(1.01);
+        const s = ro.active ? 1.15 : 0.7;
+        p.mesh.scale.setScalar(s);
+      }
+    }
+    updateEffects(now);
+
+    renderer.render(scene, camera);
+    drawHUD(now);
+
+    // Timed day advance (same cadence as the previous build).
     const interval = SPEED_MS[simSpeed] || 0;
-    if (!FAST && interval > 0 && flow === 'playing' && K.S?.userActed && K.api.status() === 'playing' && guideModal.hidden) {
+    if (!FAST && interval > 0 && flow === 'playing' && S?.userActed && K.api.status() === 'playing' && !guideOpen) {
       if (!lastTickAt) lastTickAt = now;
       if (now - lastTickAt >= interval) {
         lastTickAt = now;
@@ -1649,29 +1763,37 @@
     requestAnimationFrame(frame);
   }
 
-  addEventListener('resize', () => { resize(); layout(); });
-  pauseModal.addEventListener('cancel', (e) => { e.preventDefault(); resumeRun(); });
+  // =====================================================================
+  // BOOT + Game-Anything contract
+  // =====================================================================
   resize();
   K.api.reset(SEED);
+  booting = false;
   window.__GA__ = K.api;
-  window.__GA_ART_STAGE__ = () => ({ scene: 'garda-wabah-map', subjects: [] });
-  // The painted subjects of this map are its region markers. Publishing them lets the staging
-  // probe check that no panel, bubble or label ever covers the marker a player is aiming at.
+  window.__GA_ART_STAGE__ = () => {
+    const proj = computeProjections();
+    return {
+      scene: 'garda-wabah-globe-3d',
+      subjects: K.S.regions.filter((r) => proj.get(r.id)?.visible).map((r) => {
+        const p = proj.get(r.id);
+        return { id: `wilayah-${r.id}`, x: Math.round(p.x), y: Math.round(p.y), state: r.statusColor };
+      }),
+    };
+  };
   window.__GA_LIFE__ = () => {
-    const S = K.S;
-    if (!S) return { version: 1, actors: [] };
-    const box = document.getElementById('world').getBoundingClientRect();
-    const height = currentMode === 'phone' ? 26 : 32;
+    if (!K.S) return { version: 1, actors: [] };
+    const proj = computeProjections();
     return {
       version: 1,
-      actors: S.regions.map((r, i) => {
-        const p = regionPos(r, i);
+      actors: K.S.regions.map((r) => {
+        const p = proj.get(r.id) || { x: W / 2, y: H / 2, visible: false };
         const life = actorLife.get(r.id);
         return {
           id: `wilayah-${r.id}`,
-          x: p.x - box.x,
-          y: p.y - height / 2 - box.y,
-          height,
+          x: Math.round(p.x - 22),
+          y: Math.round(p.y - 16),
+          height: 32,
+          visible: Boolean(p.visible),
           action: life?.action ?? '',
           revision: life?.revision ?? 0,
           state: r.statusColor,
@@ -1679,9 +1801,8 @@
       }),
     };
   };
-  flow = 'ready';
-  document.documentElement.dataset.gaState = 'ready';
-  readyScreen.hidden = false;
-  layout();
+  setFlow('ready');
+  syncVisuals();
+  lastInteractAt = performance.now();
   requestAnimationFrame(frame);
 })();

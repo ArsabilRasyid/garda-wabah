@@ -62,6 +62,12 @@
   const recipes = {
     // Pointer landed on a map node or a control.
     tap: (at) => { tone(at, 700, 0.05, { type: 'triangle', gain: 0.22 }); hiss(at, 0.03, { gain: 0.1, freq: 2400 }); },
+    // Soft tick while the 3D globe is being dragged/rotated.
+    rotate: (at) => { tone(at, 210, 0.06, { type: 'triangle', gain: 0.10, slide: 60 }); hiss(at, 0.05, { gain: 0.05, freq: 900 }); },
+    // Outbreak siren: same voice as the alert cue, named for the 3D canvas build.
+    siren: (at) => { recipes.alert(at); },
+    // Region clicked on the globe surface.
+    click: (at) => { tone(at, 880, 0.06, { type: 'sine', gain: 0.28, slide: 220 }); hiss(at, 0.03, { gain: 0.08, freq: 2800 }); },
     // Console tab switched.
     tab: (at) => { tone(at, 520, 0.07, { type: 'triangle', gain: 0.3 }); tone(at + 0.05, 700, 0.08, { type: 'triangle', gain: 0.24 }); },
     // A region became the focus of the console.
