@@ -107,95 +107,214 @@
     },
   ];
 
+  // opDays: how long the deployment occupies one of the 3 field-team slots.
+  // cooldownDays: days before the SAME region accepts another operation
+  // (ready again at day + cooldownDays). fieldOp:false = command policy, it
+  // still respects the per-region cooldown but not the team quota.
   const ACTION_CATALOG = [
     {
-      id: 'aksi-rapid-test', tab: 'medis', label: 'Posko Rapid Test', cost: 20,
-      effective: 'Semua Wabah (Deteksi Kasus Senyap)',
-      sideEffect: 'Mengungkap kasus asimtomatik tersembunyi (+2 kepanikan sesaat)',
+      id: 'aksi-rapid-test', tab: 'medis', label: 'Posko Rapid Test', cost: 20, opDays: 1, cooldownDays: 2,
+      effective: 'Semua Wabah (Deteksi Kasus Senyap) + Sampel Riset',
+      sideEffect: 'Di wilayah terinfeksi menambah riset patogen; di wilayah sehat anggaran terbuang tanpa hasil riset',
       panicDelta: 2,
     },
     {
-      id: 'aksi-icu', tab: 'medis', label: 'Tambah Ranjang ICU', cost: 40,
+      id: 'aksi-icu', tab: 'medis', label: 'Tambah Ranjang ICU', cost: 40, opDays: 2, cooldownDays: 2,
       effective: 'Virus Zoonosis & Kasus Kritis Tinggi',
-      sideEffect: 'Menekan angka kematian kritis; tidak memutus penularan luar',
+      sideEffect: 'Menekan angka kematian kritis; tidak memutus penularan luar. Perawatan ICU dibayar harian',
       panicDelta: -2,
     },
     {
-      id: 'aksi-antivirus', tab: 'medis', label: 'Terapi Antivirus', cost: 45,
+      id: 'aksi-antivirus', tab: 'medis', label: 'Terapi Antivirus', cost: 45, opDays: 3, cooldownDays: 3,
       effective: 'Virus Zoonosis, Flu Mutan, Patogen Hibrida',
-      sideEffect: 'Tidak menghapus spora lingkungan secara permanen',
+      sideEffect: 'TERKUNCI sampai riset patogen 100% (via Rapid Test di wilayah terinfeksi). Tidak menghapus spora lingkungan',
       panicDelta: -3,
     },
     {
-      id: 'aksi-vaksin', tab: 'medis', label: 'Riset Vaksin Khusus', cost: 75,
+      id: 'aksi-vaksin', tab: 'medis', label: 'Vaksin Khusus', cost: 75, opDays: 3, cooldownDays: 3,
       effective: 'Semua Tipe Wabah (Imunitas Wilayah)',
-      sideEffect: 'Biaya kas besar; butuh pengamanan krisis sementara',
+      sideEffect: 'TERKUNCI sampai riset patogen 100%. Biaya kas besar; butuh pengamanan krisis sementara',
       panicDelta: -6,
     },
     {
-      id: 'aksi-masker', tab: 'lingkungan', label: 'Distribusi Masker/APD', cost: 25,
+      id: 'aksi-masker', tab: 'lingkungan', label: 'Distribusi Masker/APD', cost: 25, opDays: 2, cooldownDays: 2,
       effective: 'Flu Mutan & Penularan Udara',
-      sideEffect: 'Kebal/tidak efektif terhadap Kolera Hiper & Demam Vektor',
+      sideEffect: 'Kebal/tidak efektif terhadap Kolera Hiper & Demam Vektor. Stok APD perlu perawatan harian',
       panicDelta: -2,
     },
     {
-      id: 'aksi-air', tab: 'lingkungan', label: 'Sterilisasi Air Bersih', cost: 35,
+      id: 'aksi-air', tab: 'lingkungan', label: 'Sterilisasi Air Bersih', cost: 35, opDays: 2, cooldownDays: 2,
       effective: 'Kolera Hiper & Jalur Sanitasi',
-      sideEffect: 'Tidak menahan penularan udara Flu Mutan',
+      sideEffect: 'Tidak menahan penularan udara Flu Mutan. Instalasi air perlu perawatan harian',
       panicDelta: -2,
     },
     {
-      id: 'aksi-fogging', tab: 'lingkungan', label: 'Fogging & Basmi Vektor', cost: 35,
+      id: 'aksi-fogging', tab: 'lingkungan', label: 'Fogging & Basmi Vektor', cost: 35, opDays: 2, cooldownDays: 2,
       effective: 'Demam Vektor (Wilayah Tropis)',
-      sideEffect: 'Kurang efektif pada Flu Mutan & Spora Klandestin',
+      sideEffect: 'Kurang efektif pada Flu Mutan & Spora Klandestin. Penyemprotan berkala dibayar harian',
       panicDelta: -1,
     },
     {
-      id: 'aksi-dekontaminasi', tab: 'lingkungan', label: 'Dekontaminasi Total', cost: 50,
+      id: 'aksi-dekontaminasi', tab: 'lingkungan', label: 'Dekontaminasi Total', cost: 50, opDays: 3, cooldownDays: 3,
       effective: 'Spora Klandestin & Kolera Hiper',
       sideEffect: 'Menimbulkan stres ringan (+3 kepanikan) selama sterilisasi area',
       panicDelta: 3,
     },
     {
-      id: 'aksi-screening', tab: 'transportasi', label: 'Screening Perbatasan', cost: 30,
+      id: 'aksi-screening', tab: 'transportasi', label: 'Screening Perbatasan', cost: 30, opDays: 2, cooldownDays: 2,
       effective: 'Flu Mutan & Hub Bandara/Pelabuhan',
-      sideEffect: 'Memperlambat arus transit antarwilayah',
+      sideEffect: 'Memperlambat arus transit antarwilayah; pos screening dibayar harian',
       panicDelta: -1,
     },
     {
-      id: 'aksi-tutup-rute', tab: 'transportasi', label: 'Tutup Rute Spesifik', cost: 30,
+      id: 'aksi-tutup-rute', tab: 'transportasi', label: 'Tutup Rute Spesifik', cost: 30, opDays: 2, cooldownDays: 2,
       effective: 'Memutus jalur udara/laut/darat terinfeksi',
-      sideEffect: 'Mengurangi pemasukan transit (-4 kas/hari per rute ditutup)',
+      sideEffect: 'Rute tertutup menelan biaya penjagaan 2M/hari dan memutus pemasukan transit',
       panicDelta: 2,
     },
     {
-      id: 'aksi-lockdown', tab: 'transportasi', label: 'Lockdown Wilayah', cost: 35,
+      id: 'aksi-lockdown', tab: 'transportasi', label: 'Lockdown Wilayah', cost: 35, opDays: 2, cooldownDays: 2,
       effective: 'Memutus seluruh transmisi masuk/keluar',
-      sideEffect: 'Menurunkan kas harian (-18/hari) & menaikkan kepanikan (+7)',
+      sideEffect: 'Wilayah lockdown tidak menghasilkan kas, dibayar 14M/hari, dan kepanikan naik makin lama ditahan. Membuka lockdown GRATIS',
       panicDelta: 7,
     },
     {
-      id: 'aksi-edukasi', tab: 'sosial', label: 'Kampanye Edukasi Publik', cost: 30,
+      id: 'aksi-edukasi', tab: 'sosial', label: 'Kampanye Edukasi Publik', cost: 30, opDays: 1, cooldownDays: 2, fieldOp: false,
       effective: 'Melawan Gelombang Hoaks & Kepanikan',
-      sideEffect: 'Menekan kepanikan (-12%) dan menaikkan kepatuhan warga',
+      sideEffect: 'Menekan kepanikan (-12) dan menaikkan kepatuhan warga; kebijakan komando, tidak memakai Tim Lapangan',
       panicDelta: -12,
     },
     {
-      id: 'aksi-stimulus', tab: 'sosial', label: 'Stimulus Ekonomi', cost: 25,
-      effective: 'Menjaga moral wilayah Lockdown & krisis kas',
-      sideEffect: 'Menekan stres lockdown (-8 kepanikan) & menambah +35 kas',
+      id: 'aksi-stimulus', tab: 'sosial', label: 'Stimulus Ekonomi', cost: 25, opDays: 2, cooldownDays: 2, fieldOp: false,
+      effective: 'Menjaga moral wilayah Lockdown & menekan stres warga',
+      sideEffect: 'Menekan stres lockdown (-8 kepanikan). Bantuan dibiayai anggaran pusat — TIDAK mencetak kas baru',
       panicDelta: -8,
-      cashReturn: 35,
     },
     {
-      id: 'aksi-tim-cepat', tab: 'sosial', label: 'Tim Reaksi Cepat', cost: 40,
+      id: 'aksi-tim-cepat', tab: 'sosial', label: 'Tim Reaksi Cepat', cost: 40, opDays: 2, cooldownDays: 3,
       effective: 'Penanggulangan darurat di wilayah kritis',
-      sideEffect: 'Unit bergerak ke wilayah terpilih untuk menekan wabah & spora',
+      sideEffect: 'Unit elit bergerak ke wilayah terpilih untuk menekan wabah & spora; cooldown 3 hari',
       panicDelta: -5,
     },
   ];
 
-  const TABS = ['medis', 'lingkungan', 'transportasi', 'sosial'];
+  const FIELD_TEAM_MAX = 3;
+  const RESEARCH_TEST_FIRST = 25; // first Rapid Test in an infected region
+  const RESEARCH_TEST_REPEAT = 15; // repeat sampling in an already-tested infected region
+
+  // --- Calendar & tropical seasons (pure arithmetic, no Date) ---
+  // Day 1 is 1 Januari 2026. Indonesia's two seasons drive transmission:
+  // Musim Hujan (Nov–Apr) accelerates water/vector spread, while Musim
+  // Kemarau (Mei–Okt) accelerates airborne, dust-spore, and zoonotic spread.
+  const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const START_YEAR = 2026;
+  const isLeapYear = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  function calendarForDay(day) {
+    let remaining = Math.max(0, Math.floor(day) - 1);
+    let year = START_YEAR;
+    for (;;) {
+      const yearDays = isLeapYear(year) ? 366 : 365;
+      if (remaining < yearDays) break;
+      remaining -= yearDays;
+      year += 1;
+    }
+    let month = 0;
+    for (;;) {
+      const dim = month === 1 && isLeapYear(year) ? 29 : MONTH_DAYS[month];
+      if (remaining < dim) break;
+      remaining -= dim;
+      month += 1;
+    }
+    const dateDay = remaining + 1;
+    const seasonId = month >= 10 || month <= 3 ? 'hujan' : 'kemarau';
+    return {
+      day: dateDay, month, year, seasonId,
+      label: `${dateDay} ${MONTH_NAMES_ID[month]} ${year}`,
+      monthName: MONTH_NAMES_ID[month],
+    };
+  }
+  function seasonForDay(day) {
+    const calendar = calendarForDay(day);
+    return {
+      id: calendar.seasonId,
+      label: calendar.seasonId === 'hujan' ? 'Musim Hujan' : 'Musim Kemarau',
+      calendar,
+    };
+  }
+  // Baseline transmission multiplier of a season for one pathogen.
+  function seasonSpreadFactor(seasonId, pathogenId) {
+    if (seasonId === 'hujan') {
+      if (pathogenId === 'kolera-hiper') return 1.12;
+      if (pathogenId === 'demam-vektor') return 1.15;
+      if (pathogenId === 'spora-klandestin') return 1.03;
+      if (pathogenId === 'patogen-hibrida') return 1.06;
+      if (pathogenId === 'flu-mutan') return 0.98;
+      return 1;
+    }
+    // kemarau: dry air, dust and thirsty wildlife push the other routes
+    if (pathogenId === 'flu-mutan') return 1.08;
+    if (pathogenId === 'spora-klandestin') return 1.06;
+    if (pathogenId === 'virus-zoonosis') return 1.1;
+    if (pathogenId === 'patogen-hibrida') return 1.05;
+    if (pathogenId === 'kolera-hiper') return 0.94;
+    if (pathogenId === 'demam-vektor') return 0.98;
+    return 1;
+  }
+
+  // Freeze the public catalogs: views/agents may read them, never rewrite
+  // costs or effects. Mutable simulation state lives only inside the kernel
+  // closure (window.__GA__.state() hands out deep clones, never the live S).
+  function deepFreeze(value) {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+      Object.freeze(value);
+      for (const child of Object.values(value)) deepFreeze(child);
+    }
+    return value;
+  }
+  deepFreeze(REGION_DEFS);
+  deepFreeze(ROUTE_DEFS);
+  deepFreeze(PATHOGEN_CATALOG);
+  deepFreeze(ACTION_CATALOG);
+
+  const isFieldOp = (actDef) => actDef.fieldOp !== false;
+  const isLockdownLift = (actDef, sel) => actDef.id === 'aksi-lockdown' && Boolean(sel.lockdown);
+
+  function pruneOps(S) {
+    if (!Array.isArray(S.fieldOps)) S.fieldOps = [];
+    S.fieldOps = S.fieldOps.filter((op) => {
+      if (op.untilDay === null) {
+        const region = byId(S.regions, op.regionId);
+        return Boolean(region && region.lockdown);
+      }
+      return op.untilDay > S.day;
+    });
+  }
+  function activeOpCount(S) {
+    if (!Array.isArray(S.fieldOps)) return 0;
+    return S.fieldOps.filter((op) => op.untilDay === null || op.untilDay > S.day).length;
+  }
+  // Single source of truth for legality, used by actions() (what the UI/agent
+  // is offered) AND by apply() (validated again, so a tampered caller that
+  // skips the menu still cannot overspend, spam on cooldown, exceed the team
+  // quota, or use a locked research action).
+  function blockReason(S, actDef, sel) {
+    if (!actDef || !sel) return 'Perintah tidak valid.';
+    if (isLockdownLift(actDef, sel)) return null; // lifting is always allowed & free
+    if ((actDef.id === 'aksi-antivirus' || actDef.id === 'aksi-vaksin') && !S.researchUnlocked) {
+      return 'Terkunci — selesaikan riset patogen sampai 100% lewat Posko Rapid Test di wilayah terinfeksi.';
+    }
+    if (S.cash < actDef.cost) return `Kas tidak cukup (butuh ${actDef.cost}M).`;
+    if ((sel.cooldownUntilDay || 0) > S.day) {
+      return `Cooldown wilayah: ${sel.name} siap lagi dalam ${sel.cooldownUntilDay - S.day} hari.`;
+    }
+    if (isFieldOp(actDef) && activeOpCount(S) >= FIELD_TEAM_MAX) {
+      return `Kuota Tim Lapangan penuh (${FIELD_TEAM_MAX}/${FIELD_TEAM_MAX}) — tunggu operasi aktif selesai.`;
+    }
+    return null;
+  }
+
+  const TABS = Object.freeze(['medis', 'lingkungan', 'transportasi', 'sosial']);
 
   const byId = (list, id) => list.find((item) => item.id === id);
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -299,6 +418,16 @@
     PATHOGEN_CATALOG,
     ACTION_CATALOG,
     TABS,
+    FIELD_TEAM_MAX,
+    calendarForDay,
+    seasonForDay,
+    seasonSpreadFactor,
+    // Read-only legality probe for the view (same check apply() enforces):
+    // returns a human reason string, or null when the order may execute.
+    blockReason: (S, actionId, regionId) => {
+      const sel = byId(S?.regions || [], regionId || S?.selectedId);
+      return blockReason(S, byId(ACTION_CATALOG, actionId), sel);
+    },
 
     init(seed, t) {
       const regions = REGION_DEFS.map((def) => ({
@@ -326,6 +455,8 @@
         lastActionUsed: null,
         repeatCount: 0,
         adaptation: 0,
+        cooldownUntilDay: 0,
+        lockdownDays: 0,
       }));
       const routes = ROUTE_DEFS.map((r) => ({ ...r, closed: false }));
       const openingPool = ['flu-mutan', 'kolera-hiper', 'demam-vektor', 'spora-klandestin'];
@@ -361,8 +492,17 @@
         lossReason: null,
         hoaxActive: false,
         budgetCrisis: false,
+        fieldOps: [],
+        researchProgress: 0,
+        researchUnlocked: false,
+        seasonalEvent: null,
+        lastEventDay: -99,
+        dailyEconomy: { income: 0, maintenance: 0, net: 0 },
         pathogenCatalog: PATHOGEN_CATALOG.map(({ id, name, vector }) => ({ id, name, vector })),
-        rulesSummary: { maskImmuneToCholera: true, sporeRecurrence: true, hybridAdaptation: true },
+        rulesSummary: {
+          maskImmuneToCholera: true, sporeRecurrence: true, hybridAdaptation: true,
+          researchGate: true, fieldTeamQuota: FIELD_TEAM_MAX, dailyUpkeep: true, stimulusPrintsNoCash: true,
+        },
         schedule: {
           secondPathogen: openingPool[(seed) % openingPool.length] === firstPathogen ? 'kolera-hiper' : openingPool[(seed) % openingPool.length],
           secondRegion: t.pick(['meko', 'medi', 'indu', 'amaz']),
@@ -387,11 +527,11 @@
       for (const tab of TABS) {
         if (tab !== S.activeTab) list.push({ id: `tab-${tab}`, type: 'ganti-tab' });
       }
+      const selNow = byId(S.regions, S.selectedId) || S.regions[0];
       for (const act of ACTION_CATALOG) {
-        // The treasury cannot buy an operation it cannot afford: an unaffordable
-        // button is never offered, so a careless commander waits instead of being
-        // silently bankrupted by a purchase they were allowed to make.
-        if (act.tab === S.activeTab && S.cash >= act.cost) {
+        // Only currently-legal orders are offered: affordable, research
+        // unlocked, region off cooldown, and a field-team slot is free.
+        if (act.tab === S.activeTab && !blockReason(S, act, selNow)) {
           list.push({ id: act.id, type: act.tab });
         }
       }
@@ -423,12 +563,22 @@
       const actDef = byId(ACTION_CATALOG, a.id);
 
       if (actDef) {
+        // Anti-tamper gate: re-validated here, not only in actions(), so a
+        // caller that skips the menu cannot overspend, spam past a cooldown,
+        // exceed the field-team quota, or fire a research-locked action.
+        const lift = isLockdownLift(actDef, sel);
+        const blocked = blockReason(S, actDef, sel);
+        if (blocked) {
+          S.events.push({ kind: 'denied', actionId: a.id, regionId: sel.id, reason: blocked });
+          t?.log?.(`Ditolak: ${blocked}`, 'denied');
+          return;
+        }
         S.userActed = true;
         S.lastUserAction = a.id;
-        S.cash -= actDef.cost;
-        if (actDef.cashReturn) S.cash += actDef.cashReturn;
-        S.panic = clamp(S.panic + (actDef.panicDelta || 0), 0, 100);
-
+        if (!lift) {
+          S.cash -= actDef.cost; // no action refunds cash — honoured spend only
+          S.panic = clamp(S.panic + (actDef.panicDelta || 0), 0, 100);
+        }
         if (S.cash < 0) S.lossReason = 'cash';
 
         if (sel.pathogen === 'patogen-hibrida') {
@@ -444,12 +594,34 @@
         const adaptMult = sel.pathogen === 'patogen-hibrida' ? Math.max(0.25, 1 - sel.adaptation * 0.25) : 1;
 
         if (a.id === 'aksi-rapid-test') {
+          const wasTested = sel.tested;
           sel.tested = true;
           if (!S.tutorialSkipped && S.tutorialStep === 2) S.tutorialStep = 3;
           if (sel.asimtomatik > 0) {
             const earlyTreat = Math.round(sel.asimtomatik * 0.2);
             sel.asimtomatik -= earlyTreat;
             sel.imun += earlyTreat;
+          }
+          // Research only comes from real samples: testing a healthy region
+          // spends the budget, reveals nothing, and advances no research.
+          const infectedHere = sel.asimtomatik + sel.kritis;
+          if (infectedHere > 0) {
+            if (!S.researchUnlocked) {
+              const gain = wasTested ? RESEARCH_TEST_REPEAT : RESEARCH_TEST_FIRST;
+              S.researchProgress = Math.min(100, (S.researchProgress || 0) + gain);
+              S.events.push({ kind: 'research-gain', regionId: sel.id, gain, progress: S.researchProgress });
+              t?.log?.(`Sampel ${sel.name} masuk riset +${gain}% (total ${S.researchProgress}%).`, 'research');
+              if (S.researchProgress >= 100) {
+                S.researchUnlocked = true;
+                S.events.push({ kind: 'research-unlock', regionId: sel.id });
+                S.alerts.unshift({ day: S.day, kind: 'riset', text: 'Riset patogen 100%! Terapi Antivirus & Vaksin Khusus kini terbuka di tab Medis.' });
+                if (S.alerts.length > 6) S.alerts.pop();
+                t?.log?.('Riset patogen 100% — Antivirus & Vaksin Khusus terbuka.', 'research');
+              }
+            }
+          } else {
+            S.events.push({ kind: 'test-wasted', regionId: sel.id });
+            t?.log?.(`Posko Rapid Test di ${sel.name} sia-sia: wilayah sehat, tidak ada sampel untuk riset.`, 'info');
           }
           S.events.push({ kind: 'scan', regionId: sel.id });
         } else if (a.id === 'aksi-icu') {
@@ -519,8 +691,12 @@
           }
           if (!S.tutorialSkipped && S.tutorialStep === 3) S.tutorialStep = 4;
         } else if (a.id === 'aksi-lockdown') {
-          sel.lockdown = !sel.lockdown;
+          // lift===true here means "open it back up" (free, no panic spike);
+          // otherwise this order seals the region until it is lifted.
+          sel.lockdown = !lift;
+          sel.lockdownDays = 0;
           if (!S.tutorialSkipped && S.tutorialStep === 3) S.tutorialStep = 4;
+          S.events.push({ kind: lift ? 'lockdown-lift' : 'lockdown-on', regionId: sel.id });
         } else if (a.id === 'aksi-edukasi') {
           sel.educatedDays = 5;
           if (S.hoaxActive) {
@@ -530,7 +706,8 @@
           if (!S.tutorialSkipped && S.tutorialStep >= 3) S.tutorialStep = 4;
         } else if (a.id === 'aksi-stimulus') {
           sel.stimulusDays = 5;
-          if (S.budgetCrisis) S.budgetCrisis = false;
+          // Stimulus buys calm, never cash: there is no cashReturn any more,
+          // so it cannot be looped into an infinite treasury.
         } else if (a.id === 'aksi-tim-cepat') {
           S.rapidTeamRegion = sel.id;
           sel.tested = true;
@@ -541,6 +718,20 @@
           const early = Math.min(sel.asimtomatik, Math.round(7 * adaptMult));
           sel.asimtomatik -= early;
           sel.imun += early;
+        }
+        // Register the deployment: the region cools down for 2–3 days and a
+        // field operation occupies one of the 3 team slots while it runs.
+        // A lockdown holds its slot until lifted; lifting frees it instantly.
+        sel.cooldownUntilDay = S.day + (actDef.cooldownDays || 2);
+        pruneOps(S);
+        if (lift) {
+          S.fieldOps = S.fieldOps.filter((op) => !(op.regionId === sel.id && op.actionId === 'aksi-lockdown'));
+        } else if (isFieldOp(actDef)) {
+          S.fieldOps.push({
+            regionId: sel.id,
+            actionId: a.id,
+            untilDay: a.id === 'aksi-lockdown' ? null : S.day + (actDef.opDays || 2),
+          });
         }
         sel.statusColor = computeStatusColor(sel);
         checkEradications(S);
@@ -579,16 +770,72 @@
         if (S.alerts.length > 6) S.alerts.pop();
       }
 
-      const healthyRegions = S.regions.filter((r) => r.statusColor === 'aman' || r.statusColor === 'waspada').length;
+      // --- Dynamic seasonal event (one at a time, >=6 days apart, from day 4) ---
+      if (S.seasonalEvent && S.day > S.seasonalEvent.untilDay) S.seasonalEvent = null;
+      if (!S.seasonalEvent && S.day >= 4 && S.day - (S.lastEventDay ?? -99) >= 6 && t.chance(0.16)) {
+        const pool = ['musim-hujan', 'arus-penerbangan'];
+        // Emergency aid is only justified when the public stayed calm.
+        if (S.panic <= 40) pool.push('bantuan-darurat');
+        const eventId = t.pick(pool);
+        S.lastEventDay = S.day;
+        if (eventId === 'bantuan-darurat') {
+          S.cash += 90;
+          S.alerts.unshift({ day: S.day, kind: 'bantuan', text: 'Bantuan Dana Darurat +90M diterima — kepanikan terjaga rendah.' });
+          S.events.push({ kind: 'seasonal', eventId, granted: 90 });
+          t?.log?.('Bantuan Dana Darurat +90M diterima (kepanikan rendah).', 'event');
+        } else {
+          const isRain = eventId === 'musim-hujan';
+          S.seasonalEvent = {
+            id: eventId,
+            label: isRain ? 'Hujan Ekstrem' : 'Arus Penerbangan Padat',
+            untilDay: S.day + (isRain ? 5 : 4),
+            startedDay: S.day,
+          };
+          const text = isRain
+            ? 'Hujan Ekstrem: penularan air & vektor (Kolera/Demam Vektor) MEMPERCEPAT di atas musim. Perkuat Air/Fogging!'
+            : 'Arus Penerbangan Padat: penularan udara (Flu/Hibrida) MEMPERCEPAT. Perkuat Masker & Screening!';
+          S.alerts.unshift({
+            day: S.day, kind: 'musim',
+            text: isRain
+              ? 'Hujan Ekstrem dimulai (5 hari): penularan Kolera & Demam Vektor MEMPERCEPAT — perkuat Sterilisasi Air & Fogging!'
+              : 'Arus Penerbangan Padat (4 hari): penularan Flu & Hibrida via udara MEMPERCEPAT — perkuat Masker & Screening!',
+          });
+          S.events.push({ kind: 'seasonal', eventId });
+          t?.log?.(text, 'event');
+        }
+        if (S.alerts.length > 6) S.alerts.pop();
+      }
+
+      // --- Daily economy, no free money ---
+      // Income comes ONLY from regions that are Aman and not locked down
+      // (waspada/mewabah/kritis earn nothing; a locked Aman region earns
+      // nothing either). Every active policy then charges daily upkeep, each
+      // locked region charges its lockdown cost, and each closed route
+      // charges a guard cost. The net may go negative and drain the
+      // treasury for real — there is no silent floor hiding a deficit.
       const lockdownCount = S.regions.filter((r) => r.lockdown).length;
       const closedRouteCount = S.routes.filter((r) => r.closed).length;
-      const stimulusCount = S.regions.filter((r) => r.stimulusDays > 0).length;
-      const baseIncome = S.budgetCrisis ? 16 : 26;
-      const dailyNet = baseIncome + healthyRegions * 2 + stimulusCount * 5 - lockdownCount * 18 - closedRouteCount * 4;
-      // The daily deficit can drain the treasury but never bankrupts it in one unseen tick;
-      // a fatal shortage always comes from an operation the player just chose, after a warning.
-      S.cash = Math.max(1, S.cash + dailyNet);
+      let income = S.regions
+        .filter((r) => r.statusColor === 'aman' && !r.lockdown)
+        .reduce((sum, r) => sum + Math.max(1, Math.round(r.popTotal * 0.01)), 0);
+      if (S.budgetCrisis) income = Math.round(income * 0.7);
+      let policyUpkeep = 0;
+      for (const r of S.regions) {
+        policyUpkeep += r.maskLevel * 5 + r.waterLevel * 5 + r.foggingLevel * 5 + r.deconLevel * 6;
+        if (r.screening) policyUpkeep += 5;
+        if (r.antiviralDays > 0) policyUpkeep += 8;
+        if (r.educatedDays > 0) policyUpkeep += 3;
+        if (r.stimulusDays > 0) policyUpkeep += 3;
+        if (r.icuCap > 12) policyUpkeep += Math.ceil((r.icuCap - 12) / 18) * 4;
+      }
+      const lockdownCost = lockdownCount * 14;
+      const closedRouteCost = closedRouteCount * 2;
+      const maintenance = policyUpkeep + lockdownCost + closedRouteCost;
+      const dailyNet = income - maintenance;
+      S.cash += dailyNet;
+      S.dailyEconomy = { income, maintenance, net: dailyNet };
 
+      const seasonToday = seasonForDay(S.day);
       const newImports = [];
       let totalNewCases = 0;
       let totalDeaths = 0;
@@ -596,6 +843,21 @@
         if (r.educatedDays > 0) r.educatedDays -= 1;
         if (r.stimulusDays > 0) r.stimulusDays -= 1;
         if (r.antiviralDays > 0) r.antiviralDays -= 1;
+        // Prolonged lockdown: the longer a region stays sealed, the angrier
+        // the public gets (panic feeds this below) — and it earns no income.
+        if (r.lockdown) {
+          r.lockdownDays = (r.lockdownDays || 0) + 1;
+          if (r.lockdownDays === 4 || r.lockdownDays === 8) {
+            S.events.push({ kind: 'lockdown-long', regionId: r.id, days: r.lockdownDays });
+            S.alerts.unshift({
+              day: S.day, kind: 'lockdown',
+              text: `Lockdown ${r.name} memasuki hari ke-${r.lockdownDays}: kepanikan warga naik & pendapatan wilayah hilang. Pertimbangkan membuka atau Stimulus.`,
+            });
+            if (S.alerts.length > 6) S.alerts.pop();
+          }
+        } else {
+          r.lockdownDays = 0;
+        }
 
         const pat = r.pathogen ? byId(PATHOGEN_CATALOG, r.pathogen) : null;
         if (pat) {
@@ -624,6 +886,18 @@
           }
 
           if (r.lockdown) defense *= 0.35;
+          // Calendar season sets the baseline: rain accelerates water/vector
+          // routes, the dry season accelerates airborne/dust/zoonotic ones.
+          // Tropical regions feel the rains hardest; dry villages see wildlife
+          // come closer to settlements.
+          defense *= seasonSpreadFactor(seasonToday.id, pat.id);
+          if (seasonToday.id === 'hujan' && r.category === 'tropis' && (pat.id === 'kolera-hiper' || pat.id === 'demam-vektor')) defense *= 1.05;
+          if (seasonToday.id === 'kemarau' && r.category === 'desa' && pat.id === 'virus-zoonosis') defense *= 1.05;
+          // Episodic extreme events stack on top of the seasonal baseline.
+          if (S.seasonalEvent && S.day <= S.seasonalEvent.untilDay) {
+            if (S.seasonalEvent.id === 'musim-hujan' && (pat.id === 'kolera-hiper' || pat.id === 'demam-vektor')) defense *= 1.35;
+            if (S.seasonalEvent.id === 'arus-penerbangan' && (pat.id === 'flu-mutan' || pat.id === 'patogen-hibrida')) defense *= 1.3;
+          }
           defense *= teamBoost * vaxFactor;
 
           const activeInf = r.asimtomatik + r.kritis * 0.7;
@@ -657,6 +931,12 @@
               if (!other || other.lockdown) continue;
               let routeProb = rt.mode === 'udara' ? 0.14 : rt.mode === 'laut' ? 0.10 : 0.12;
               if (pat.vector === rt.mode) routeProb *= 1.6;
+              if (seasonToday.id === 'hujan' && rt.mode === 'laut') routeProb *= 1.2;
+              if (seasonToday.id === 'kemarau' && rt.mode === 'udara') routeProb *= 1.15;
+              if (S.seasonalEvent && S.day <= S.seasonalEvent.untilDay) {
+                if (S.seasonalEvent.id === 'musim-hujan' && rt.mode === 'laut') routeProb *= 1.4;
+                if (S.seasonalEvent.id === 'arus-penerbangan' && rt.mode === 'udara') routeProb *= 1.5;
+              }
               if (r.screening || other.screening) routeProb *= 0.42;
               if (r.maskLevel > 0 && pat.id === 'flu-mutan') routeProb *= 0.45;
               if (other.asimtomatik + other.kritis === 0 && t.chance(routeProb)) {
@@ -677,8 +957,11 @@
 
       const outbreakRegions = S.regions.filter((r) => r.statusColor === 'mewabah' || r.statusColor === 'kritis').length;
       const watchRegions = S.regions.filter((r) => r.statusColor === 'waspada').length;
-      const panicRise = outbreakRegions * 2.1 + watchRegions * 0.5 + (totalDeaths > 0 ? Math.min(5, totalDeaths * 0.4) : 0) + lockdownCount * 1.5 + (S.hoaxActive ? 2.5 : 0);
-      const panicCalm = S.regions.filter((r) => r.educatedDays > 0).length * 2.5 + (outbreakRegions === 0 ? 3.5 : 0);
+      const prolongedLockdownPanic = S.regions.reduce(
+        (sum, r) => sum + (r.lockdown ? Math.min(4, (r.lockdownDays || 0) * 0.35) : 0), 0,
+      );
+      const panicRise = outbreakRegions * 2.1 + watchRegions * 0.5 + (totalDeaths > 0 ? Math.min(5, totalDeaths * 0.4) : 0) + lockdownCount * 1.5 + prolongedLockdownPanic + (S.hoaxActive ? 2.5 : 0);
+      const panicCalm = S.regions.filter((r) => r.educatedDays > 0).length * 2.5 + S.regions.filter((r) => r.stimulusDays > 0).length * 1.2 + (outbreakRegions === 0 ? 3.5 : 0);
       S.panic = clamp(Number((S.panic + panicRise - panicCalm).toFixed(1)), 0, 100);
       S.alivePopRatio = aliveRatio(S);
 
@@ -698,7 +981,8 @@
 
       S.dayIndex = S.day - 1;
       S.crisisPressure = crisisPressure(S);
-      S.events.push({ kind: 'day', day: S.day, newCases: totalNewCases, deaths: totalDeaths });
+      pruneOps(S);
+      S.events.push({ kind: 'day', day: S.day, newCases: totalNewCases, deaths: totalDeaths, dailyNet });
     },
 
     status(S) {
@@ -769,6 +1053,14 @@
           panic: Number(S.panic.toFixed(1)),
           alivePopRatio: S.alivePopRatio,
           selectedId: S.selectedId,
+          fieldTeamUsed: activeOpCount(S),
+          fieldTeamMax: FIELD_TEAM_MAX,
+          researchProgress: S.researchProgress || 0,
+          researchUnlocked: Boolean(S.researchUnlocked),
+          seasonalEvent: S.seasonalEvent ? { ...S.seasonalEvent } : null,
+          calendar: calendarForDay(S.day),
+          season: seasonForDay(S.day).id,
+          dailyNet: S.dailyEconomy ? S.dailyEconomy.net : 0,
           regions: S.regions.map((r) => ({
             id: r.id,
             category: r.category,
@@ -788,6 +1080,8 @@
             antiviralDays: r.antiviralDays,
             icuCap: r.icuCap,
             lastActionUsed: r.lastActionUsed || '',
+            cooldownDaysRemaining: Math.max(0, (r.cooldownUntilDay || 0) - S.day),
+            lockdownDays: r.lockdownDays || 0,
           })),
         };
       },

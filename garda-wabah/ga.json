@@ -205,13 +205,53 @@
       {
         "id": "action-antivirus",
         "seed": 1,
-        "prefix": [],
+        "prefix": [
+          "pilih-nusantara",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu"
+        ],
         "action": "aksi-antivirus"
       },
       {
         "id": "action-vaksin",
         "seed": 1,
-        "prefix": [],
+        "prefix": [
+          "pilih-nusantara",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu"
+        ],
         "action": "aksi-vaksin"
       },
       {
@@ -306,40 +346,47 @@
       },
       {
         "id": "target-won",
-        "seed": 5,
+        "seed": 3,
         "prefix": [
           "pilih-nusantara",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
           "tab-lingkungan",
-          "aksi-masker",
-          "aksi-masker",
-          "aksi-masker",
+          "aksi-fogging",
           "tunggu",
           "tunggu",
+          "aksi-fogging",
           "tunggu",
           "tunggu",
+          "aksi-fogging",
           "tunggu",
           "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "tunggu",
-          "pilih-meko",
-          "aksi-air",
-          "aksi-air",
-          "aksi-air",
-          "pilih-sela",
-          "aksi-air",
-          "pilih-meko",
           "tab-medis",
-          "aksi-antivirus",
-          "aksi-antivirus"
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "pilih-medi",
+          "aksi-rapid-test",
+          "tunggu",
+          "tunggu",
+          "tab-lingkungan",
+          "aksi-dekontaminasi",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "pilih-nusantara",
+          "aksi-dekontaminasi",
+          "tunggu",
+          "tunggu",
+          "tunggu"
         ],
-        "action": "aksi-antivirus",
+        "action": "aksi-dekontaminasi",
         "terminal": "won",
         "target": {
           "selector": "#world"
@@ -349,29 +396,27 @@
         "id": "target-lost",
         "seed": 1,
         "prefix": [
-          "tab-transportasi",
-          "aksi-lockdown",
-          "aksi-lockdown",
           "tunggu",
           "tunggu",
-          "aksi-lockdown",
-          "aksi-lockdown",
           "tunggu",
           "tunggu",
-          "aksi-lockdown",
-          "aksi-lockdown",
           "tunggu",
           "tunggu",
-          "aksi-lockdown",
-          "aksi-lockdown",
           "tunggu",
           "tunggu",
-          "aksi-lockdown",
-          "aksi-lockdown",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
           "tunggu",
           "tunggu"
         ],
-        "action": "aksi-lockdown",
+        "action": "tunggu",
         "terminal": "lost",
         "target": {
           "selector": "#world"
@@ -508,9 +553,52 @@
               },
               "lastActionUsed": {
                 "type": "string"
+              },
+              "cooldownDaysRemaining": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lockdownDays": {
+                "type": "integer",
+                "minimum": 0
               }
             }
           }
+        },
+        "fieldTeamUsed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fieldTeamMax": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "researchProgress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "researchUnlocked": {
+          "type": "boolean"
+        },
+        "seasonalEvent": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "calendar": {
+          "type": "object"
+        },
+        "season": {
+          "type": "string",
+          "enum": [
+            "hujan",
+            "kemarau"
+          ]
+        },
+        "dailyNet": {
+          "type": "integer"
         }
       }
     },

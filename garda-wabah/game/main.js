@@ -101,6 +101,19 @@
     };
   }
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  // Shrink a single line with an ellipsis so text can never spill past its card.
+  function fitText(str, maxW, font) {
+    g.font = font;
+    const s = String(str);
+    if (g.measureText(s).width <= maxW) return s;
+    let lo = 0; let hi = s.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (g.measureText(`${s.slice(0, mid)}…`).width <= maxW) lo = mid;
+      else hi = mid - 1;
+    }
+    return `${s.slice(0, lo)}…`;
+  }
   const pathogenById = (id) => window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === id);
   const actionLabel = (id) => window.GAME_RULES.ACTION_CATALOG.find((a) => a.id === id)?.label || id;
 
@@ -208,6 +221,20 @@
         c.fill();
       }
     }
+    // City lights: soft warm clusters hugging the landmasses (subtle, never noisy).
+    for (const [lon, lat, sx, sy] of continents) {
+      const [cx, cy] = ll2xy(lon, lat);
+      const lights = Math.round(sx * sy * 0.9);
+      for (let i = 0; i < lights; i += 1) {
+        const gx = (((rand() + rand() + rand()) / 3) - 0.5) * 2 * sx * (W / 360) * 0.8;
+        const gy = (((rand() + rand() + rand()) / 3) - 0.5) * 2 * sy * (H / 180) * 0.8;
+        const alpha = 0.10 + rand() * 0.22;
+        c.fillStyle = `rgba(255,206,120,${alpha.toFixed(2)})`;
+        c.beginPath();
+        c.arc(cx + gx, cy + gy, 0.8 + rand() * 1.5, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
     // Coast glow strokes
     c.strokeStyle = 'rgba(34,211,238,0.25)';
     c.lineWidth = 2;
@@ -255,9 +282,19 @@
   );
   globeGroup.add(earth);
 
-  // Fresnel atmosphere halo (backside additive shell).
+  // Faint holographic lat/long cage just above the surface.
+  const graticule = new THREE.Mesh(
+    new THREE.SphereGeometry(R * 1.005, 36, 24),
+    new THREE.MeshBasicMaterial({
+      color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.05, depthWrite: false,
+    }),
+  );
+  globeGroup.add(graticule);
+
+  // Fresnel atmosphere halo (backside additive shell), kept tight so the
+  // surface effects below never poke past the glow.
   const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(R * 1.22, 64, 48),
+    new THREE.SphereGeometry(R * 1.16, 64, 48),
     new THREE.ShaderMaterial({
       uniforms: { glowColor: { value: new THREE.Color(0x2f9dff) } },
       vertexShader: 'varying vec3 vNormal; void main(){ vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -267,11 +304,74 @@
   );
   globeGroup.add(atmosphere);
 
+  // --- Surveillance orbit rings + cosmic dust (space dressing) ---
+  // Two hair-thin orbit lines circle the planet with a tiny satellite bead
+  // each; they spin slowly in opposite directions, independent of the globe.
+  const orbitSpinners = [];
+  function makeOrbitRing(radius, tiltX, tiltY, color, speed) {
+    const tilt = new THREE.Group();
+    tilt.rotation.set(tiltX, tiltY, 0);
+    const spin = new THREE.Group();
+    tilt.add(spin);
+    const pts = new THREE.EllipseCurve(0, 0, radius, radius).getPoints(160)
+      .map((p) => new THREE.Vector3(p.x, p.y, 0));
+    const ringGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    const ring = new THREE.LineLoop(ringGeo, new THREE.LineBasicMaterial({
+      color, transparent: true, opacity: 0.32, depthWrite: false,
+    }));
+    spin.add(ring);
+    const sat = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0xa5f3fc }),
+    );
+    sat.position.set(radius, 0, 0);
+    spin.add(sat);
+    const satTail = new THREE.Mesh(
+      new THREE.SphereGeometry(0.028, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.7 }),
+    );
+    satTail.position.set(-radius, 0, 0);
+    spin.add(satTail);
+    scene.add(tilt);
+    orbitSpinners.push({ spin, speed });
+    return tilt;
+  }
+  makeOrbitRing(R * 1.38, 0.42, 0.3, 0x38bdf8, 0.11);
+  makeOrbitRing(R * 1.58, -0.3, 0.85, 0x22d3ee, -0.07);
+
+  // Cosmic dust: a nearer, softer particle shell for parallax depth.
+  const cosmicDust = (() => {
+    const rand = mulberry32(424242);
+    const count = 420;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const c = new THREE.Color();
+    for (let i = 0; i < count; i += 1) {
+      const v = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1)
+        .normalize().multiplyScalar(R * 2.2 + rand() * R * 5.5);
+      pos.set([v.x, v.y, v.z], i * 3);
+      c.setHSL(0.52 + rand() * 0.14, rand() * 0.35, 0.55 + rand() * 0.3);
+      col.set([c.r, c.g, c.b], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const dust = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: 0.055, vertexColors: true, sizeAttenuation: true,
+      transparent: true, opacity: 0.5, depthWrite: false,
+    }));
+    scene.add(dust);
+    return dust;
+  })();
+
   // --- Regions: lat/lon spread wide across the sphere (no label stacking) ---
+  // Atlantik was pushed north-west and Mediterania south-east, and Selat
+  // north-west of Nusantara, so neighbouring anchors sit ~20-30 degrees
+  // apart instead of stacking on the limb.
   const REGION_LL = {
-    amut: [40, -100], amaz: [-10, -63], atla: [49, 2], medi: [39, 17],
-    sava: [-3, 23], kauk: [43, 44], indu: [27, 71], timu: [33, 121],
-    meko: [15, 104], sela: [2, 107], nusantara: [-4, 120], osea: [-26, 147],
+    amut: [42, -102], amaz: [-12, -62], atla: [55, -10], medi: [35, 24],
+    sava: [-6, 20], kauk: [47, 48], indu: [26, 72], timu: [36, 124],
+    meko: [20, 109], sela: [3, 99], nusantara: [-9, 125], osea: [-28, 152],
   };
   function latLonToVec3(lat, lon, radius) {
     const phi = ((90 - lat) * Math.PI) / 180;
@@ -303,6 +403,21 @@
     marker.position.set(0, 0, 0.07);
     grp.add(marker);
 
+    // Flat footprint disc hugging the surface so each region reads as a
+    // territory, not a floating dot.
+    const baseMat = new THREE.MeshBasicMaterial({
+      color: COLORS3.aman, transparent: true, opacity: 0.3, depthWrite: false,
+    });
+    const baseDisc = new THREE.Mesh(new THREE.CircleGeometry(0.095, 32), baseMat);
+    baseDisc.position.set(0, 0, 0.012);
+    grp.add(baseDisc);
+    const markerCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.017, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+    );
+    markerCore.position.set(0, 0, 0.104);
+    grp.add(markerCore);
+
     const hit = new THREE.Mesh(
       new THREE.SphereGeometry(0.26, 12, 8),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }),
@@ -317,7 +432,7 @@
       color: COLORS3.aman, transparent: true, opacity: 0.5,
       blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
     });
-    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 1, 14, 1, true), pillarMat);
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.045, 1, 14, 1, true), pillarMat);
     pillar.quaternion.setFromUnitVectors(UP, ZAX); // local +Y -> outward (+Z of grp)
     pillar.position.set(0, 0, 0.05);
     grp.add(pillar);
@@ -327,23 +442,24 @@
       color: COLORS3.aman, transparent: true, opacity: 0.7,
       blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
     });
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.085, 0.11, 48), ringMat);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.08, 48), ringMat);
     ring.position.set(0, 0, 0.035);
     grp.add(ring);
 
     const selRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.23, 0.016, 8, 48),
+      new THREE.TorusGeometry(0.17, 0.012, 8, 48),
       new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.95 }),
     );
     selRing.position.set(0, 0, 0.06);
     selRing.visible = false;
     grp.add(selRing);
 
-    // Persistent mask dome + lockdown barrier (toggled by state).
+    // Persistent mask dome + lockdown barrier (toggled by state). Sized to hug
+    // the sphere's curvature instead of ballooning past the atmosphere.
     const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(0.36, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.SphereGeometry(0.22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
       new THREE.MeshBasicMaterial({
-        color: 0x34d399, transparent: true, opacity: 0.20,
+        color: 0x34d399, transparent: true, opacity: 0.18,
         wireframe: true, depthWrite: false, side: THREE.DoubleSide,
       }),
     );
@@ -353,7 +469,7 @@
     grp.add(dome);
 
     const barrier = new THREE.Mesh(
-      new THREE.TorusGeometry(0.29, 0.028, 10, 56),
+      new THREE.TorusGeometry(0.2, 0.02, 10, 56),
       new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.85 }),
     );
     barrier.position.set(0, 0, 0.12);
@@ -361,16 +477,50 @@
     grp.add(barrier);
 
     const rapidMark = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.075),
+      new THREE.OctahedronGeometry(0.06),
       new THREE.MeshBasicMaterial({ color: 0x22d3ee }),
     );
-    rapidMark.position.set(0.2, 0.2, 0.5);
+    rapidMark.position.set(0.14, 0.14, 0.32);
     rapidMark.visible = false;
     grp.add(rapidMark);
 
+    // Seasonal weather, local to the region: slanted rain streaks falling
+    // toward the surface (Musim Hujan), or amber dust drifting sideways
+    // (Musim Kemarau). Visibility is synced from the calendar season.
+    const rainSeeds = [];
+    const rainPos = new Float32Array(26 * 2 * 3);
+    for (let i = 0; i < 26; i += 1) {
+      const a = Math.random() * Math.PI * 2;
+      const rr = Math.random() * 0.27;
+      rainSeeds.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr, z: 0.05 + Math.random() * 0.28, sp: 0.22 + Math.random() * 0.18 });
+    }
+    const rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+    const rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({
+      color: 0x7dd3fc, transparent: true, opacity: 0.42, depthWrite: false,
+    }));
+    rainLines.visible = false;
+    grp.add(rainLines);
+
+    const dustSeeds = [];
+    const dustPos = new Float32Array(36 * 3);
+    for (let i = 0; i < 36; i += 1) {
+      const a = Math.random() * Math.PI * 2;
+      const rr = Math.random() * 0.3;
+      dustSeeds.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr, z: 0.04 + Math.random() * 0.09, ph: Math.random() * Math.PI * 2 });
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    const dustPoints = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+      color: 0xfbbf24, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false,
+    }));
+    dustPoints.visible = false;
+    grp.add(dustPoints);
+
     regionObjs.set(def.id, {
-      def, normal, surface, grp, marker, hit, pillar, pillarMat, ring, ringMat,
+      def, normal, surface, grp, marker, markerCore, baseDisc, baseMat, hit, pillar, pillarMat, ring, ringMat,
       selRing, dome, barrier, rapidMark,
+      rainLines, rainGeo, rainSeeds, dustPoints, dustGeo, dustSeeds,
       pillarH: 0.2, pillarTargetH: 0.2, phase: Math.random() * Math.PI * 2,
     });
   }
@@ -437,34 +587,34 @@
     const fx = { actionId, regionId, start: now, dur: 1750, update: null, objects: [] };
     const track = (o) => { fx.objects.push(o); return o; };
     if (actionId === 'aksi-rapid-test') {
-      const rings = [0, 1, 2].map((k) => track(tangentRing(ro, 0x22d3ee, 0.16, 0.2)));
+      const rings = [0, 1, 2].map((k) => track(tangentRing(ro, 0x22d3ee, 0.12, 0.15)));
       fx.update = (t) => rings.forEach((m, k) => {
         const lt = (t * 2.4 + k / 3) % 1;
-        m.scale.setScalar(1 + lt * 3.2);
+        m.scale.setScalar(1 + lt * 1.9);
         m.material.opacity = 0.9 * (1 - lt) * (1 - t * 0.4);
       });
     } else if (actionId === 'aksi-masker') {
       const dome = track(new THREE.Mesh(
-        new THREE.SphereGeometry(0.38, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+        new THREE.SphereGeometry(0.24, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
         new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55, wireframe: true, depthWrite: false }),
       ));
       dome.quaternion.setFromUnitVectors(UP, ZAX);
       dome.position.set(0, 0, 0.02);
       ro.grp.add(dome);
-      const ring = track(tangentRing(ro, 0x34d399, 0.2, 0.24));
+      const ring = track(tangentRing(ro, 0x34d399, 0.14, 0.17));
       fx.update = (t) => {
-        dome.scale.setScalar(1 + Math.sin(Math.min(1, t * 1.4) * Math.PI) * 0.25);
+        dome.scale.setScalar(1 + Math.sin(Math.min(1, t * 1.4) * Math.PI) * 0.15);
         dome.material.opacity = 0.55 * (1 - t * t);
-        ring.scale.setScalar(1 + t * 1.6);
+        ring.scale.setScalar(1 + t * 1.0);
         ring.material.opacity = 0.8 * (1 - t);
       };
     } else if (actionId === 'aksi-air') {
-      const rings = [0, 1, 2].map((k) => track(tangentRing(ro, 0x38bdf8, 0.14, 0.18)));
+      const rings = [0, 1, 2].map((k) => track(tangentRing(ro, 0x38bdf8, 0.1, 0.13)));
       // Elliptical ripple look: squash rings along local Y.
       rings.forEach((m) => { m.scale.y = 0.55; });
       fx.update = (t) => rings.forEach((m, k) => {
         const lt = (t * 2.2 + k / 3) % 1;
-        const s = 1 + lt * 3;
+        const s = 1 + lt * 1.8;
         m.scale.set(s, 0.55 * s, 1);
         m.material.opacity = 0.85 * (1 - lt);
       });
@@ -475,7 +625,7 @@
       const seeds = [];
       for (let i = 0; i < n; i += 1) {
         const a = rand() * Math.PI * 2;
-        const rr = rand() * 0.34;
+        const rr = rand() * 0.22;
         positions.set([Math.cos(a) * rr, Math.sin(a) * rr, rand() * 0.1], i * 3);
         seeds.push({ a, rr, sp: 0.25 + rand() * 0.5, ph: rand() * Math.PI * 2 });
       }
@@ -491,7 +641,7 @@
         for (let i = 0; i < n; i += 1) {
           const s = seeds[i];
           const rise = t * s.sp;
-          attr.setXYZ(i, Math.cos(s.a + t * 0.7) * (s.rr + t * 0.12), Math.sin(s.a + t * 0.7) * (s.rr + t * 0.12), 0.1 + rise + Math.sin(t * 6 + s.ph) * 0.02);
+          attr.setXYZ(i, Math.cos(s.a + t * 0.7) * (s.rr + t * 0.07), Math.sin(s.a + t * 0.7) * (s.rr + t * 0.07), 0.08 + rise * 0.55 + Math.sin(t * 6 + s.ph) * 0.015);
         }
         attr.needsUpdate = true;
         points.material.opacity = 0.85 * (1 - t);
@@ -506,7 +656,7 @@
       drone.scale.set(1.9, 0.65, 0.65);
       globeGroup.add(drone);
       const glow = track(new THREE.Mesh(
-        new THREE.SphereGeometry(0.2, 16, 12),
+        new THREE.SphereGeometry(0.13, 16, 12),
         new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }),
       ));
       globeGroup.add(glow);
@@ -525,60 +675,60 @@
       };
     } else if (actionId === 'aksi-lockdown' || actionId === 'aksi-tutup-rute') {
       const tor = track(new THREE.Mesh(
-        new THREE.TorusGeometry(0.32, 0.045, 10, 56),
+        new THREE.TorusGeometry(0.22, 0.03, 10, 56),
         new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.95 }),
       ));
-      tor.position.set(0, 0, 0.14);
+      tor.position.set(0, 0, 0.1);
       ro.grp.add(tor);
-      const ring = track(tangentRing(ro, 0xef4444, 0.24, 0.28));
+      const ring = track(tangentRing(ro, 0xef4444, 0.16, 0.19));
       fx.update = (t) => {
-        tor.scale.setScalar(1 + Math.sin(t * Math.PI * 3) * 0.12);
+        tor.scale.setScalar(1 + Math.sin(t * Math.PI * 3) * 0.08);
         tor.material.opacity = 0.95 * (1 - t * 0.35);
-        ring.scale.setScalar(1 + t * 2);
+        ring.scale.setScalar(1 + t * 1.2);
         ring.material.opacity = 0.8 * (1 - t);
       };
     } else if (HEAL_ACTIONS.has(actionId)) {
       const glow = track(new THREE.Mesh(
-        new THREE.SphereGeometry(0.34, 24, 16),
+        new THREE.SphereGeometry(0.22, 24, 16),
         new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
       ));
-      glow.position.set(0, 0, 0.22);
+      glow.position.set(0, 0, 0.14);
       ro.grp.add(glow);
       const beam = track(new THREE.Mesh(
-        new THREE.CylinderGeometry(0.07, 0.12, 1, 14, 1, true),
+        new THREE.CylinderGeometry(0.045, 0.08, 1, 14, 1, true),
         new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
       ));
       beam.quaternion.setFromUnitVectors(UP, ZAX);
-      beam.position.set(0, 0, 0.55);
+      beam.position.set(0, 0, 0.32);
       beam.scale.set(1, 1, 1);
       ro.grp.add(beam);
       fx.update = (t) => {
-        glow.scale.setScalar(1 + t * 1.5);
+        glow.scale.setScalar(1 + t * 0.9);
         glow.material.opacity = 0.55 * (1 - t);
         beam.material.opacity = 0.6 * (1 - t);
-        beam.scale.y = 1 + t * 0.8;
-        beam.position.z = 0.55 + t * 0.3;
+        beam.scale.y = 1 + t * 0.4;
+        beam.position.z = 0.32 + t * 0.12;
       };
     } else if (actionId === 'aksi-dekontaminasi') {
       const sq = track(new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.3),
+        new THREE.OctahedronGeometry(0.2),
         new THREE.MeshBasicMaterial({ color: 0xf97316, wireframe: true, transparent: true, opacity: 0.85 }),
       ));
-      sq.position.set(0, 0, 0.3);
+      sq.position.set(0, 0, 0.2);
       ro.grp.add(sq);
-      const ring = track(tangentRing(ro, 0xf97316, 0.18, 0.22));
+      const ring = track(tangentRing(ro, 0xf97316, 0.12, 0.15));
       fx.update = (t) => {
         sq.rotation.z = t * 2.2;
         sq.rotation.x = t * 1.1;
         sq.material.opacity = 0.85 * (1 - t);
-        ring.scale.setScalar(1 + t * 2.2);
+        ring.scale.setScalar(1 + t * 1.3);
         ring.material.opacity = 0.8 * (1 - t);
       };
     } else {
       const color = actionId === 'aksi-edukasi' ? 0xfacc15 : 0x38bdf8;
-      const ring = track(tangentRing(ro, color, 0.18, 0.22));
+      const ring = track(tangentRing(ro, color, 0.12, 0.15));
       fx.update = (t) => {
-        ring.scale.setScalar(1 + t * 2.6);
+        ring.scale.setScalar(1 + t * 1.5);
         ring.material.opacity = 0.9 * (1 - t);
       };
     }
@@ -597,6 +747,21 @@
     }
   }
 
+  // Local weather from the calendar season (+ episodic extreme rain).
+  function weatherForRegion(S, r) {
+    const seasonId = window.GAME_RULES.seasonForDay(S.day).id;
+    const extremeRain = S.seasonalEvent?.id === 'musim-hujan' && S.day <= S.seasonalEvent.untilDay;
+    if ((seasonId === 'hujan' && (r.category === 'tropis' || r.category === 'hub')) || (extremeRain && r.category !== 'desa')) {
+      return { kind: 'rain', icon: '🌧', label: extremeRain ? 'Hujan ekstrem' : 'Musim hujan' };
+    }
+    if (seasonId === 'kemarau' && (r.category === 'tropis' || r.category === 'desa')) {
+      return { kind: 'dust', icon: '💨', label: 'Kering berdebu' };
+    }
+    if (seasonId === 'kemarau' && r.category === 'metro') return { kind: 'hot', icon: '☀', label: 'Panas kering' };
+    if (seasonId === 'hujan') return { kind: 'cloud', icon: '🌦', label: 'Lembap' };
+    return { kind: 'clear', icon: '', label: 'Kering' };
+  }
+
   // Sync 3D visuals (colors / pillar targets / persistent defences) with rules state.
   function severityOf(r) {
     const active = r.kritis + (r.tested ? r.asimtomatik : r.asimtomatik * 0.45);
@@ -613,8 +778,13 @@
       ro.marker.material.color.setHex(col);
       ro.pillarMat.color.setHex(col);
       ro.ringMat.color.setHex(col);
+      ro.baseMat.color.setHex(col);
+      const wtr = weatherForRegion(S, r);
+      ro.rainLines.visible = wtr.kind === 'rain';
+      ro.dustPoints.visible = wtr.kind === 'dust';
       const sev = severityOf(r);
-      ro.pillarTargetH = 0.16 + sev * 2.4 + (r.statusColor === 'kritis' ? 0.35 : r.statusColor === 'mewabah' ? 0.2 : 0);
+      // Pillars stay inside the atmosphere shell (thickness ~0.32 above R=2).
+      ro.pillarTargetH = 0.12 + sev * 0.26 + (r.statusColor === 'kritis' ? 0.05 : r.statusColor === 'mewabah' ? 0.03 : 0);
       ro.dome.visible = r.maskLevel > 0;
       ro.barrier.visible = Boolean(r.lockdown);
       ro.rapidMark.visible = S.rapidTeamRegion === id;
@@ -651,6 +821,10 @@
   let dispCash = 260;
   let dispPanic = 14;
   const seenPathogens = new Set();
+  // Pause command queue: at most ONE queued order per region while paused.
+  // Orders are re-validated through the rules when the clock resumes.
+  const pausedQueue = new Map();
+  let lastQueueFlushAt = 0;
   const actionStats = { right: 0, wrong: 0, rightByAction: {}, wrongByAction: {}, wrongExamples: [] };
   const actorLife = new Map();
   let actorRevision = 0;
@@ -688,6 +862,7 @@
     feedback = null;
     alertState = null;
     seenPathogens.clear();
+    pausedQueue.clear();
     effects.forEach((fx) => fx.objects.forEach(disposeObj));
     effects.length = 0;
     actionStats.right = 0; actionStats.wrong = 0;
@@ -706,6 +881,40 @@
   function doStep(id) {
     if (!K.api.step(id)) { SFX.play('denied'); return false; }
     return true;
+  }
+  function queueOrRunAction(actionId, regionId) {
+    const S = K.S;
+    if (!S) return;
+    const regionName = S.regions.find((r) => r.id === regionId)?.name || regionId;
+    const label = actionLabel(actionId);
+    if (simSpeed === 'pause' && flow === 'playing' && K.api.status() === 'playing') {
+      if (pausedQueue.has(regionId)) {
+        SFX.play('denied');
+        showFeedback('bad', `Sudah ada antrean di ${regionName}: ${actionLabel(pausedQueue.get(regionId))}. Maksimal 1 perintah per wilayah saat Pause — lepas ❚❚ untuk eksekusi.`);
+        return;
+      }
+      pausedQueue.set(regionId, actionId);
+      SFX.play('tap');
+      showFeedback('info', `Diantre (Pause): ${label} → ${regionName}. Lepas ❚❚ untuk mengeksekusi.`);
+      return;
+    }
+    doStep(actionId);
+  }
+  function flushPausedQueue(now) {
+    if (simSpeed === 'pause' || !pausedQueue.size || flow !== 'playing') return;
+    if (!K.S || K.api.status() !== 'playing') return;
+    if (now - lastQueueFlushAt < 240) return;
+    lastQueueFlushAt = now;
+    const [regionId, actionId] = pausedQueue.entries().next().value;
+    pausedQueue.delete(regionId);
+    const reason = window.GAME_RULES.blockReason(K.S, actionId, regionId);
+    if (reason) {
+      SFX.play('denied');
+      showFeedback('bad', `Antrean ${actionLabel(actionId)} batal: ${reason}`);
+      return;
+    }
+    if (K.S.selectedId !== regionId) doStep(`pilih-${regionId}`);
+    doStep(actionId);
   }
   function selectRegion(id, fromAgent = false) {
     uiSelectedId = id;
@@ -762,9 +971,12 @@
       const reg = S.regions.find((r) => r.id === S.selectedId);
       const pat = reg?.tested && reg.pathogen ? pathogenById(reg.pathogen) : null;
       const weakLabels = pat ? pat.weaknesses.map(actionLabel).join(' · ') : '';
-      if (actId === 'aksi-rapid-test' && reg?.tested) {
+      if (actId === 'aksi-rapid-test' && reg?.tested && reg.asimtomatik + reg.kritis > 0) {
         verdictSound = 'radar';
-        showFeedback('good', `Tersingkap! ${reg.asimtomatik} kasus tanpa gejala kini terlihat — sekarang cocokkan aksi dengan jenis penularannya.`);
+        const researchNote = S.researchUnlocked
+          ? 'Riset patogen sudah 100% — Terapi Antivirus & Vaksin Khusus terbuka di tab Medis.'
+          : `Sampel masuk riset patogen: ${S.researchProgress || 0}%. Capai 100% untuk membuka Antivirus & Vaksin Khusus.`;
+        showFeedback('good', `Tersingkap! ${reg.asimtomatik} kasus tanpa gejala kini terlihat — cocokkan aksi dengan penularannya. ${researchNote}`);
       } else if (pat && pat.weaknesses.includes(actId)) {
         verdictSound = 'confirm';
         actionStats.right += 1;
@@ -804,14 +1016,51 @@
       alertState = { text: S.alerts[0].text, until: performance.now() + 6500 };
     }
 
+    // New-rule events: research telemetry, wasted tests, prolonged lockdowns,
+    // seasonal shifts, and any order the rules gate refused.
+    let eventSound = null;
+    const regionName = (id) => S.regions.find((r) => r.id === id)?.name || id || '';
+    for (const e of events) {
+      if (e.kind === 'research-gain') {
+        eventSound = eventSound || 'telemetry';
+      } else if (e.kind === 'research-unlock') {
+        eventSound = eventSound || 'confirm';
+        showFeedback('good', 'Riset patogen 100%! Terapi Antivirus & Vaksin Khusus kini terbuka di tab Medis (tetap kena kuota tim & cooldown).');
+        const a = S.alerts.find((x) => x.kind === 'riset');
+        if (a) alertState = { text: a.text, until: performance.now() + 6500 };
+      } else if (e.kind === 'test-wasted') {
+        verdictSound = 'denied';
+        showFeedback('bad', `Posko Rapid Test di ${regionName(e.regionId)} terbuang: wilayah sehat, tidak ada sampel — 20M hangus tanpa riset. Kirim hanya ke wilayah terinfeksi.`);
+      } else if (e.kind === 'lockdown-lift') {
+        showFeedback('info', `Lockdown di ${regionName(e.regionId)} dibuka (gratis). Wilayah kembali menghasilkan kas.`);
+      } else if (e.kind === 'lockdown-long') {
+        eventSound = eventSound || 'alert';
+        const a = S.alerts.find((x) => x.kind === 'lockdown');
+        if (a) alertState = { text: a.text, until: performance.now() + 6500 };
+      } else if (e.kind === 'seasonal') {
+        eventSound = eventSound || 'seasonal';
+        const a = S.alerts.find((x) => x.kind === 'musim' || x.kind === 'bantuan');
+        if (a) alertState = { text: a.text, until: performance.now() + 6500 };
+      } else if (e.kind === 'denied') {
+        verdictSound = 'denied';
+        showFeedback('bad', e.reason || 'Perintah ditolak.');
+      }
+    }
+
     if (verdictSound) SFX.play(verdictSound);
     else if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
     else if (events.some((e) => e.kind === 'alert')) SFX.play('siren');
     else if (mutated) SFX.play('mutate');
+    else if (eventSound) SFX.play(eventSound);
     else if (actId === 'tunggu' && S.day > 1) SFX.play('day');
     else if (actId.startsWith('pilih-')) SFX.play('select');
     else if (actId.startsWith('tab-')) SFX.play('tab');
-    else if (actId.startsWith('aksi-')) SFX.play('action');
+    else if (actId.startsWith('aksi-')) {
+      // Each order family carries its own sonar voice under the verdict.
+      const def = window.GAME_RULES.ACTION_CATALOG.find((a) => a.id === actId);
+      const sonar = { medis: 'sonar-medis', lingkungan: 'sonar-lingkungan', transportasi: 'sonar-transportasi', sosial: 'sonar-sosial' }[def?.tab];
+      SFX.play(sonar || 'action');
+    }
 
     const st = K.api.status();
     if (st === 'won') SFX.play('win');
@@ -871,7 +1120,7 @@
     return y + lines.length * lineH;
   }
   const inRect = (px, py, r) => px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
-  function hudButton(x, y, w, h, label, { run = null, active = false, disabled = false, font = '700 14px system-ui, sans-serif', align = 'center', color = '#E6F1FA', denyOnDisabled = true } = {}) {
+  function hudButton(x, y, w, h, label, { run = null, active = false, disabled = false, font = '700 14px system-ui, sans-serif', align = 'center', color = '#E6F1FA', denyOnDisabled = true, onDisabled = null } = {}) {
     const rect = { x, y, w, h };
     const hover = !disabled && inRect(mouse.x, mouse.y, rect);
     rr(x, y, w, h, 9);
@@ -882,10 +1131,17 @@
     g.stroke();
     const tx = align === 'center' ? x + w / 2 : x + 12;
     text(label, tx, y + h / 2 + 1, { font, color: disabled ? '#64748B' : color, align });
-    if (run) {
+    if (run || onDisabled) {
       hitRects.push({
         ...rect,
-        run: () => { if (disabled) { if (denyOnDisabled) SFX.play('denied'); return; } run(); },
+        run: () => {
+          if (disabled) {
+            if (onDisabled) onDisabled();
+            else if (denyOnDisabled) SFX.play('denied');
+            return;
+          }
+          run?.();
+        },
       });
     }
     return hover;
@@ -925,15 +1181,27 @@
       _v.copy(world).project(camera);
       const x = (_v.x * 0.5 + 0.5) * W;
       const y = (-_v.y * 0.5 + 0.5) * H;
-      map.set(id, { x, y, facing, visible: facing > 0.08 && _v.z < 1 && x > -80 && x < W + 80 && y > -80 && y < H + 80 });
+      // Backface fade: labels dissolve smoothly as their region rotates
+      // behind the limb instead of popping out at a hard threshold.
+      const rawFade = clamp((facing - 0.02) / 0.28, 0, 1);
+      const alpha = rawFade * rawFade * (3 - 2 * rawFade); // smoothstep
+      map.set(id, {
+        x, y, facing, alpha,
+        visible: alpha > 0.04 && _v.z < 1 && x > -80 && x < W + 80 && y > -80 && y < H + 80,
+      });
     }
     lastProj = map;
     return map;
   }
 
   function topBarH() {
-    return W >= 1136 ? 58 : W >= 720 ? 104 : 132;
+    return W >= 1240 ? 78 : W >= 720 ? 124 : 152;
   }
+  function fieldTeamUsed(S) {
+    if (!S || !Array.isArray(S.fieldOps)) return 0;
+    return S.fieldOps.filter((op) => op.untilDay === null || op.untilDay > S.day).length;
+  }
+  const FIELD_TEAM_MAX_UI = 3;
   function drawTopBar(now) {
     const S = K.S;
     if (!S) return;
@@ -950,20 +1218,27 @@
     if (Math.abs(S.panic - dispPanic) < 0.3) dispPanic = S.panic;
 
     const tier = S.phaseTier === 1 ? 'I' : S.phaseTier === 2 ? 'II' : 'III';
-    if (W >= 1136) {
+    const teamUsed = fieldTeamUsed(S);
+    const researchPct = Math.round(S.researchProgress || 0);
+    const researchVal = S.researchUnlocked ? '100% ✓' : `${researchPct}%`;
+    if (W >= 1240) {
       text('GARDA WABAH', 16, 20, { font: '800 19px system-ui, sans-serif', color: '#22D3EE' });
       text('Komando Wabah Global', 16, 42, { font: '500 12px system-ui, sans-serif', color: '#8FA6BE' });
-      let x = 196;
+      let x = 164;
       const cy = 11; const ch = 36;
-      const widths = [134, 112, 140, 126];
+      const widths = [104, 96, 118, 112, 92, 108];
       chip(x, cy, widths[0], ch, 'HARI', `${S.day} · ${tier}`, '#E6F1FA');
       x += widths[0] + 8;
       chip(x, cy, widths[1], ch, 'KAS', `${Math.round(dispCash)} M`, S.cash <= 100 ? '#FCA5A5' : '#7DD3FC', S.cash <= 100);
       x += widths[1] + 8;
-      chip(x, cy, widths[2], ch, 'KEPANIKAN', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
+      chip(x, cy, widths[2], ch, 'PANIK', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
       x += widths[2] + 8;
       chip(x, cy, widths[3], ch, 'POPULASI', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
-      x += widths[3] + 12;
+      x += widths[3] + 8;
+      chip(x, cy, widths[4], ch, 'TIM', `${teamUsed}/${FIELD_TEAM_MAX_UI}`, teamUsed >= FIELD_TEAM_MAX_UI ? '#FCA5A5' : '#A5F3FC', teamUsed >= FIELD_TEAM_MAX_UI);
+      x += widths[4] + 8;
+      chip(x, cy, widths[5], ch, 'RISET', researchVal, S.researchUnlocked ? '#86EFAC' : '#7DD3FC', false);
+      x += widths[5] + 12;
       drawTopControls(x, cy, ch, false);
     } else if (W >= 720) {
       // Two rows: title + meters on top, controls below.
@@ -979,21 +1254,52 @@
       x += widths[2] + 7;
       chip(x, 8, widths[3], 36, 'POPULASI', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
       drawTopControls(14, 56, 38, false);
+      chip(440, 56, 96, 38, 'TIM', `${teamUsed}/${FIELD_TEAM_MAX_UI}`, teamUsed >= FIELD_TEAM_MAX_UI ? '#FCA5A5' : '#A5F3FC', teamUsed >= FIELD_TEAM_MAX_UI);
+      chip(544, 56, 104, 38, 'RISET', researchVal, S.researchUnlocked ? '#86EFAC' : '#7DD3FC', false);
     } else {
       // Three slim rows: title/day, meters, controls.
       text('GARDA WABAH', 12, 19, { font: '800 17px system-ui, sans-serif', color: '#22D3EE' });
       chip(W - 150, 6, 138, 28, 'HARI', `${S.day} · ${tier}`, '#E6F1FA');
-      const cw = (W - 24 - 16) / 3;
+      const cw = (W - 24 - 32) / 5;
       chip(12, 42, cw, 34, 'KAS', `${Math.round(dispCash)}M`, S.cash <= 100 ? '#FCA5A5' : '#7DD3FC', S.cash <= 100);
-      chip(12 + cw + 8, 42, cw, 34, 'PANIK', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
+      chip(12 + (cw + 8), 42, cw, 34, 'PANIK', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
       chip(12 + (cw + 8) * 2, 42, cw, 34, 'POP', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
+      chip(12 + (cw + 8) * 3, 42, cw, 34, 'TIM', `${teamUsed}/${FIELD_TEAM_MAX_UI}`, teamUsed >= FIELD_TEAM_MAX_UI ? '#FCA5A5' : '#A5F3FC', teamUsed >= FIELD_TEAM_MAX_UI);
+      chip(12 + (cw + 8) * 4, 42, cw, 34, 'RISET', `${researchPct}%`, S.researchUnlocked ? '#86EFAC' : '#7DD3FC', false);
       drawTopControls(12, 84, 40, true);
+    }
+    // Calendar strip: today's date, the current season, what it does to
+    // transmission, and a 12-month year ruler with the current month lit.
+    const cal = window.GAME_RULES.calendarForDay(S.day);
+    const isRainSeason = cal.seasonId === 'hujan';
+    const stripY = barH - 20;
+    g.fillStyle = 'rgba(3,8,16,0.92)';
+    g.fillRect(0, stripY, W, 20);
+    g.fillStyle = 'rgba(34,211,238,0.28)';
+    g.fillRect(0, stripY, W, 1);
+    const seasonText = isRainSeason ? '🌧 Musim Hujan (Nov–Apr)' : '☀ Musim Kemarau (Mei–Okt)';
+    const effectText = isRainSeason ? 'Kolera & Demam Vektor +12–15%' : 'Flu, Spora & Zoonosis +6–10%';
+    if (W >= 720) {
+      const line = fitText(`📅 ${cal.label}   ·   ${seasonText}   ·   ${effectText}`, W - 300, '600 11.5px system-ui, sans-serif');
+      text(line, 12, stripY + 11, { font: '600 11.5px system-ui, sans-serif', color: isRainSeason ? '#FDE68A' : '#BAE6FD' });
+      const cellW = 18; const gap = 2;
+      const startX = W - 12 - (12 * cellW + 11 * gap);
+      for (let m = 0; m < 12; m += 1) {
+        const mHujan = m >= 10 || m <= 3;
+        rr(startX + m * (cellW + gap), stripY + 5, cellW, 10, 3);
+        g.fillStyle = m === cal.month ? '#22D3EE' : mHujan ? 'rgba(245,158,11,0.45)' : 'rgba(56,189,248,0.35)';
+        g.fill();
+        if (m === cal.month) { g.strokeStyle = '#E0F2FE'; g.lineWidth = 1; g.stroke(); }
+      }
+    } else {
+      const line = fitText(`📅 ${cal.label} · ${isRainSeason ? '🌧 Musim Hujan' : '☀ Musim Kemarau'}`, W - 24, '600 11px system-ui, sans-serif');
+      text(line, 12, stripY + 11, { font: '600 11px system-ui, sans-serif', color: isRainSeason ? '#FDE68A' : '#BAE6FD' });
     }
     void now;
   }
   function drawTopControls(startX, y, h, narrowRow = false) {
     const btnW = 38;
-    const guideW = narrowRow ? 94 : 134;
+    const guideW = narrowRow ? 94 : W < 1280 ? 112 : 134;
     const soundW = narrowRow ? 42 : 46;
     const restartW = narrowRow ? 38 : 40;
     const groupW = 4 * (btnW + 6) + 6 + guideW + 8 + soundW + 8 + restartW;
@@ -1038,41 +1344,94 @@
     });
   }
 
+  // Compact seasonal-event pill pinned under the top bar; it never covers
+  // the globe centre and carries no buttons.
+  function drawEventPill() {
+    const S = K.S;
+    if (!S || flow !== 'playing' || !S.seasonalEvent) return;
+    const ev = S.seasonalEvent;
+    if (S.day > ev.untilDay) return;
+    const isRain = ev.id === 'musim-hujan';
+    const label = `${isRain ? '🌧' : '✈'} ${ev.label} · ${ev.untilDay - S.day + 1} hari lagi`;
+    g.font = '700 11.5px system-ui, sans-serif';
+    const w = Math.min(340, g.measureText(label).width + 26);
+    const x = 12;
+    const y = topBarH() + 8;
+    rr(x, y, w, 24, 12);
+    g.fillStyle = isRain ? 'rgba(41,32,8,0.88)' : 'rgba(8,33,54,0.88)';
+    g.fill();
+    g.strokeStyle = isRain ? '#F59E0B' : '#38BDF8';
+    g.lineWidth = 1.2;
+    g.stroke();
+    text(label, x + 13, y + 13, { font: '700 11.5px system-ui, sans-serif', color: isRain ? '#FDE68A' : '#BAE6FD' });
+  }
+
   function drawLabels() {
     const S = K.S;
     if (!S) return;
-    const placed = [];
-    const items = [];
+    // Candidates ordered by importance: the selected region first, then the
+    // worst status, then whoever faces the camera most directly. Front-side
+    // labels therefore win their spot; a label that cannot find free space
+    // is hidden rather than drawn on top of another one.
+    const statusRank = { kritis: 30, mewabah: 20, waspada: 10, aman: 0 };
+    const candidates = [];
     for (const r of S.regions) {
       const p = lastProj.get(r.id);
       if (!p || !p.visible) continue;
-      const short = t(`region.short.${r.id}`);
-      const status = t(`status.${r.statusColor}`);
+      const label = t(`region.short.${r.id}`);
       g.font = '700 12px system-ui, sans-serif';
-      const label = `${short}`;
-      const w = g.measureText(label).width + 30;
-      const h = 22;
-      let lx = clamp(p.x - w / 2, 6, W - w - 6);
-      let ly = clamp(p.y - 44, topBarH() + 8, H - 30);
-      // Anti-overlap: push down when colliding with an already placed label.
-      for (let guard = 0; guard < 5; guard += 1) {
-        const hit = placed.find((q) => Math.abs(q.lx - lx) < (q.w + w) / 2 && Math.abs(q.ly - ly) < 26);
-        if (!hit) break;
-        ly = hit.ly + 27;
-        if (ly > H - 30) ly = p.y - 44;
-      }
-      placed.push({ lx, ly, w });
-      items.push({ r, p, lx, ly, w, h, label, status });
+      const labelW = g.measureText(label).width;
+      const wtr = weatherForRegion(S, r);
+      const w = labelW + 30 + (wtr.icon ? 17 : 0);
+      const priority = (uiSelectedId === r.id ? 1000 : 0)
+        + (statusRank[r.statusColor] || 0)
+        + (r.tested && r.pathogen ? 6 : 0)
+        + (p.alpha || 0) * 12;
+      candidates.push({ r, p, label, labelW, weatherIcon: wtr.icon, w, h: 22, priority });
     }
+    candidates.sort((a, b) => b.priority - a.priority);
+
+    const placed = [];
+    const overlaps = (lx, ly, w, h) => placed.some((q) => (
+      lx < q.lx + q.w + 3 && lx + w + 3 > q.lx && ly < q.ly + q.h + 3 && ly + h + 3 > q.ly
+    ));
+    const items = [];
+    for (const cand of candidates) {
+      const { p, w, h } = cand;
+      const minX = 6; const maxX = W - w - 6;
+      const minY = topBarH() + 8; const maxY = H - h - 8;
+      if (maxX < minX || maxY < minY) continue;
+      // Search a small deterministic fan of offsets around the anchor,
+      // nearest first, and take the first rectangle that overlaps nothing.
+      let spot = null;
+      outer: for (let ringBand = 0; ringBand <= 5 && !spot; ringBand += 1) {
+        for (let gx = -ringBand; gx <= ringBand; gx += 1) {
+          for (let gy = -ringBand; gy <= ringBand; gy += 1) {
+            if (ringBand > 0 && Math.max(Math.abs(gx), Math.abs(gy)) !== ringBand) continue;
+            const lx = clamp(p.x - w / 2 + gx * 34, minX, maxX);
+            const ly = clamp(p.y - 46 + gy * 27, minY, maxY);
+            if (!overlaps(lx, ly, w, h)) { spot = { lx, ly }; break outer; }
+          }
+        }
+      }
+      if (!spot) continue; // guaranteed: no two label boxes ever overlap
+      placed.push({ lx: spot.lx, ly: spot.ly, w, h });
+      items.push({ ...cand, lx: spot.lx, ly: spot.ly });
+    }
+
     for (const it of items) {
       const col = COLORS[it.r.statusColor];
       const selected = uiSelectedId === it.r.id;
+      g.save();
+      // Backface fade carries into the label, stem and border alike.
+      g.globalAlpha = clamp(it.p.alpha ?? 1, 0, 1) * (selected ? 1 : 0.96);
       // Stem from label to the 3D point.
       g.strokeStyle = selected ? '#22D3EE' : 'rgba(143,166,190,0.55)';
       g.lineWidth = 1.2;
       g.beginPath();
-      g.moveTo(it.lx + it.w / 2, it.ly + it.h - 2);
-      g.lineTo(clamp(it.p.x, it.lx + 8, it.lx + it.w - 8), it.p.y - 10);
+      const fromBottom = it.ly + it.h - 2 <= it.p.y;
+      g.moveTo(it.lx + it.w / 2, fromBottom ? it.ly + it.h - 2 : it.ly + 2);
+      g.lineTo(clamp(it.p.x, it.lx + 8, it.lx + it.w - 8), it.p.y - 8);
       g.stroke();
       rr(it.lx, it.ly, it.w, it.h, 7);
       g.fillStyle = selected ? 'rgba(8,47,73,0.95)' : 'rgba(7,17,30,0.88)';
@@ -1086,7 +1445,9 @@
       g.arc(it.lx + 11, it.ly + it.h / 2, 4.5, 0, Math.PI * 2);
       g.fill();
       text(it.label, it.lx + 20, it.ly + it.h / 2 + 1, { font: '700 12px system-ui, sans-serif', color: selected ? '#A5F3FC' : '#E6F1FA' });
+      if (it.weatherIcon) text(it.weatherIcon, it.lx + 24 + it.labelW, it.ly + it.h / 2 + 1, { font: '10px system-ui, sans-serif' });
       if (it.r.lockdown) text('🔒', it.lx + it.w - 10, it.ly + it.h / 2, { font: '11px system-ui, sans-serif', align: 'right' });
+      g.restore();
     }
   }
 
@@ -1100,7 +1461,8 @@
     const btnH = compact ? 36 : 42;
     const acts = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === S.activeTab);
     const panelW = Math.min(352, W - 20);
-    const panelH = 196 + acts.length * (btnH + 7) + (compact ? 6 : 14);
+    const queuedAction = pausedQueue.get(sel.id);
+    const panelH = 196 + acts.length * (btnH + 7) + (compact ? 6 : 14) + (queuedAction ? 20 : 0);
     let x = W - panelW - 14;
     let y = Math.min(Math.max((proj?.visible ? proj.y - panelH / 2 : H - panelH - 80), topBarH() + 8), H - panelH - 12);
     if (proj?.visible) {
@@ -1121,7 +1483,7 @@
     }
     panel(x, y, panelW, panelH);
     let cy = y + 14;
-    text(sel.name, x + 14, cy + 12, { font: '800 17px system-ui, sans-serif', color: '#E6F1FA' });
+    text(fitText(sel.name, panelW - 76, '800 17px system-ui, sans-serif'), x + 14, cy + 12, { font: '800 17px system-ui, sans-serif', color: '#E6F1FA' });
     hudButton(x + panelW - 42, cy, 30, 30, '✕', {
       font: '800 13px system-ui, sans-serif',
       run: () => { uiSelectedId = null; SFX.play('tap'); syncVisuals(); },
@@ -1130,7 +1492,9 @@
     const statusCol = COLORS[sel.statusColor];
     g.fillStyle = statusCol;
     g.beginPath(); g.arc(x + 20, cy + 8, 5, 0, Math.PI * 2); g.fill();
-    text(`${t(`cat.${sel.category}`)} · ${t(`status.${sel.statusColor}`)}`, x + 32, cy + 9, { font: '600 12px system-ui, sans-serif', color: '#A9BED3' });
+    const researchNote = S.researchUnlocked ? 'Riset tuntas ✓' : `Riset ${Math.round(S.researchProgress || 0)}%`;
+    const catShort = { metro: 'Metro', hub: 'Hub', tropis: 'Tropis', desa: 'Pedesaan' }[sel.category] || sel.category;
+    text(`${catShort} · ${t(`status.${sel.statusColor}`)} · ${researchNote} · Tim ${fieldTeamUsed(S)}/${FIELD_TEAM_MAX_UI}`, x + 32, cy + 9, { font: '600 12px system-ui, sans-serif', color: '#A9BED3' });
     cy += 28;
     const aliveHere = sel.sehat + sel.asimtomatik + sel.kritis + sel.imun;
     const asymText = sel.tested ? `${sel.asimtomatik}` : '???';
@@ -1145,9 +1509,16 @@
     if (sel.deconLevel) defs.push(`Dekon Lv${sel.deconLevel}`);
     if (sel.screening) defs.push('Screening');
     if (sel.antiviralDays > 0) defs.push(`Antivirus ${sel.antiviralDays}h`);
-    if (sel.lockdown) defs.push('LOCKDOWN');
-    text(defs.length ? defs.join(' · ') : 'Belum ada pertahanan aktif', x + 14, cy + 2, { font: '500 12px system-ui, sans-serif', color: defs.length ? '#7DD3FC' : '#64748B' });
+    if (sel.lockdown) defs.push(`LOCKDOWN hari ke-${sel.lockdownDays || 0}`);
+    const selWeather = weatherForRegion(S, sel);
+    if (selWeather.icon) defs.push(`${selWeather.icon} ${selWeather.label}`);
+    if ((sel.cooldownUntilDay || 0) > S.day) defs.push(`Cooldown ${sel.cooldownUntilDay - S.day}h lagi`);
+    text(fitText(defs.length ? defs.join(' · ') : 'Belum ada pertahanan aktif', panelW - 28, '500 12px system-ui, sans-serif'), x + 14, cy + 2, { font: '500 12px system-ui, sans-serif', color: defs.length ? '#7DD3FC' : '#64748B' });
     cy += 24;
+    if (queuedAction) {
+      text(`❚❚ Antre (Pause): ${actionLabel(queuedAction)} — lepas jeda untuk eksekusi`, x + 14, cy + 2, { font: '700 12px system-ui, sans-serif', color: '#FDE047' });
+      cy += 20;
+    }
     // Pathogen line + education shortcut.
     if (sel.tested && sel.pathogen) {
       const pat = pathogenById(sel.pathogen);
@@ -1176,19 +1547,32 @@
     cy += 38;
     // Actions of the active tab, with hover tooltip.
     let hoverAct = null;
+    let hoverReason = null;
     for (const act of acts) {
-      const disabled = S.cash < act.cost || K.api.status() !== 'playing';
+      const isLift = act.id === 'aksi-lockdown' && sel.lockdown;
+      const reason = K.api.status() !== 'playing' ? 'Operasi selesai.' : window.GAME_RULES.blockReason(S, act.id, sel.id);
+      const disabled = Boolean(reason);
+      const shownCost = isLift ? 0 : act.cost;
       const rect = { x: x + 14, y: cy, w: panelW - 28, h: btnH };
       const hover = inRect(mouse.x, mouse.y, rect);
-      if (hover && !disabled) hoverAct = act;
+      if (hover) { hoverAct = act; hoverReason = reason; }
       hudButton(rect.x, cy, rect.w, btnH, '', {
         disabled,
-        run: () => doStep(act.id),
-        denyOnDisabled: true,
+        run: () => queueOrRunAction(act.id, sel.id),
+        // Tapping a locked action explains itself instead of silently dying.
+        onDisabled: () => {
+          SFX.play('denied');
+          if (reason) showFeedback('bad', `${act.label}: ${reason}`);
+        },
       });
-      text(act.label, rect.x + 12, cy + btnH / 2, { font: '700 14px system-ui, sans-serif', color: disabled ? '#64748B' : '#E6F1FA' });
-      const net = (act.cashReturn || 0) - act.cost;
-      text(`${act.cost} M${net > 0 ? ` (+${net})` : ''}`, rect.x + rect.w - 12, cy + btnH / 2, {
+      const btnLabel = isLift ? 'Buka Lockdown' : act.label;
+      const costText = `${shownCost} M`;
+      g.font = '700 13px system-ui, sans-serif';
+      const costW = g.measureText(costText).width;
+      const lockGlyph = disabled ? '🔒 ' : '';
+      const fittedLabel = fitText(`${lockGlyph}${btnLabel}`, rect.w - costW - 44, '700 14px system-ui, sans-serif');
+      text(fittedLabel, rect.x + 12, cy + btnH / 2, { font: '700 14px system-ui, sans-serif', color: disabled ? '#64748B' : '#E6F1FA' });
+      text(costText, rect.x + rect.w - 12, cy + btnH / 2, {
         font: '700 13px system-ui, sans-serif', color: disabled ? '#64748B' : '#7DD3FC', align: 'right',
       });
       cy += btnH + 7;
@@ -1209,11 +1593,12 @@
         ['strong', hoverAct.label],
         ['func', `Fungsi: ${ACTION_FUNC[hoverAct.id] || hoverAct.effective}`],
         ['eff', `Efektif melawan: ${hoverAct.effective}`],
-        ['cost', `Biaya kas: ${hoverAct.cost} M`],
+        ['cost', `Biaya kas: ${hoverAct.id === 'aksi-lockdown' && sel.lockdown ? 0 : hoverAct.cost} M · Operasi ${hoverAct.opDays || 2} hari · Cooldown wilayah ${hoverAct.cooldownDays || 2} hari`],
         ['side', `Dampak sampingan: ${hoverAct.sideEffect}`],
       ];
+      if (hoverReason) lines.push(['lock', `Tidak tersedia: ${hoverReason}`]);
       const tw = Math.min(330, panelW);
-      const th = 146;
+      const th = 146 + (hoverReason ? 20 : 0);
       let tx = x;
       let ty = y + panelH + 10;
       if (ty + th > H - 10) ty = y - th - 10;
@@ -1222,7 +1607,7 @@
       let ly = ty + 10;
       for (const [kind, str] of lines) {
         const font = kind === 'strong' ? '800 14px system-ui, sans-serif' : '500 12px system-ui, sans-serif';
-        const color = kind === 'eff' ? '#86EFAC' : kind === 'cost' ? '#7DD3FC' : kind === 'side' ? '#FDE047' : kind === 'func' ? '#A5F3FC' : '#E6F1FA';
+        const color = kind === 'eff' ? '#86EFAC' : kind === 'cost' ? '#7DD3FC' : kind === 'side' ? '#FDE047' : kind === 'lock' ? '#FCA5A5' : kind === 'func' ? '#A5F3FC' : '#E6F1FA';
         ly = drawWrapped(str, tx + 12, ly + 11, tw - 24, { font, color, lineH: 15 });
       }
     }
@@ -1233,8 +1618,8 @@
     const edu = PATHOGEN_EDU[pathogenId];
     if (!pat || !edu) return y;
     let cy = y;
-    text(edu.real, x, cy + 8, { font: 'italic 500 12px system-ui, sans-serif', color: '#8FA6BE' });
-    cy += 28;
+    cy = drawWrapped(edu.real, x, cy + 8, w - 4, { font: 'italic 500 12px system-ui, sans-serif', color: '#8FA6BE', lineH: 16 });
+    cy += 10;
     const sections = [
       ['1 · SEBAB MUNCULNYA', edu.cause, '#FDBA74', 'rgba(58,36,16,0.9)'],
       ['2 · PENYEBAB PENULARAN', edu.spread, '#FDE68A', 'rgba(51,48,10,0.9)'],
@@ -1334,7 +1719,7 @@
     g.fillStyle = 'rgba(2,5,12,0.55)';
     g.fillRect(0, 0, W, H);
     const w = Math.min(580, W - 28);
-    const h = 386;
+    const h = 428;
     const x = (W - w) / 2;
     const y = clamp((H - h) / 2, 70, H - h - 14);
     panel(x, y, w, h, '#22D3EE', 'rgba(5,14,25,0.95)');
@@ -1346,6 +1731,7 @@
     const rules = [
       ['Ungkap dulu, baru putuskan:', 'Posko Rapid Test menyingkap kasus tanpa gejala (???) di wilayah terpilih.'],
       ['Cocokkan aksi dengan patogen:', 'setiap wabah punya Sebab, Penularan, dan Cara Atasi sendiri — baca kartunya.'],
+      ['Tim terbatas, riset bertahap:', 'maksimal 3 operasi aktif & cooldown 2–3 hari per wilayah. Antivirus/Vaksin terbuka setelah riset 100% via Rapid Test di wilayah terinfeksi.'],
       ['Jaga tiga meter:', 'Kepanikan 100%, Kas negatif, atau Populasi di bawah 35% mengakhiri operasi.'],
     ];
     for (const [b, rest] of rules) {
@@ -1471,6 +1857,7 @@
       g.fillRect(0, 0, W, H);
     }
     drawTopBar(now);
+    drawEventPill();
     drawLabels();
     const playing = flow === 'playing' && S && K.api.status() === 'playing';
     if (playing) {
@@ -1526,6 +1913,7 @@
   let faceRegionId = null;
   let pinchDist = 0;
   let lastRotateSnd = 0;
+  let lastAlarmAt = 0;
 
   function rotateGlobe(dx, dy) {
     const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.0044);
@@ -1572,6 +1960,7 @@
   }
 
   hudCanvas.addEventListener('pointerdown', (e) => {
+    SFX.startAmbience?.(); // first gesture unlocks the ambient pad layer
     try { hudCanvas.setPointerCapture(e.pointerId); } catch { /* synthetic pointers have no capture */ }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     mouse.x = e.clientX; mouse.y = e.clientY;
@@ -1615,10 +2004,10 @@
     if (dragMoved > 4) rotateGlobe(dx, dy);
     velYaw = velYaw * 0.7 + dx * 0.0044 * 0.3;
     velPitch = velPitch * 0.7 + dy * 0.0044 * 0.3;
-    // Soft rotation tick while spinning the globe.
-    if (dragMoved > 24 && performance.now() - lastRotateSnd > 170) {
+    // Soft whoosh breath while spinning the globe.
+    if (dragMoved > 24 && performance.now() - lastRotateSnd > 320) {
       lastRotateSnd = performance.now();
-      SFX.play('rotate');
+      SFX.play('whoosh');
     }
   });
   function endPointer(e) {
@@ -1718,17 +2107,36 @@
       ro.pillar.position.z = 0.05 + hgt / 2;
       ro.pillarMat.opacity = 0.28 + 0.12 * Math.sin(tNow * 2.4 + ro.phase);
       const pulse = (tNow * 0.45 + ro.phase) % 1;
-      ro.ring.scale.setScalar(1 + pulse * 1.45);
+      ro.ring.scale.setScalar(1 + pulse * 0.9);
       ro.ringMat.opacity = 0.6 * (1 - pulse);
-      if (ro.barrier.visible) ro.barrier.scale.setScalar(1 + Math.sin(tNow * 3 + ro.phase) * 0.07);
+      if (ro.barrier.visible) ro.barrier.scale.setScalar(1 + Math.sin(tNow * 3 + ro.phase) * 0.06);
       if (ro.rapidMark.visible) {
         ro.rapidMark.rotation.x = tNow * 1.6 + ro.phase;
         ro.rapidMark.rotation.y = tNow * 2.1;
-        ro.rapidMark.position.z = 0.5 + Math.sin(tNow * 2.5 + ro.phase) * 0.07;
+        ro.rapidMark.position.z = 0.32 + Math.sin(tNow * 2.5 + ro.phase) * 0.04;
       }
       if (ro.selRing.visible) {
         ro.selRing.scale.setScalar(1 + Math.sin(tNow * 3) * 0.06);
         ro.selRing.rotation.z = tNow * 0.8;
+      }
+      if (ro.rainLines.visible) {
+        const attr = ro.rainGeo.attributes.position;
+        ro.rainSeeds.forEach((sd, i) => {
+          const fall = ((sd.z - tNow * sd.sp) % 0.28 + 0.28) % 0.28 + 0.05;
+          attr.setXYZ(i * 2, sd.x, sd.y, fall);
+          attr.setXYZ(i * 2 + 1, sd.x + 0.015, sd.y + 0.008, fall - 0.06);
+        });
+        attr.needsUpdate = true;
+      }
+      if (ro.dustPoints.visible) {
+        const attr = ro.dustGeo.attributes.position;
+        ro.dustSeeds.forEach((sd, i) => {
+          attr.setXYZ(i,
+            sd.x + Math.sin(tNow * 0.45 + sd.ph) * 0.05,
+            sd.y + Math.cos(tNow * 0.32 + sd.ph) * 0.04,
+            sd.z + Math.sin(tNow * 0.6 + sd.ph) * 0.015);
+        });
+        attr.needsUpdate = true;
       }
     }
     // Route particles flowing along the bezier arcs.
@@ -1744,10 +2152,22 @@
         p.mesh.scale.setScalar(s);
       }
     }
+    // Satellite rings drift slowly (opposite directions), dust counter-rotates.
+    for (const orb of orbitSpinners) orb.spin.rotation.z += orb.speed * (dt / 1000);
+    cosmicDust.rotation.y += 0.006 * (dt / 1000);
+    cosmicDust.rotation.x += 0.002 * (dt / 1000);
+
     updateEffects(now);
 
+    flushPausedQueue(now);
     renderer.render(scene, camera);
     drawHUD(now);
+
+    // Heartbeat alarm while the public is near breaking (panic > 75%).
+    if (S && S.panic > 75 && flow === 'playing' && K.api.status() === 'playing' && now - lastAlarmAt > 1700) {
+      lastAlarmAt = now;
+      SFX.play('alarm');
+    }
 
     // Timed day advance (same cadence as the previous build).
     const interval = SPEED_MS[simSpeed] || 0;
