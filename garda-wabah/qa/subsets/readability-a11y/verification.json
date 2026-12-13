@@ -1,0 +1,2971 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-13T03:59:18.129Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "readability": {
+      "status": "PASS",
+      "summary": "141 text elements readable (canvas text not checked)",
+      "details": {
+        "small": [],
+        "lowContrast": [],
+        "offscreen": [],
+        "skippedOverImages": 0,
+        "occlusions": {
+          "opening": [],
+          "afterActions": []
+        }
+      }
+    },
+    "a11y": {
+      "status": "PASS",
+      "summary": "text and touch measurements passed on 6 screens · keyboard 1 passed, 0 pending · manual review pending",
+      "details": {
+        "rows": [
+          {
+            "view": "desktop",
+            "lang": "id",
+            "phase": "opening",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "findings": [],
+            "manualContrast": [
+              "Am. Utara",
+              "Aman",
+              "Atlantik",
+              "Aman",
+              "Kaukasus",
+              "Aman",
+              "Megapolis",
+              "Aman",
+              "Indus",
+              "Aman",
+              "Mekong",
+              "Aman",
+              "Amazonia",
+              "Aman",
+              "Savana",
+              "Aman",
+              "Selat",
+              "Aman",
+              "Nusantara",
+              "Waspada",
+              "Oseania",
+              "Aman",
+              "Garda Wabah",
+              "Komando Pengendalian Wabah Global",
+              "Pilih wilayah waspada di peta, ungkap kasus tersembunyi, dan cegah krisis global",
+              "Langkah 1/4: Pilih wilayah Nusantara Tropis (kuning) di peta untuk inspeksi.",
+              "Wabah awal Flu Mutan terdeteksi di Nusantara Tropis!",
+              "Koridor Mediterania",
+              "Hub Bandara/Pelabuhan · Aman"
+            ],
+            "textRuns": 70,
+            "controls": 28,
+            "canvas": true
+          },
+          {
+            "view": "desktop",
+            "lang": "id",
+            "phase": "after-action",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "findings": [],
+            "manualContrast": [
+              "Atlantik",
+              "Aman",
+              "Kaukasus",
+              "Aman",
+              "Megapolis",
+              "Aman",
+              "Mediterania",
+              "Aman",
+              "Indus",
+              "Aman",
+              "Mekong",
+              "Aman",
+              "Amazonia",
+              "Aman",
+              "Savana",
+              "Aman",
+              "Selat",
+              "Aman",
+              "Nusantara",
+              "Waspada",
+              "Oseania",
+              "Aman",
+              "Garda Wabah",
+              "Komando Pengendalian Wabah Global",
+              "Jalankan Posko Rapid Test pada wilayah terpilih atau pilih aksi penanganan sesua",
+              "Langkah 2/4: Jalankan Posko Rapid Test untuk menyingkap kasus tanpa gejala (???)",
+              "Wabah awal Flu Mutan terdeteksi di Nusantara Tropis!",
+              "Fokus: Metro Am. Utara",
+              "Metro Am. Utara",
+              "Hub Bandara/Pelabuhan · Aman"
+            ],
+            "textRuns": 71,
+            "controls": 28,
+            "canvas": true
+          },
+          {
+            "view": "fullHD",
+            "lang": "id",
+            "phase": "opening",
+            "viewport": {
+              "width": 1920,
+              "height": 1080,
+              "dpr": 1
+            },
+            "findings": [],
+            "manualContrast": [
+              "Am. Utara",
+              "Aman",
+              "Atlantik",
+              "Aman",
+              "Kaukasus",
+              "Aman",
+              "Megapolis",
+              "Aman",
+              "Indus",
+              "Aman",
+              "Mekong",
+              "Aman",
+              "Amazonia",
+              "Aman",
+              "Savana",
+              "Aman",
+              "Selat",
+              "Aman",
+              "Nusantara",
+              "Waspada",
+              "Oseania",
+              "Aman",
+              "Garda Wabah",
+              "Komando Pengendalian Wabah Global",
+              "Pilih wilayah waspada di peta, ungkap kasus tersembunyi, dan cegah krisis global",
+              "Langkah 1/4: Pilih wilayah Nusantara Tropis (kuning) di peta untuk inspeksi.",
+              "Wabah awal Flu Mutan terdeteksi di Nusantara Tropis!",
+              "Koridor Mediterania",
+              "Hub Bandara/Pelabuhan · Aman"
+            ],
+            "textRuns": 70,
+            "controls": 28,
+            "canvas": true
+          },
+          {
+            "view": "fullHD",
+            "lang": "id",
+            "phase": "after-action",
+            "viewport": {
+              "width": 1920,
+              "height": 1080,
+              "dpr": 1
+            },
+            "findings": [],
+            "manualContrast": [
+              "Atlantik",
+              "Aman",
+              "Kaukasus",
+              "Aman",
+              "Megapolis",
+              "Aman",
+              "Mediterania",
+              "Aman",
+              "Indus",
+              "Aman",
+              "Mekong",
+              "Aman",
+              "Amazonia",
+              "Aman",
+              "Savana",
+              "Aman",
+              "Selat",
+              "Aman",
+              "Nusantara",
+              "Waspada",
+              "Oseania",
+              "Aman",
+              "Garda Wabah",
+              "Komando Pengendalian Wabah Global",
+              "Jalankan Posko Rapid Test pada wilayah terpilih atau pilih aksi penanganan sesua",
+              "Langkah 2/4: Jalankan Posko Rapid Test untuk menyingkap kasus tanpa gejala (???)",
+              "Wabah awal Flu Mutan terdeteksi di Nusantara Tropis!",
+              "Fokus: Metro Am. Utara",
+              "Metro Am. Utara",
+              "Hub Bandara/Pelabuhan · Aman"
+            ],
+            "textRuns": 71,
+            "controls": 28,
+            "canvas": true
+          },
+          {
+            "view": "phone",
+            "lang": "id",
+            "phase": "opening",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "findings": [],
+            "manualContrast": [
+              "Am. Utara",
+              "Atlantik",
+              "Kaukasus",
+              "Megapolis",
+              "Indus",
+              "Mekong",
+              "Amazonia",
+              "Savana",
+              "Selat",
+              "Nusantara",
+              "Oseania",
+              "Garda Wabah",
+              "Pilih wilayah waspada di peta, ungkap kasus tersembunyi, dan cegah krisis global",
+              "Langkah 1/4: Pilih wilayah Nusantara Tropis (kuning) di peta untuk inspeksi."
+            ],
+            "textRuns": 45,
+            "controls": 27,
+            "canvas": true
+          },
+          {
+            "view": "phone",
+            "lang": "id",
+            "phase": "after-action",
+            "viewport": {
+              "width": 390,
+              "height": 844,
+              "dpr": 3
+            },
+            "findings": [],
+            "manualContrast": [
+              "Atlantik",
+              "Kaukasus",
+              "Megapolis",
+              "Mediterania",
+              "Indus",
+              "Mekong",
+              "Amazonia",
+              "Savana",
+              "Selat",
+              "Nusantara",
+              "Oseania",
+              "Garda Wabah",
+              "Jalankan Posko Rapid Test pada wilayah terpilih atau pilih aksi penanganan sesua",
+              "Langkah 2/4: Jalankan Posko Rapid Test untuk menyingkap kasus tanpa gejala (???)",
+              "Fokus: Metro Am. Utara"
+            ],
+            "textRuns": 46,
+            "controls": 27,
+            "canvas": true
+          }
+        ],
+        "findings": [],
+        "unavailable": [],
+        "keyboard": [
+          {
+            "view": "desktop",
+            "lang": "id",
+            "viewport": {
+              "width": 1280,
+              "height": 800,
+              "dpr": 1
+            },
+            "seed": 1,
+            "fast": false,
+            "status": "PASS",
+            "phase": "retry",
+            "summary": "Trusted keys changed play state, contained Pause focus, resumed and restarted from Pause; result-screen retry is pending",
+            "entry": {
+              "focus": null,
+              "state": {
+                "status": "playing",
+                "phase": "ready",
+                "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+              }
+            },
+            "events": [
+              {
+                "phase": "start",
+                "key": "Tab",
+                "trusted": true,
+                "from": null,
+                "to": {
+                  "target": 1,
+                  "id": "btn-start",
+                  "action": null,
+                  "ui": "start",
+                  "label": "Mulai Operasi",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "ready",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "ready",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "start",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 1,
+                  "id": "btn-start",
+                  "action": null,
+                  "ui": "start",
+                  "label": "Mulai Operasi",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 2,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Klik di sini\nNusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "ready",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "choice",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 2,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Klik di sini\nNusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 3,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "follow-up",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 3,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 4,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "follow-up",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 4,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 5,
+                  "id": null,
+                  "action": "pilih-kauk",
+                  "ui": null,
+                  "label": "Kaukasus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "follow-up",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 5,
+                  "id": null,
+                  "action": "pilih-kauk",
+                  "ui": null,
+                  "label": "Kaukasus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 6,
+                  "id": null,
+                  "action": "pilih-timu",
+                  "ui": null,
+                  "label": "Megapolis\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "follow-up",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 6,
+                  "id": null,
+                  "action": "pilih-timu",
+                  "ui": null,
+                  "label": "Megapolis\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 7,
+                  "id": null,
+                  "action": "pilih-medi",
+                  "ui": null,
+                  "label": "Mediterania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "follow-up",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 7,
+                  "id": null,
+                  "action": "pilih-medi",
+                  "ui": null,
+                  "label": "Mediterania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 8,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 8,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 9,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 9,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 10,
+                  "id": null,
+                  "action": "pilih-kauk",
+                  "ui": null,
+                  "label": "Kaukasus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 10,
+                  "id": null,
+                  "action": "pilih-kauk",
+                  "ui": null,
+                  "label": "Kaukasus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 11,
+                  "id": null,
+                  "action": "pilih-timu",
+                  "ui": null,
+                  "label": "Megapolis\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 11,
+                  "id": null,
+                  "action": "pilih-timu",
+                  "ui": null,
+                  "label": "Megapolis\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 12,
+                  "id": null,
+                  "action": "pilih-indu",
+                  "ui": null,
+                  "label": "Indus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 12,
+                  "id": null,
+                  "action": "pilih-indu",
+                  "ui": null,
+                  "label": "Indus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 13,
+                  "id": null,
+                  "action": "pilih-meko",
+                  "ui": null,
+                  "label": "Mekong\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 13,
+                  "id": null,
+                  "action": "pilih-meko",
+                  "ui": null,
+                  "label": "Mekong\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 14,
+                  "id": null,
+                  "action": "pilih-amaz",
+                  "ui": null,
+                  "label": "Amazonia\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 14,
+                  "id": null,
+                  "action": "pilih-amaz",
+                  "ui": null,
+                  "label": "Amazonia\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 15,
+                  "id": null,
+                  "action": "pilih-sava",
+                  "ui": null,
+                  "label": "Savana\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 15,
+                  "id": null,
+                  "action": "pilih-sava",
+                  "ui": null,
+                  "label": "Savana\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 16,
+                  "id": null,
+                  "action": "pilih-sela",
+                  "ui": null,
+                  "label": "Selat\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 16,
+                  "id": null,
+                  "action": "pilih-sela",
+                  "ui": null,
+                  "label": "Selat\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 17,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Nusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 17,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Nusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 18,
+                  "id": null,
+                  "action": "pilih-osea",
+                  "ui": null,
+                  "label": "Oseania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 18,
+                  "id": null,
+                  "action": "pilih-osea",
+                  "ui": null,
+                  "label": "Oseania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 19,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 19,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 20,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "1x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 20,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "1x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 21,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "2x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 21,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "2x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 22,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "3x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 22,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "3x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 23,
+                  "id": null,
+                  "action": "tunggu",
+                  "ui": null,
+                  "label": "Hari +1",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 23,
+                  "id": null,
+                  "action": "tunggu",
+                  "ui": null,
+                  "label": "Hari +1",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 24,
+                  "id": "btn-sound",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara efek",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 24,
+                  "id": "btn-sound",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara efek",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 25,
+                  "id": "btn-guide",
+                  "action": null,
+                  "ui": null,
+                  "label": "? Panduan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 25,
+                  "id": "btn-guide",
+                  "action": null,
+                  "ui": null,
+                  "label": "? Panduan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 28,
+                  "id": "btn-sound-menu",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara: Aktif",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 28,
+                  "id": "btn-sound-menu",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara: Aktif",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Shift+Tab",
+                "trusted": true,
+                "from": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Shift+Tab",
+                "trusted": true,
+                "from": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 28,
+                  "id": "btn-sound-menu",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara: Aktif",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "pause",
+                "key": "Shift+Tab",
+                "trusted": true,
+                "from": {
+                  "target": 28,
+                  "id": "btn-sound-menu",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara: Aktif",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "resume",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "result",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 30,
+                  "id": "btn-skip-tutorial",
+                  "action": null,
+                  "ui": null,
+                  "label": "Lewati Tutorial",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "result",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 30,
+                  "id": "btn-skip-tutorial",
+                  "action": null,
+                  "ui": null,
+                  "label": "Lewati Tutorial",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 31,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "Medis & Riset\n4",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "result",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 31,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "Medis & Riset\n4",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 32,
+                  "id": null,
+                  "action": "tab-lingkungan",
+                  "ui": null,
+                  "label": "Lingkungan & Pencegahan\n4",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 32,
+                  "id": null,
+                  "action": "tab-lingkungan",
+                  "ui": null,
+                  "label": "Lingkungan & Pencegahan\n4",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 33,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "8e6d527d6c8e73c11451e91e25a5172302442a38c3d224042183c557c298430c"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 33,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 34,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "8e6d527d6c8e73c11451e91e25a5172302442a38c3d224042183c557c298430c"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "58da8132a6bdbae1c1179db24e92adaea4e9593ff00a8524aa3527959e217479"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 34,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 35,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "58da8132a6bdbae1c1179db24e92adaea4e9593ff00a8524aa3527959e217479"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "bfafc93fdc777a31a8f982de39d765e8f2c040b7730da557b31a987790bf98f4"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 35,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 36,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "bfafc93fdc777a31a8f982de39d765e8f2c040b7730da557b31a987790bf98f4"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2725cd83e288798b8f4becee558980bac1091d96750e2deb970cc721d33ed8ed"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 36,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 37,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2725cd83e288798b8f4becee558980bac1091d96750e2deb970cc721d33ed8ed"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "9ed599fd734ceece02b85e3a7fb662fcf36abcc309ab81743cffb8afd48b55a2"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 37,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 38,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "9ed599fd734ceece02b85e3a7fb662fcf36abcc309ab81743cffb8afd48b55a2"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "d79bad9dce3da41b6f97e8f051578f5a70e0db623a48124913530cd66040956c"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 38,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 39,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "d79bad9dce3da41b6f97e8f051578f5a70e0db623a48124913530cd66040956c"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "878478002ebcc03541c3fb0ff3f45593feaebe042a93f6dbe61ec8612cc42e8f"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 39,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 40,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "878478002ebcc03541c3fb0ff3f45593feaebe042a93f6dbe61ec8612cc42e8f"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "a52000951eb41c85332e18eadeb98bf66f27d56869dac05ba8fae075ef11a5a7"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 40,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 41,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "a52000951eb41c85332e18eadeb98bf66f27d56869dac05ba8fae075ef11a5a7"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1528c72bcaccea7d6e7bf8042e214e0e58e0a99db7d46bb56f7ac520f3c935aa"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "result",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 41,
+                  "id": null,
+                  "action": "pilih-amut",
+                  "ui": null,
+                  "label": "Am. Utara\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 42,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1528c72bcaccea7d6e7bf8042e214e0e58e0a99db7d46bb56f7ac520f3c935aa"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 42,
+                  "id": null,
+                  "action": "pilih-atla",
+                  "ui": null,
+                  "label": "Atlantik\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 43,
+                  "id": null,
+                  "action": "pilih-kauk",
+                  "ui": null,
+                  "label": "Kaukasus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 43,
+                  "id": null,
+                  "action": "pilih-kauk",
+                  "ui": null,
+                  "label": "Kaukasus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 44,
+                  "id": null,
+                  "action": "pilih-timu",
+                  "ui": null,
+                  "label": "Megapolis\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 44,
+                  "id": null,
+                  "action": "pilih-timu",
+                  "ui": null,
+                  "label": "Megapolis\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 45,
+                  "id": null,
+                  "action": "pilih-medi",
+                  "ui": null,
+                  "label": "Mediterania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 45,
+                  "id": null,
+                  "action": "pilih-medi",
+                  "ui": null,
+                  "label": "Mediterania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 46,
+                  "id": null,
+                  "action": "pilih-indu",
+                  "ui": null,
+                  "label": "Indus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 46,
+                  "id": null,
+                  "action": "pilih-indu",
+                  "ui": null,
+                  "label": "Indus\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 47,
+                  "id": null,
+                  "action": "pilih-meko",
+                  "ui": null,
+                  "label": "Mekong\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 47,
+                  "id": null,
+                  "action": "pilih-meko",
+                  "ui": null,
+                  "label": "Mekong\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 48,
+                  "id": null,
+                  "action": "pilih-amaz",
+                  "ui": null,
+                  "label": "Amazonia\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 48,
+                  "id": null,
+                  "action": "pilih-amaz",
+                  "ui": null,
+                  "label": "Amazonia\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 49,
+                  "id": null,
+                  "action": "pilih-sava",
+                  "ui": null,
+                  "label": "Savana\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 49,
+                  "id": null,
+                  "action": "pilih-sava",
+                  "ui": null,
+                  "label": "Savana\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 50,
+                  "id": null,
+                  "action": "pilih-sela",
+                  "ui": null,
+                  "label": "Selat\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 50,
+                  "id": null,
+                  "action": "pilih-sela",
+                  "ui": null,
+                  "label": "Selat\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 51,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Nusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 51,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Nusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 52,
+                  "id": null,
+                  "action": "pilih-osea",
+                  "ui": null,
+                  "label": "Oseania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 52,
+                  "id": null,
+                  "action": "pilih-osea",
+                  "ui": null,
+                  "label": "Oseania\nAman",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 19,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 19,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 20,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "1x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 20,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "1x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 21,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "2x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 21,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "2x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 22,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "3x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 22,
+                  "id": null,
+                  "action": null,
+                  "ui": null,
+                  "label": "3x",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 53,
+                  "id": null,
+                  "action": "tunggu",
+                  "ui": null,
+                  "label": "Hari +1",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 53,
+                  "id": null,
+                  "action": "tunggu",
+                  "ui": null,
+                  "label": "Hari +1",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 24,
+                  "id": "btn-sound",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara efek",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 24,
+                  "id": "btn-sound",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara efek",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 25,
+                  "id": "btn-guide",
+                  "action": null,
+                  "ui": null,
+                  "label": "? Panduan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 25,
+                  "id": "btn-guide",
+                  "action": null,
+                  "ui": null,
+                  "label": "? Panduan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 28,
+                  "id": "btn-sound-menu",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara: Aktif",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Tab",
+                "trusted": true,
+                "from": {
+                  "target": 28,
+                  "id": "btn-sound-menu",
+                  "action": null,
+                  "ui": null,
+                  "label": "Suara: Aktif",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "stateChanged": false
+              },
+              {
+                "phase": "retry",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "to": {
+                  "target": 1,
+                  "id": "btn-start",
+                  "action": null,
+                  "ui": "start",
+                  "label": "Mulai Operasi",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "ready",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "stateChanged": true
+              },
+              {
+                "phase": "retry",
+                "key": "Enter",
+                "trusted": true,
+                "from": {
+                  "target": 1,
+                  "id": "btn-start",
+                  "action": null,
+                  "ui": "start",
+                  "label": "Mulai Operasi",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "to": {
+                  "target": 54,
+                  "id": null,
+                  "action": "pilih-nusantara",
+                  "ui": null,
+                  "label": "Klik di sini\nNusantara\nWaspada",
+                  "visible": true,
+                  "legalChoice": true,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "ready",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "stateChanged": false
+              }
+            ],
+            "steps": {
+              "start": {
+                "before": {
+                  "status": "playing",
+                  "phase": "ready",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                }
+              },
+              "choice": {
+                "action": "pilih-nusantara",
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                }
+              },
+              "followUp": {
+                "action": "pilih-medi",
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "2167f76ee80580ba02d5f6a82f7033fc08ba703864daa6361a8f721751ecc931"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                }
+              },
+              "pause": {
+                "opener": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "modalFocus": {
+                  "target": 27,
+                  "id": "btn-resume",
+                  "action": null,
+                  "ui": "resume",
+                  "label": "Lanjutkan",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "returnedTo": {
+                  "target": 26,
+                  "id": "pause",
+                  "action": null,
+                  "ui": "pause",
+                  "label": "Menu Jeda",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": false
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "paused": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                },
+                "resumed": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "1530c13faceba8ac8b60d08bf4f1fe10ad00dd95cf4fe3e69cdb6ddeae30cb46"
+                }
+              },
+              "retry": {
+                "route": "pause-menu",
+                "control": {
+                  "target": 29,
+                  "id": "btn-reset",
+                  "action": null,
+                  "ui": "reset",
+                  "label": "Mulai Ulang",
+                  "visible": true,
+                  "legalChoice": false,
+                  "inPause": true
+                },
+                "before": {
+                  "status": "playing",
+                  "phase": "paused",
+                  "stateHash": "506981377c74605eef5c150a2453e674ce38b098f6b6e074cac09b980a7f0608"
+                },
+                "after": {
+                  "status": "playing",
+                  "phase": "playing",
+                  "stateHash": "fabac84164188fbe11592bc30eef1845d1690d9b5b67a39390cf0555a9fa041d"
+                }
+              }
+            },
+            "canvas": true
+          }
+        ],
+        "manual": {
+          "status": "PENDING",
+          "checks": [
+            {
+              "status": "PENDING",
+              "id": "assistive-technology",
+              "instruction": "Play with actual assistive technology and check names, order, state and announcements."
+            },
+            {
+              "status": "PENDING",
+              "id": "200-percent-enlargement",
+              "instruction": "Replay at 200% browser zoom and with enlarged text. Check routes, controls and results."
+            },
+            {
+              "status": "PENDING",
+              "id": "composited-contrast",
+              "instruction": "Measure essential text, controls and focus against their rendered backgrounds, including artwork and effects."
+            },
+            {
+              "status": "PENDING",
+              "id": "captions",
+              "instruction": "Play with sound off and check equivalents for consequential sounds and dialogue."
+            },
+            {
+              "status": "PENDING",
+              "id": "canvas-equivalents",
+              "instruction": "Check equivalent names, actions, cues and feedback for player-facing Canvas content."
+            },
+            {
+              "status": "PENDING",
+              "id": "result-keyboard-retry",
+              "instruction": "Reach the result by keyboard and verify Replay returns useful focus to the next run."
+            }
+          ]
+        },
+        "skipped": []
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:8fccea90165688862255dc12d539e4c9fe92135a935da9b3a70aae36fcaa2af5",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:8fccea90165688862255dc12d539e4c9fe92135a935da9b3a70aae36fcaa2af5"
+  },
+  "reportFile": "qa/subsets/readability-a11y/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

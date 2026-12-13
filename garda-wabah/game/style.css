@@ -358,7 +358,7 @@ button:focus-visible {
   bottom: 145px;
   left: 14px;
   max-width: min(440px, 92vw);
-  background: rgba(9, 17, 28, 0.5);
+  background: #0A141F;
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 10px 14px;
@@ -414,7 +414,12 @@ button:focus-visible {
 .pause-modal h2 { margin: 0 0 8px; color: var(--accent); }
 
 .tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.tab-meta { font-size: var(--fs-small); color: var(--ink); font-weight: 500; }
+.tab-meta {
+  font-size: var(--fs-small);
+  color: #A9BED3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Only the playing state exposes interactive targets; the overlays replace them. */
 html[data-ga-state="ready"] #hud,
@@ -495,6 +500,60 @@ html[data-ga-state="ended"] #hotspots {
   margin-top: 12px;
 }
 
+.end-analysis {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(16, 32, 51, 0.44);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.end-analysis h3 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: var(--fs-base);
+  color: #FCA5A5;
+}
+
+.analysis-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.analysis-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(37, 64, 94, 0.5);
+}
+
+.analysis-row:last-child { border-bottom: 0; }
+.analysis-row b { font-variant-numeric: tabular-nums; }
+.analysis-row[data-tone="bad"] b { color: #FCA5A5; }
+.analysis-row[data-tone="warn"] b { color: #FDE047; }
+.analysis-row[data-tone="ok"] b { color: #86EFAC; }
+.analysis-ic { display: inline-flex; color: var(--muted); }
+.analysis-row[data-tone="bad"] .analysis-ic { color: #FCA5A5; }
+.analysis-row[data-tone="warn"] .analysis-ic { color: #FDE047; }
+
+.analysis-note,
+.analysis-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #CBD5E1;
+}
+
+.analysis-note .ic,
+.analysis-tip .ic { margin-top: 3px; }
+
 .ga-toast {
   /* Alerts and eradications already appear in the status strip; a floating stamp sat on top of
      map labels and made them unreadable, so the strip is the only announcement surface. */
@@ -527,10 +586,13 @@ html[data-ga-state="ended"] #hotspots {
   .top-controls { flex: 1 1 auto; flex-wrap: wrap; gap: 8px; }
   .spd-btn, .ctrl-btn { min-height: 44px; padding: 2px 6px; font-size: 16px; }
   .spd-btn { min-width: 44px; }
-  #pause { font-size: 0; }
-  #pause::before { content: '\2630'; font-size: 16px; }
+  /* The pause dialog has its own control now that the speed row already offers Jeda. */
+  #pause { display: none; }
   #status-strip { inset-inline: 8px; gap: 4px; }
   .tutorial-bar, .alert-banner, .confirm-pill { font-size: 16px; padding: 3px 8px; max-width: 100%; }
+  .tutorial-bar { display: flex; align-items: center; gap: 8px; width: 100%; }
+  #tutorial-text { flex: 1 1 auto; min-width: 0; }
+  .skip-btn { flex: 0 0 auto; white-space: nowrap; }
   /* One strip row on phones: the tutorial speaks first, then alerts take over. */
   #tutorial-bar:not([hidden]) ~ #alert-banner { display: none; }
   .alert-banner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -556,10 +618,11 @@ html[data-ga-state="ended"] #hotspots {
   }
   .hotspot .node-label .prompt-pill::before { content: none; }
   .tab-btn, .act-btn { padding: 3px 8px; min-width: 44px; font-size: 16px; }
-  /* Four short tabs plus their count hold one row on a phone. */
+  /* Four short tabs plus their icon hold one row on a phone, so the count badge retires. */
   .tab-row { flex-wrap: nowrap; gap: 10px; }
   .tab-btn { flex: 1 1 0; min-width: 0; padding: 3px 4px; gap: 4px; }
-  .tab-meta { font-size: 16px; }
+  .tab-meta { display: none; }
+  .tab-ic { font-size: 17px; }
   .act-btn { flex: 1 1 45%; min-width: 150px; }
   .action-row { gap: 10px; }
   .hotspot .node-label { font-size: 16px; padding: 1px 4px; transform: translateY(14px); }
@@ -577,6 +640,11 @@ html[data-ga-state="ended"] #hotspots {
   .meter-chip { flex: 0 0 auto; padding: 2px 4px; gap: 3px; }
   .top-controls { flex-wrap: nowrap; gap: 8px; }
   [data-speed="pause"] { display: none; }
+  /* This size keeps the pause dialog (Jeda is retired here) and drops the extra
+     sound chip; its toggle lives in that dialog instead. */
+  #pause { display: inline-flex; font-size: 0; }
+  #pause::before { content: '\2630'; font-size: 16px; }
+  #btn-sound { display: none; }
   #btn-guide { font-size: 0; padding: 2px 6px; }
   #btn-guide::before { content: '?'; font-size: 17px; }
   .console-top { padding: 0; gap: 0; min-height: 0; }
@@ -586,7 +654,9 @@ html[data-ga-state="ended"] #hotspots {
   .tab-btn { flex: 1 1 0; min-width: 0; padding: 2px 2px; gap: 2px; }
   .tab-meta { display: none; }
   .action-row { gap: 10px; }
-  .act-btn { flex: 1 1 calc(50% - 2px); min-width: 0; padding: 2px 6px; }
+  .act-btn { flex: 1 1 calc(50% - 5px); min-width: 0; padding: 2px 4px; }
+  .act-head { gap: 4px; }
+  .act-icon { font-size: 18px; }
   .act-btn .act-meta { display: none; }
   #status-strip { inset-inline: 6px; }
   .tutorial-bar { padding: 2px 6px; }
@@ -626,6 +696,10 @@ html[data-ga-state="ended"] #hotspots {
   #region-summary { display: none; }
   .tab-row, .action-row { flex-wrap: nowrap; gap: 8px; }
   .tab-btn, .act-btn { padding: 4px 8px; font-size: 16px; white-space: nowrap; flex: 0 1 auto; min-width: 0; }
+  /* Equal card widths keep every consequence preview on one line in a 390px band. */
+  .act-btn { flex: 1 1 0; padding: 4px 4px; }
+  .act-icon { font-size: 17px; }
+  .act-head { gap: 5px; }
   .act-btn .act-meta { white-space: nowrap; }
   .hotspot .node-label { font-size: 16px; padding: 1px 4px; transform: translateY(6px); }
   .hotspot .node-status { display: none; }
@@ -636,6 +710,468 @@ html[data-ga-state="ended"] #hotspots {
   .hotspot .node-label .prompt-pill::before { content: none; }
 }
 
+/* ---- Iconography -------------------------------------------------------
+   Glyphs inherit the text size and colour of their control, so a disabled or
+   danger state recolours the icon with no extra rules. */
+.ic {
+  width: 1.05em;
+  height: 1.05em;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.brand-line { display: flex; align-items: center; gap: 8px; }
+.brand-mark { color: var(--accent); display: inline-flex; font-size: 27px; }
+.brand-mark .ic { width: 1em; height: 1em; }
+
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; font-size: var(--fs-base); }
+.icon-btn[data-ga-sound="off"] { color: var(--muted); border-color: #2A3F57; }
+
+.meter-ic { display: inline-flex; color: var(--accent); }
+#clock .meter-ic { color: var(--muted); }
+.meter-chip[data-ga-level="danger"] .meter-ic { color: #FCA5A5; }
+
+.li-ic {
+  display: inline-flex;
+  color: var(--accent);
+  margin-inline-end: 6px;
+  vertical-align: -2px;
+}
+
+.btn-ic { display: inline-flex; margin-inline-end: 6px; vertical-align: -2px; }
+.wait-btn { display: inline-flex; align-items: center; }
+
+.tab-ic { display: inline-flex; color: var(--accent); }
+.tab-btn.active .tab-ic { color: #ECFEFF; }
+
+.act-head { display: flex; align-items: center; gap: 8px; }
+.act-icon { display: inline-flex; color: var(--accent); font-size: 22px; }
+.act-btn:disabled .act-icon { color: var(--muted); }
+
+.tt-ic { display: inline-flex; margin-inline-end: 6px; vertical-align: -3px; }
+
+/* Region summary reads as a row of labelled chips instead of one long line.
+   Portrait phones and sideways HUDs retire the text line, so the chips live
+   with the desktop summary only. */
+@media (min-width: 721px) and (min-height: 501px) {
+  #region-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 6px 12px;
+  }
+
+  #region-summary-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+  }
+
+  /* One tidy console: summary line, then a full-width tab bar, then the actions. */
+  #region-summary { flex: 1 1 100%; }
+  .sum-name { flex: 1 1 100%; }
+  .tab-row { flex: 1 1 100%; }
+  .tab-btn { flex: 0 0 auto; justify-content: flex-start; white-space: nowrap; }
+  .tab-meta { margin-inline-start: 4px; white-space: nowrap; }
+  .act-btn { flex: 1 1 0; }
+}
+
+.sum-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.sum-name em { font-style: normal; font-weight: 500; color: var(--muted); }
+
+.sum-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 9px 1px 7px;
+  border-radius: 999px;
+  background: #0B1522;
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.sum-ic { display: inline-flex; color: var(--muted); }
+.sum-ic.aman { color: var(--safe); }
+.sum-ic.waspada { color: var(--warn); }
+.sum-ic.mewabah { color: var(--outbreak); }
+.sum-ic.kritis { color: var(--danger); }
+
+/* The start screen sits on a drawn radar plate so the title card is never bare. */
+.scene-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scene-art svg { display: block; width: 100%; height: 100%; }
+.ready-card { position: relative; }
+
+.ready-rules .li-ic { margin-top: 0; }
+.stat-box strong { display: block; }
+
+.band.bottom { box-shadow: 0 -1px 0 rgba(34, 211, 238, 0.22), 0 -16px 34px rgba(3, 7, 12, 0.6); }
+
+@media (max-width: 720px) {
+  .brand-mark { font-size: 22px; }
+  .sum-chip { padding: 1px 7px; }
+  .act-icon { font-size: 20px; }
+  .act-head { gap: 6px; }
+  .icon-btn { padding: 0 6px; }
+}
+
+@media (max-height: 500px) and (min-width: 640px) {
+  .act-icon { font-size: 18px; }
+  .act-head { gap: 6px; }
+}
+
+/* ---- Motion ------------------------------------------------------------
+   Every animation here is short, eased and decorative: it never delays a tap
+   or hides information. The reduced-motion block at the end turns it all off. */
+
+.spd-btn, .ctrl-btn, .tab-btn, .act-btn, .skip-btn {
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, box-shadow 200ms ease, transform 140ms ease;
+}
+
+.act-btn:not(:disabled):hover,
+.tab-btn:not(.active):hover,
+.spd-btn:not(.active):hover {
+  background: #163251;
+  border-color: #2F5478;
+  box-shadow: 0 6px 16px rgba(3, 10, 18, 0.45);
+}
+
+.act-btn:not(:disabled):active,
+.tab-btn:active,
+.spd-btn:active,
+.ctrl-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.tab-btn, .spd-btn { transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease; }
+
+/* The selected card lifts a little, so the console answers the pointer. */
+@media (hover: hover) {
+  .act-btn:not(:disabled):hover { transform: translateY(-2px); }
+  .act-btn:not(:disabled):active { transform: translateY(0) scale(0.99); }
+}
+
+/* New action cards and the region summary rise into place on a tab change. */
+.action-row.enter .act-btn {
+  animation: card-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#region-summary-text.enter {
+  animation: summary-fade 260ms ease-out both;
+}
+
+/* Grow an outline on a meter that is close to failing; it breathes, it does not blink. */
+.meter-chip[data-ga-level="danger"] {
+  animation: danger-breathe 2400ms ease-in-out infinite;
+}
+
+.warn-tag { animation: warn-fade 1800ms ease-in-out infinite; }
+
+/* A first-move cue glows softly instead of moving, so it cannot shift a target. */
+.prompt-pill { animation: cue-glow 2400ms ease-in-out infinite; }
+
+/* An alert slides in from its edge once, then holds still. */
+.alert-banner { animation: banner-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tutorial-bar { animation: banner-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Panels: the start card, the pause dialog, the guide and the result card. */
+.ready-card, .end-card, .guide-modal, .pause-modal {
+  animation: card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.end-stats .stat-box { animation: card-rise 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.end-stats .stat-box:nth-child(2) { animation-delay: 70ms; }
+.end-stats .stat-box:nth-child(3) { animation-delay: 140ms; }
+.end-stats .stat-box:nth-child(4) { animation-delay: 210ms; }
+
+/* The result chart draws itself so the two curves can be compared as they appear. */
+#end-chart .chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 1000ms cubic-bezier(0.4, 0, 0.2, 1) 120ms forwards;
+}
+
+#end-chart .chart-line--immune { animation-delay: 320ms; }
+
+/* The start screen radar plate turns slowly and its glow breathes. */
+.scene-art circle[stroke-dasharray] {
+  transform-box: view-box;
+  transform-origin: 380px 210px;
+  animation: radar-turn 34s linear infinite;
+}
+
+.scene-art svg > circle:first-of-type { animation: glow-breathe 7s ease-in-out infinite; }
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes summary-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes danger-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28); }
+}
+
+@keyframes warn-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes cue-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.30); }
+}
+
+@keyframes chart-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes radar-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* ---- Clean-screen pass -------------------------------------------------
+   One slim top row (day, cash, panic, guide), a minimal bottom dock, and a
+   big uncluttered map. Region detail and outbreak education live in floating
+   cards that open on demand instead of always occupying screen space. */
+.band.top {
+  flex-wrap: nowrap;
+  padding: 6px 12px;
+  min-height: 56px;
+  gap: 10px;
+}
+
+.brand-box .sub,
+.brand-box .goal-line,
+#meter-alive { display: none !important; }
+
+.brand-box h1 { font-size: 20px; white-space: nowrap; }
+.brand-mark { font-size: 24px; }
+
+.meters-row { flex-wrap: nowrap; gap: 8px; }
+.meter-chip { padding: 8px 14px; font-size: var(--fs-base); }
+.meter-chip .meter-ic .ic { width: 1.35em; height: 1.35em; }
+.meter-chip strong { font-size: 1.15em; }
+
+.top-controls { flex-wrap: nowrap; gap: 6px; }
+.speed-group { gap: 4px; }
+.spd-btn { padding: 4px 8px; }
+#btn-guide { background: #155E75; border-color: var(--accent); white-space: nowrap; }
+#pause { font-size: 0; padding: 4px 6px; }
+#pause::before { content: '\2630'; font-size: 18px; }
+
+.band.bottom { padding: 6px 10px 8px; gap: 6px; }
+.tab-meta { display: none; }
+.tt-func { color: #A5F3FC; }
+
+.region-card {
+  position: fixed;
+  left: 14px;
+  bottom: 126px;
+  z-index: 26;
+  width: min(360px, calc(100vw - 28px));
+  max-height: 52dvh;
+  overflow: auto;
+  background: #0B1622;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 8px 12px 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+.region-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.region-close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0F2033;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-base);
+  cursor: pointer;
+}
+
+.region-card .edu-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.region-card .edu-btn[hidden] { display: none; }
+
+.edu-card {
+  position: fixed;
+  right: 14px;
+  top: 124px;
+  z-index: 60;
+  width: min(372px, calc(100vw - 28px));
+  max-height: calc(100dvh - 270px);
+  overflow: auto;
+  background: #0B1622;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 14px 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.edu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.edu-head strong { color: var(--accent); display: flex; align-items: center; }
+.edu-real { color: var(--muted); margin: 2px 0 4px; font-style: italic; }
+.edu-step { margin-top: 10px; }
+.edu-step p { margin: 4px 0 0; }
+.edu-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.edu-badge.sebab { background: #3A2410; color: #FDBA74; border: 1px solid #9A3412; }
+.edu-badge.penularan { background: #33300A; color: #FDE68A; border: 1px solid #A16207; }
+.edu-badge.atasi { background: #0C2E1E; color: #86EFAC; border: 1px solid #15803D; }
+
+.action-feedback {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 100%;
+  margin-inline-start: auto;
+  max-width: min(680px, 95vw);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: var(--fs-small);
+  background: #0B1622;
+  border: 1px solid var(--accent);
+  color: var(--ink);
+}
+
+.action-feedback[data-tone="good"] { border-color: var(--safe); background: #0A1F16; }
+.action-feedback[data-tone="bad"] { border-color: var(--danger); background: #241016; }
+.action-feedback[data-tone="bad"] .li-ic { color: #FCA5A5; }
+.action-feedback[data-tone="good"] .li-ic { color: #86EFAC; }
+
+.guide-modal {
+  background: #0B1622;
+  height: fit-content;
+  max-height: 88dvh;
+  z-index: 70;
+}
+.guide-modal::backdrop { background: rgba(3, 7, 12, 0.66); }
+.guide-pathogen-title { margin: 6px 0 0; color: var(--accent); }
+.guide-pathogens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.guide-card {
+  background: #0B1622;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.guide-card h4 { margin: 0 0 4px; color: var(--accent); display: flex; align-items: center; font-size: var(--fs-base); }
+.guide-card p { margin: 4px 0; font-size: var(--fs-small); }
+.guide-card .guide-real { color: var(--muted); font-style: italic; }
+.guide-card .guide-weak { color: #86EFAC; font-weight: 700; }
+
+@keyframes panel-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.region-card:not([hidden]),
+.edu-card.enter,
+.action-feedback.enter,
+.end-card,
+.guide-modal { animation: panel-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (max-width: 1023px) {
+  .brand-box h1 { display: none; }
+  .brand-mark { font-size: 26px; }
+}
+
+@media (max-width: 1150px) {
+  .meter-chip [data-ga-meter-label] { display: none; }
+  [data-speed="pause"] { display: none; }
+  .wait-btn { white-space: nowrap; }
+  .top-controls .ctrl-btn { padding: 6px 8px; }
+  .meter-chip { padding: 8px 10px; }
+}
+
+@media (max-width: 720px) {
+  .region-card { bottom: 196px; max-height: 44dvh; }
+  .edu-card { top: 118px; max-height: calc(100dvh - 330px); }
+  .guide-pathogens { grid-template-columns: 1fr; }
+}
+
+@media (max-height: 500px) and (min-width: 640px) {
+  .region-card { bottom: 108px; max-height: 58dvh; }
+  .edu-card { top: 104px; max-height: calc(100dvh - 220px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .region-card:not([hidden]),
+  .edu-card.enter,
+  .action-feedback.enter { animation: none; }
   .ga-toast.go { animation: none; }
+  .spd-btn, .ctrl-btn, .tab-btn, .act-btn, .skip-btn { transition: none; }
+  .action-row.enter .act-btn,
+  #region-summary-text.enter,
+  .meter-chip[data-ga-level="danger"],
+  .warn-tag,
+  .prompt-pill,
+  .alert-banner,
+  .tutorial-bar,
+  .ready-card,
+  .end-card,
+  .guide-modal,
+  .pause-modal,
+  .end-stats .stat-box,
+  .scene-art circle[stroke-dasharray],
+  .scene-art svg > circle:first-of-type {
+    animation: none;
+  }
+  #end-chart .chart-line { animation: none; stroke-dashoffset: 0; }
+  .act-btn:not(:disabled):hover { transform: none; }
 }

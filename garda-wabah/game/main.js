@@ -30,8 +30,11 @@
   const tutText = document.getElementById('tutorial-text');
   const confirmPill = document.getElementById('confirm-pill');
   const alertBanner = document.getElementById('alert-banner');
-  const regionSummary = document.getElementById('region-summary');
+  const actionFeedback = document.getElementById('action-feedback');
+  const regionSummary = document.getElementById('region-card');
   const regionSummaryText = document.getElementById('region-summary-text');
+  const btnEduRegion = document.getElementById('btn-edu-region');
+  const eduCard = document.getElementById('edu-card');
   const tabRow = document.getElementById('tab-row');
   const actionRow = document.getElementById('action-row');
   const tooltipCard = document.getElementById('tooltip-card');
@@ -42,6 +45,7 @@
   const endStats = document.getElementById('end-stats');
   const endChart = document.getElementById('end-chart');
   const endEradicated = document.getElementById('end-eradicated');
+  const endAnalysis = document.getElementById('end-analysis');
   const btnContinueEndless = document.getElementById('btn-continue-endless');
   const ceremony = document.getElementById('ceremony');
   const readyScreen = document.getElementById('ready-screen');
@@ -50,6 +54,217 @@
   const btnResume = document.getElementById('btn-resume');
   const btnReset = document.getElementById('btn-reset');
   const SEED = Number(params.get('seed')) || 1;
+  const SVGI = (name, cls) => window.GAICONS.svg(name, cls);
+  const SFX = window.GASFX;
+
+  const ACTION_ICONS = {
+    'aksi-rapid-test': 'actRapid',
+    'aksi-icu': 'actIcu',
+    'aksi-antivirus': 'actAntivirus',
+    'aksi-vaksin': 'actVaksin',
+    'aksi-masker': 'actMasker',
+    'aksi-air': 'actAir',
+    'aksi-fogging': 'actFogging',
+    'aksi-dekontaminasi': 'actDekon',
+    'aksi-lockdown': 'actLockdown',
+    'aksi-tutup-rute': 'actRute',
+    'aksi-screening': 'actScreening',
+    'aksi-edukasi': 'actEdukasi',
+    'aksi-stimulus': 'actStimulus',
+    'aksi-tim-cepat': 'actTim',
+  };
+  // Narrow consoles carry a short operating name; the full name and its
+  // consequence card stay one tap away in the tooltip.
+  const ACTION_SHORT = {
+    'aksi-rapid-test': 'Rapid Test',
+    'aksi-icu': 'ICU',
+    'aksi-antivirus': 'Antivirus',
+    'aksi-vaksin': 'Vaksin',
+    'aksi-masker': 'Masker/APD',
+    'aksi-air': 'Air Bersih',
+    'aksi-fogging': 'Fogging',
+    'aksi-dekontaminasi': 'Dekon.',
+    'aksi-lockdown': 'Lockdown',
+    'aksi-tutup-rute': 'Tutup Rute',
+    'aksi-screening': 'Screening',
+    'aksi-edukasi': 'Edukasi',
+    'aksi-stimulus': 'Stimulus',
+    'aksi-tim-cepat': 'Tim Cepat',
+  };
+  const TAB_ICONS = { medis: 'tabMedis', lingkungan: 'tabLingkungan', transportasi: 'tabTransportasi', sosial: 'tabSosial' };
+  const PATHOGEN_ICONS = {
+    'flu-mutan': 'virus',
+    'kolera-hiper': 'droplet',
+    'demam-vektor': 'bug',
+    'spora-klandestin': 'spore',
+    'virus-zoonosis': 'paw',
+    'patogen-hibrida': 'hybrid',
+  };
+  // Real-world anchors for the six fictional pathogens: why each one appears,
+  // how it physically travels, and why the matching intervention breaks its chain.
+  const PATHOGEN_EDU = {
+    'flu-mutan': {
+      real: 'Seperti influenza musiman yang bermutasi (mis. flu burung H5N1)',
+      cause: 'Mutasi virus influenza musiman — protein permukaannya berubah sehingga antibodi lama kurang mengenalinya.',
+      spread: 'Droplet udara saat batuk/berbicara lalu terbawa pesawat. Hub bandara paling rentan.',
+      cure: 'Masker menyaring droplet di sumbernya; screening perbatasan menyaring pembawa di pintu masuk.',
+    },
+    'kolera-hiper': {
+      real: 'Seperti kolera (Vibrio cholerae) dari air tercemar',
+      cause: 'Pencemaran sanitasi: tinja penderita mencemari sumur, sungai, dan air minum.',
+      spread: 'Lewat air dan jalur laut — bukan lewat udara. Pelabuhan dan kawasan sanitasi buruk paling rentan.',
+      cure: 'Sterilisasi air membunuh bakteri di sumbernya. Masker tidak mempan karena bakteri tidak terbang di udara.',
+    },
+    'demam-vektor': {
+      real: 'Seperti demam berdarah & malaria yang dibawa nyamuk',
+      cause: 'Genangan air di musim hujan menjadi sarang nyamuk Aedes/Anopheles pembawa virus & parasit.',
+      spread: 'Digigit nyamuk yang berpindah antar rumah. Wilayah tropis lembab paling rentan.',
+      cure: 'Fogging membunuh nyamuk dewasa pembawa. Masker tidak mempan karena penularnya hewan, bukan droplet.',
+    },
+    'spora-klandestin': {
+      real: 'Seperti antraks — spora bakteri tanah yang sangat awet',
+      cause: 'Spora bertahan bertahun-tahun di tanah dan residu lingkungan, lalu terhirup/terkontak saat area terganggu.',
+      spread: 'Kontak debu dan residu lingkungan. Tanpa dekontaminasi, infeksi bangkit lagi dari tanah.',
+      cure: 'Dekontaminasi total menghancurkan spora di tanah — membunuh kuman di tubuh saja tidak cukup.',
+    },
+    'virus-zoonosis': {
+      real: 'Seperti Ebola / flu burung dari satwa liar ke manusia',
+      cause: 'Kontak manusia dengan satwa liar di hutan, peternakan, dan pasar hewan — virus melompat spesies (spillover).',
+      spread: 'Cairan tubuh hewan lalu antar-manusia. Fatalitas tinggi; wilayah desa/hutan paling rentan.',
+      cure: 'ICU & antivirus menyelamatkan kasus kritis dan menekan kematian; isolasi memutus kontak penularan.',
+    },
+    'patogen-hibrida': {
+      real: 'Fiktif: gabungan sifat beberapa patogen sekaligus',
+      cause: 'Mutasi fase lanjut menggabungkan jalur udara + air/vektor dalam satu patogen.',
+      spread: 'Jalur ganda antarwilayah; beradaptasi bila aksi yang sama diulang terus-menerus.',
+      cure: 'Rotasi vaksin, antivirus, dan dekontaminasi lintas tab mencegahnya beradaptasi terhadap satu cara.',
+    },
+  };
+  const ACTION_FUNC = {
+    'aksi-rapid-test': 'Mengungkap kasus tanpa gejala yang tersembunyi',
+    'aksi-icu': 'Menambah ranjang untuk kasus kritis',
+    'aksi-antivirus': 'Terapi obat antivirus pada penderita',
+    'aksi-vaksin': 'Membangun imunitas wilayah terhadap wabah',
+    'aksi-masker': 'Distribusi masker/APD untuk warga',
+    'aksi-air': 'Sterilisasi air bersih & sanitasi',
+    'aksi-fogging': 'Fogging untuk membasmi nyamuk vektor',
+    'aksi-dekontaminasi': 'Sterilisasi total area tercemar',
+    'aksi-screening': 'Saringan kesehatan di bandara/pelabuhan',
+    'aksi-tutup-rute': 'Menutup satu jalur transportasi terinfeksi',
+    'aksi-lockdown': 'Mengunci mobilitas seluruh wilayah',
+    'aksi-edukasi': 'Kampanye edukasi & lawan hoaks',
+    'aksi-stimulus': 'Bantuan ekonomi warga & kas',
+    'aksi-tim-cepat': 'Unit reaksi cepat ke wilayah terpilih',
+  };
+  // Actions aimed at one transmission route: using one against a pathogen that
+  // does not travel that route is the classic wrong-target mistake.
+  const TARGETED_ACTIONS = new Set(['aksi-masker', 'aksi-air', 'aksi-fogging', 'aksi-dekontaminasi', 'aksi-screening', 'aksi-icu', 'aksi-antivirus', 'aksi-vaksin', 'aksi-tim-cepat']);
+
+  // Static chrome that never changes during a run: emblem, meter glyphs, the sound
+  // toggle, and the icon bullets of the briefing card and the guide.
+  const btnSound = document.getElementById('btn-sound');
+  const soundIcon = document.getElementById('sound-icon');
+  const btnSoundMenu = document.getElementById('btn-sound-menu');
+  function paintSound() {
+    const on = !SFX.muted;
+    soundIcon.innerHTML = SVGI(on ? 'soundOn' : 'soundOff');
+    btnSound.setAttribute('aria-pressed', String(on));
+    btnSound.dataset.gaSound = on ? 'on' : 'off';
+    if (btnSoundMenu) {
+      btnSoundMenu.textContent = on ? 'Suara: Aktif' : 'Suara: Nonaktif';
+      btnSoundMenu.setAttribute('aria-pressed', String(on));
+    }
+  }
+  function decorateChrome() {
+    const mark = document.getElementById('brand-mark');
+    if (mark) mark.innerHTML = SVGI('shield');
+    clockEl.insertAdjacentHTML('afterbegin', `<span class="meter-ic">${SVGI('day')}</span>`);
+    for (const [id, name] of [['meter-panic', 'panic'], ['meter-cash', 'cash'], ['meter-alive', 'people']]) {
+      document.getElementById(id)?.insertAdjacentHTML('afterbegin', `<span class="meter-ic">${SVGI(name)}</span>`);
+    }
+    document.querySelectorAll('.ready-rules li').forEach((li, i) => {
+      li.insertAdjacentHTML('afterbegin', `<span class="li-ic">${SVGI(['target', 'virus', 'shield'][i] || 'info')}</span>`);
+    });
+    document.querySelectorAll('#guide-modal h3').forEach((h, i) => {
+      h.insertAdjacentHTML('afterbegin', `<span class="li-ic">${SVGI(['statusAman', 'virus', 'statusKritis'][i] || 'info')}</span>`);
+    });
+    document.getElementById('tutorial-bar')
+      ?.insertAdjacentHTML('afterbegin', `<span class="li-ic">${SVGI('megaphone')}</span>`);
+    // The outbreak guide is an encyclopedia of compact cards, one per pathogen.
+    const guideBox = document.getElementById('guide-pathogens');
+    if (guideBox && !guideBox.childElementCount) {
+      guideBox.innerHTML = window.GAME_RULES.PATHOGEN_CATALOG.map((p) => {
+        const edu = PATHOGEN_EDU[p.id] || {};
+        const weak = (p.weaknesses || []).map((id) => window.GAME_RULES.ACTION_CATALOG.find((a) => a.id === id)?.label || id).join(' · ');
+        return `<article class="guide-card">
+          <h4><span class="li-ic">${SVGI(PATHOGEN_ICONS[p.id] || 'virus')}</span>${p.name}</h4>
+          <p class="guide-real">${edu.real || ''}</p>
+          <p><b>Sebab:</b> ${edu.cause || ''}</p>
+          <p><b>Penularan:</b> ${edu.spread || ''}</p>
+          <p><b>Cara atasi:</b> ${edu.cure || ''}</p>
+          <p class="guide-weak">Paling efektif: ${weak}</p>
+        </article>`;
+      }).join('');
+    }
+    paintSound();
+  }
+
+  const pathogenById = (id) => window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === id);
+  const actionLabel = (id) => window.GAME_RULES.ACTION_CATALOG.find((a) => a.id === id)?.label || id;
+
+  function showEduCard(pathogenId) {
+    const pat = pathogenById(pathogenId);
+    const edu = PATHOGEN_EDU[pathogenId];
+    if (!pat || !edu) return;
+    document.getElementById('edu-title').innerHTML =
+      `<span class="li-ic">${SVGI(PATHOGEN_ICONS[pathogenId] || 'virus')}</span>${pat.name} Terdeteksi`;
+    document.getElementById('edu-real').textContent = edu.real;
+    document.getElementById('edu-cause').textContent = edu.cause;
+    document.getElementById('edu-spread').textContent = edu.spread;
+    document.getElementById('edu-cure').textContent = edu.cure;
+    eduCard.hidden = false;
+    eduCard.classList.remove('enter');
+    void eduCard.offsetWidth;
+    eduCard.classList.add('enter');
+  }
+
+  function showFeedback(kind, html) {
+    actionFeedback.dataset.tone = kind;
+    actionFeedback.innerHTML = html;
+    actionFeedback.hidden = false;
+    actionFeedback.classList.remove('enter');
+    void actionFeedback.offsetWidth;
+    actionFeedback.classList.add('enter');
+    if (feedbackTimer) clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(() => { actionFeedback.hidden = true; }, 7000);
+  }
+  decorateChrome();
+  btnSound.addEventListener('click', () => {
+    SFX.toggle();
+    paintSound();
+    if (!SFX.muted) SFX.play('select');
+  });
+  btnSoundMenu?.addEventListener('click', () => {
+    SFX.toggle();
+    paintSound();
+    if (!SFX.muted) SFX.play('select');
+  });
+  document.getElementById('btn-close-edu')?.addEventListener('click', () => { eduCard.hidden = true; });
+  document.getElementById('btn-close-region')?.addEventListener('click', () => {
+    regionCardOpen = false;
+    layout();
+  });
+  btnEduRegion?.addEventListener('click', () => {
+    const sel = K.S?.regions.find((r) => r.id === K.S.selectedId);
+    if (sel?.pathogen) showEduCard(sel.pathogen);
+  });
+  // Clicking empty map closes the floating detail card; clicking a region opens it.
+  canvas.addEventListener('pointerdown', () => {
+    if (regionCardOpen) {
+      regionCardOpen = false;
+      layout();
+    }
+  });
 
   // Live map actors: the region markers are the painted subjects of this scene, so each
   // one carries the last action that touched it and a revision the input witnesses can
@@ -81,9 +296,9 @@
     waspada: '#FACC15',
     mewabah: '#F97316',
     kritis: '#EF4444',
-    udara: '#22D3EE',
-    laut: '#38BDF8',
-    darat: '#F59E0B',
+    udara: '#38BDF8',
+    laut: '#22C55E',
+    darat: '#FACC15',
   };
 
   const SPEED_MS = { pause: 0, '1x': 4500, '2x': 2000, '3x': 900 };
@@ -95,6 +310,60 @@
   let compactPhone = false;
   let safeBand = { top: 200, bottom: 600 };
   let flow = 'ready';
+  let lastSoundStatus = 'playing';
+  // Floating region detail and education cards: the map stays clean until the
+  // player opens a region (or a new pathogen is identified).
+  let regionCardOpen = false;
+  const seenPathogens = new Set();
+  let feedbackTimer = null;
+  const actionStats = { right: 0, wrong: 0, rightByAction: {}, wrongByAction: {}, wrongExamples: [] };
+  const mapEffects = [];
+  const floaters = [];
+  let lastHudSnapshot = null;
+
+  // Smooth HUD numbers: each meter eases toward its new value instead of snapping.
+  // The DOM always settles on the exact number, so the meters stay readable.
+  const hudTween = { panic: { val: null, target: null }, cash: { val: null, target: null }, alive: { val: null, target: null } };
+  function paintHudNumbers() {
+    valPanic.textContent = `${Math.round(hudTween.panic.val)}%`;
+    valCash.textContent = `${Math.round(hudTween.cash.val)} M`;
+    valAlive.textContent = `${Math.round(hudTween.alive.val)}%`;
+  }
+  function setHudTarget(key, target) {
+    const m = hudTween[key];
+    if (m.val === null || reducedMotion.matches) m.val = target;
+    m.target = target;
+    paintHudNumbers();
+  }
+  function easeHudNumbers() {
+    let moved = false;
+    for (const m of Object.values(hudTween)) {
+      if (m.target === null) continue;
+      const delta = m.target - m.val;
+      if (Math.abs(delta) < 0.4) {
+        if (m.val !== m.target) { m.val = m.target; moved = true; }
+        continue;
+      }
+      m.val += delta * 0.16;
+      moved = true;
+    }
+    if (moved) paintHudNumbers();
+  }
+
+  // Map motion bookkeeping: a status change pops its node, and each new day sweeps
+  // a light band across the board so the turn boundary is visible.
+  const nodeStatusSeen = new Map();
+  const nodePopAt = new Map();
+  const nodeColorAnim = new Map();
+  const hexRgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  const mixHex = (a, b, t) => {
+    const ca = hexRgb(a); const cb = hexRgb(b);
+    return `rgb(${ca.map((v, i) => Math.round(v + (cb[i] - v) * t)).join(',')})`;
+  };
+  let lastDaySeen = 0;
+  let daySweepAt = 0;
+  let lastTabShown = '';
+  let lastSelShown = '';
 
   // Custom run controls: ready -> playing <-> paused, ended -> playing.
   // Nothing advances outside `playing`, and `data-ga-state` mirrors what the player sees.
@@ -239,6 +508,122 @@
     };
   }
 
+  // One signature effect per order, played on the region it was used on:
+  // radar scans for rapid tests, a shield dome for masks, blue ripples for
+  // clean water, smoke puffs for fogging, and a healing cross for treatment.
+  function drawActionEffects(now, posMap) {
+    for (let i = mapEffects.length - 1; i >= 0; i -= 1) {
+      const fx = mapEffects[i];
+      const age = now - fx.start;
+      if (age < 0 || age > 1600) { mapEffects.splice(i, 1); continue; }
+      const p = posMap.get(fx.regionId);
+      if (!p) continue;
+      const t = reducedMotion.matches ? 0.35 : Math.min(1, age / 1600);
+      const fade = 1 - t;
+      g.save();
+      g.globalAlpha = Math.max(0, fade);
+      if (fx.actionId === 'aksi-rapid-test') {
+        g.strokeStyle = '#22D3EE';
+        g.lineWidth = 2.5;
+        for (let k = 0; k < 3; k += 1) {
+          const rr = 8 + ((t * 3 + k / 3) % 1) * 44;
+          g.beginPath();
+          g.arc(p.x, p.y, rr, 0, Math.PI * 2);
+          g.stroke();
+        }
+        g.beginPath();
+        g.moveTo(p.x - 30, p.y); g.lineTo(p.x + 30, p.y);
+        g.moveTo(p.x, p.y - 30); g.lineTo(p.x, p.y + 30);
+        g.stroke();
+      } else if (fx.actionId === 'aksi-masker') {
+        g.strokeStyle = '#34D399';
+        g.lineWidth = 4;
+        g.shadowColor = '#34D399';
+        g.shadowBlur = 12;
+        g.beginPath();
+        g.arc(p.x, p.y, 26 + t * 6, Math.PI * 0.85, Math.PI * 2.15);
+        g.stroke();
+        g.beginPath();
+        g.arc(p.x, p.y, 32 + t * 6, Math.PI * 1.1, Math.PI * 1.9);
+        g.stroke();
+      } else if (fx.actionId === 'aksi-air') {
+        g.strokeStyle = '#38BDF8';
+        g.lineWidth = 2.5;
+        for (let k = 0; k < 3; k += 1) {
+          const rr = 8 + ((t * 3 + k / 3) % 1) * 38;
+          g.beginPath();
+          g.ellipse(p.x, p.y + 4, rr * 1.35, rr * 0.55, 0, 0, Math.PI * 2);
+          g.stroke();
+        }
+      } else if (fx.actionId === 'aksi-fogging') {
+        for (let k = 0; k < 9; k += 1) {
+          const drift = ((k * 37) % 40) - 20;
+          const rise = reducedMotion.matches ? 6 : t * 42;
+          g.fillStyle = k % 2 ? 'rgba(148,163,184,0.55)' : 'rgba(226,232,240,0.45)';
+          g.beginPath();
+          g.arc(p.x + drift + rise * 0.3, p.y - 6 - rise - (k % 3) * 5, 5 + (k % 4) * 2 + t * 5, 0, Math.PI * 2);
+          g.fill();
+        }
+      } else if (['aksi-icu', 'aksi-antivirus', 'aksi-vaksin', 'aksi-tim-cepat'].includes(fx.actionId)) {
+        g.fillStyle = '#22C55E';
+        g.shadowColor = '#22C55E';
+        g.shadowBlur = 12;
+        const s = 10 + t * 2;
+        g.fillRect(p.x - 3.5, p.y - s, 7, s * 2);
+        g.fillRect(p.x - s, p.y - 3.5, s * 2, 7);
+        g.strokeStyle = '#86EFAC';
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(p.x, p.y, 20 + t * 16, 0, Math.PI * 2);
+        g.stroke();
+      } else if (fx.actionId === 'aksi-dekontaminasi') {
+        g.strokeStyle = '#F97316';
+        g.lineWidth = 3;
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(reducedMotion.matches ? 0 : t * 0.9);
+        const s = 24 + t * 6;
+        g.strokeRect(-s, -s, s * 2, s * 2);
+        g.restore();
+      } else if (fx.actionId === 'aksi-lockdown' || fx.actionId === 'aksi-tutup-rute') {
+        g.strokeStyle = '#EF4444';
+        g.lineWidth = 3;
+        g.setLineDash([6, 5]);
+        g.beginPath();
+        g.arc(p.x, p.y, 24 + t * 8, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+      } else {
+        g.strokeStyle = '#67E8F9';
+        g.lineWidth = 2.5;
+        g.beginPath();
+        g.arc(p.x, p.y, 14 + t * 36, 0, Math.PI * 2);
+        g.stroke();
+      }
+      g.restore();
+    }
+    // Floating cash/panic numbers rise off the region that was just treated.
+    for (let i = floaters.length - 1; i >= 0; i -= 1) {
+      const f = floaters[i];
+      const age = now - f.start;
+      if (age < 0 || age > 1500) { floaters.splice(i, 1); continue; }
+      const p = posMap.get(f.regionId);
+      if (!p) continue;
+      const t = Math.min(1, age / 1500);
+      g.save();
+      g.globalAlpha = 1 - t;
+      g.font = '700 17px "Segoe UI", system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.lineWidth = 4;
+      g.strokeStyle = 'rgba(4,10,18,0.85)';
+      const fy = p.y - 34 - (reducedMotion.matches ? 0 : t * 36) + f.slot * 18;
+      g.strokeText(f.text, p.x, fy);
+      g.fillStyle = f.color;
+      g.fillText(f.text, p.x, fy);
+      g.restore();
+    }
+  }
+
   function drawWorld(now) {
     const S = K.S;
     if (!S) return;
@@ -287,6 +672,20 @@
     const posMap = new Map(S.regions.map((r, i) => [r.id, regionPos(r, i)]));
     const regionMap = new Map(S.regions.map((r) => [r.id, r]));
 
+    if (!lastDaySeen) lastDaySeen = S.day;
+    else if (lastDaySeen !== S.day) { lastDaySeen = S.day; daySweepAt = now; }
+
+    for (const r of S.regions) {
+      const seen = nodeStatusSeen.get(r.id);
+      if (seen === undefined) nodeStatusSeen.set(r.id, r.statusColor);
+      else if (seen !== r.statusColor) {
+        nodeStatusSeen.set(r.id, r.statusColor);
+        nodePopAt.set(r.id, now);
+        // Status colours melt into each other instead of snapping.
+        nodeColorAnim.set(r.id, { from: COLORS[seen] || COLORS.aman, to: COLORS[r.statusColor] || COLORS.aman, at: now });
+      }
+    }
+
     for (let idx = 0; idx < S.routes.length; idx++) {
       const rt = S.routes[idx];
       const a = posMap.get(rt.from);
@@ -324,15 +723,44 @@
         g.stroke();
         g.restore();
       }
-      if (activeFlow && !reducedMotion.matches) {
-        const tVal = ((now / 2400 + idx * 0.17) % 1);
-        const u = 1 - tVal;
-        const px = u * u * a.x + 2 * u * tVal * mx + tVal * tVal * b.x;
-        const py = u * u * a.y + 2 * u * tVal * my + tVal * tVal * b.y;
-        g.fillStyle = (ra.kritis + rb.kritis > 10) ? '#EF4444' : COLORS[rt.mode];
+      // Glowing travellers run every open route: blue = air, green = sea/water,
+      // yellow = land/vector. Infected routes shine brighter and faster.
+      if (!rt.closed && !ra.lockdown && !rb.lockdown && !reducedMotion.matches) {
+        const travColor = activeFlow && ra.kritis + rb.kritis > 10 ? '#EF4444' : COLORS[rt.mode];
+        for (let k = 0; k < 2; k += 1) {
+          const speed = activeFlow ? 2400 : 4200;
+          const tVal = ((now / speed + idx * 0.17 + k * 0.5) % 1);
+          const u = 1 - tVal;
+          const px = u * u * a.x + 2 * u * tVal * mx + tVal * tVal * b.x;
+          const py = u * u * a.y + 2 * u * tVal * my + tVal * tVal * b.y;
+          g.save();
+          g.fillStyle = travColor;
+          g.globalAlpha = activeFlow ? 0.95 : 0.55;
+          g.shadowColor = travColor;
+          g.shadowBlur = 8;
+          g.beginPath();
+          g.arc(px, py, activeFlow ? 3.8 : 3, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+      }
+      // A lockdown blockade flashes a red ✕ over every route it severs.
+      const blockade = mapEffects.find((e) => (e.actionId === 'aksi-lockdown' || e.actionId === 'aksi-tutup-rute')
+        && (e.regionId === rt.from || e.regionId === rt.to) && now - e.start < 1400);
+      if (blockade && !reducedMotion.matches) {
+        const bt = Math.min(1, (now - blockade.start) / 1400);
+        g.save();
+        g.strokeStyle = '#EF4444';
+        g.globalAlpha = 1 - bt * 0.55;
+        g.lineWidth = 3.5;
+        g.shadowColor = '#EF4444';
+        g.shadowBlur = 10;
+        const bx = mx; const by = my + 15;
         g.beginPath();
-        g.arc(px, py, 3.6, 0, Math.PI * 2);
-        g.fill();
+        g.moveTo(bx - 9, by - 9); g.lineTo(bx + 9, by + 9);
+        g.moveTo(bx + 9, by - 9); g.lineTo(bx - 9, by + 9);
+        g.stroke();
+        g.restore();
       }
     }
 
@@ -367,12 +795,34 @@
     for (let ri = 0; ri < S.regions.length; ri++) {
       const r = S.regions[ri];
       const p = posMap.get(r.id);
-      const color = COLORS[r.statusColor] || COLORS.aman;
+      const colorAnim = nodeColorAnim.get(r.id);
+      const colorAge = colorAnim ? (now - colorAnim.at) / 650 : 1;
+      const color = colorAnim && colorAge < 1 && !reducedMotion.matches
+        ? mixHex(colorAnim.from, colorAnim.to, Math.min(1, Math.max(0, colorAge)))
+        : (COLORS[r.statusColor] || COLORS.aman);
       const isSelected = r.id === S.selectedId;
       const pulse = reducedMotion.matches ? 0 : Math.sin(now / 380 + p.x) * 3;
-      const baseRadius = r.statusColor === 'aman' ? 15 : 21 + pulse;
+      // A node that just changed state springs out and settles, drawing the eye
+      // to the region the last turn actually touched.
+      const popAge = now - (nodePopAt.get(r.id) ?? -1e9);
+      const popT = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, popAge / 620));
+      const pop = 1 - Math.pow(1 - popT, 3);
+      const popBoost = popAge < 620 ? (1 - pop) * 9 : 0;
+      const baseRadius = (r.statusColor === 'aman' ? 15 : 21 + pulse) + popBoost;
 
-      // An expanding ring marks every region with live infection at a glance.
+      if (popAge >= 0 && popAge < 620) {
+        g.save();
+        g.strokeStyle = color;
+        g.globalAlpha = 0.7 * (1 - popT);
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(p.x, p.y, baseRadius + 2 + pop * 30, 0, Math.PI * 2);
+        g.stroke();
+        g.restore();
+      }
+
+      // An expanding ring marks every region with live infection at a glance;
+      // outbreak and critical regions broadcast a second, tighter pulse.
       if (!reducedMotion.matches && r.asimtomatik + r.kritis > 0) {
         const ring = ((now / 2800 + ri * 0.23) % 1);
         g.strokeStyle = color;
@@ -381,6 +831,14 @@
         g.beginPath();
         g.arc(p.x, p.y, baseRadius + 5 + ring * 24, 0, Math.PI * 2);
         g.stroke();
+        if (r.statusColor === 'kritis' || r.statusColor === 'mewabah') {
+          const ring2 = ((now / 1500 + ri * 0.41) % 1);
+          g.globalAlpha = 0.65 * (1 - ring2);
+          g.lineWidth = 3;
+          g.beginPath();
+          g.arc(p.x, p.y, baseRadius + 2 + ring2 * 15, 0, Math.PI * 2);
+          g.stroke();
+        }
         g.globalAlpha = 1;
       }
 
@@ -392,11 +850,16 @@
       g.globalAlpha = 1;
 
       if (isSelected) {
+        g.save();
         g.strokeStyle = '#22D3EE';
         g.lineWidth = 2.5;
+        g.setLineDash([9, 7]);
+        // The selection ring turns slowly, so the active region is easy to find.
+        g.lineDashOffset = reducedMotion.matches ? 0 : -((now / 55) % 16);
         g.beginPath();
         g.arc(p.x, p.y, baseRadius + 6, 0, Math.PI * 2);
         g.stroke();
+        g.restore();
       }
 
       if (r.lockdown) {
@@ -439,6 +902,8 @@
       }
     }
 
+    drawActionEffects(now, posMap);
+
     if (lastActionFeedback && !reducedMotion.matches) {
       const age = (now - lastActionAt) / 650;
       if (age >= 0 && age < 1) {
@@ -453,6 +918,29 @@
           g.globalAlpha = 1;
         }
       }
+    }
+
+    // Day sweep: a soft cyan band crosses the board once per turn.
+    const sweepAge = daySweepAt ? now - daySweepAt : Infinity;
+    if (sweepAge >= 0 && sweepAge < 1150 && !reducedMotion.matches) {
+      const tSweep = sweepAge / 1150;
+      const ease = tSweep < 0.5 ? 2 * tSweep * tSweep : 1 - Math.pow(-2 * tSweep + 2, 2) / 2;
+      const bandW = 240;
+      const x = -bandW + ease * (cam.W + bandW * 2);
+      const sweep = g.createLinearGradient(x, 0, x + bandW, 0);
+      sweep.addColorStop(0, 'rgba(34, 211, 238, 0)');
+      sweep.addColorStop(0.5, 'rgba(34, 211, 238, 0.10)');
+      sweep.addColorStop(1, 'rgba(34, 211, 238, 0)');
+      g.save();
+      g.fillStyle = sweep;
+      g.fillRect(x, 0, bandW, cam.H);
+      g.strokeStyle = 'rgba(103, 232, 249, 0.28)';
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(x + bandW * 0.5, 0);
+      g.lineTo(x + bandW * 0.5, cam.H);
+      g.stroke();
+      g.restore();
     }
 
     const st = K.api.status();
@@ -472,9 +960,9 @@
     if (!actDef) { tooltipCard.hidden = true; return; }
     tooltipCard.innerHTML = `
       <strong>${actDef.label}</strong>
-      <p class="tt-eff">Efektif Melawan: ${actDef.effective}</p>
-      <p class="tt-cost">Biaya Kas: ${actDef.cost} M</p>
-      <p class="tt-side">Dampak Sampingan: ${actDef.sideEffect}</p>
+      <p class="tt-func"><span class="tt-ic">${SVGI(ACTION_ICONS[actDef.id] || 'info')}</span>Fungsi Utama: ${ACTION_FUNC[actDef.id] || actDef.effective}</p>
+      <p class="tt-eff"><span class="tt-ic">${SVGI('statusAman')}</span>Efektif Melawan: ${actDef.effective}</p>
+      <p class="tt-cost"><span class="tt-ic">${SVGI('cash')}</span>Biaya: ${actDef.cost} M <span class="tt-side">· Dampak: ${actDef.sideEffect}</span></p>
     `;
     tooltipCard.hidden = false;
   }
@@ -495,8 +983,8 @@
     }).join(' ');
     endChart.innerHTML = `
       <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#25405E" />
-      <polyline fill="none" stroke="#EF4444" stroke-width="2.5" points="${pts('infected')}" />
-      <polyline fill="none" stroke="#22C55E" stroke-width="2.5" points="${pts('immune')}" />
+      <polyline class="chart-line chart-line--infected" pathLength="1" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round" points="${pts('infected')}" />
+      <polyline class="chart-line chart-line--immune" pathLength="1" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linejoin="round" points="${pts('immune')}" />
       <text x="${pad}" y="14" fill="#EF4444" font-size="12">Merah: Infeksi Aktif</text>
       <text x="175" y="14" fill="#22C55E" font-size="12">Hijau: Sembuh / Imun</text>
     `;
@@ -520,16 +1008,16 @@
     goalEl.textContent = S.userActed ? t('goal.next') : t('goal.start');
     goalEl.hidden = flow === 'ended';
 
-    valPanic.textContent = `${Math.round(S.panic)}%`;
+    setHudTarget('panic', S.panic);
     meterPanic.dataset.gaLevel = S.panic >= 70 ? 'danger' : 'ok';
     warnPanic.hidden = S.panic < 70;
 
     // The cash warning has to precede any fatal purchase (the priciest action is 75 M).
-    valCash.textContent = `${Math.round(S.cash)} M`;
+    setHudTarget('cash', S.cash);
     meterCash.dataset.gaLevel = S.cash <= 100 ? 'danger' : 'ok';
     warnCash.hidden = S.cash > 100;
 
-    valAlive.textContent = `${Math.round(S.alivePopRatio * 100)}%`;
+    setHudTarget('alive', S.alivePopRatio * 100);
     meterAlive.dataset.gaLevel = S.alivePopRatio <= 0.45 ? 'danger' : 'ok';
     warnAlive.hidden = S.alivePopRatio > 0.45;
 
@@ -551,7 +1039,7 @@
     }
 
     if (S.alerts.length && flow === 'playing') {
-      alertBanner.textContent = S.alerts[0].text;
+      alertBanner.innerHTML = `<span class="li-ic">${SVGI('statusKritis')}</span>${S.alerts[0].text}`;
       alertBanner.hidden = false;
     } else {
       alertBanner.hidden = true;
@@ -563,17 +1051,45 @@
     if (legalSet.has('tunggu')) {
       const waitBtn = document.createElement('button');
       waitBtn.type = 'button';
-      waitBtn.className = 'ctrl-btn';
+      waitBtn.className = 'ctrl-btn wait-btn';
       waitBtn.setAttribute('data-ga-action', 'tunggu');
-      waitBtn.textContent = t('action.wait');
+      waitBtn.innerHTML = `<span class="btn-ic">${SVGI('wait')}</span>`;
+      waitBtn.append(document.createTextNode(t('action.wait')));
       hudActions.append(waitBtn);
     }
 
     const patName = sel.tested && sel.pathogen
       ? (window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === sel.pathogen)?.name ?? sel.pathogen)
       : (sel.asimtomatik + sel.kritis > 0 ? 'Belum Teridentifikasi' : 'Nihil');
-    const asymText = sel.tested ? `${sel.asimtomatik}` : '??? (Tes Cepat)';
-    regionSummaryText.textContent = `${sel.name} (${t(`cat.${sel.category}`)}) · ${t(`status.${sel.statusColor}`)} · Patogen: ${patName} · Sehat: ${sel.sehat} | Tanpa Gejala: ${asymText} | Kritis: ${sel.kritis} | Imun: ${sel.imun}`;
+    const patIcon = sel.tested && sel.pathogen ? (PATHOGEN_ICONS[sel.pathogen] || 'virus') : 'virus';
+    const asymText = sel.tested ? `${sel.asimtomatik}` : '???';
+    const aliveHere = sel.sehat + sel.asimtomatik + sel.kritis + sel.imun;
+    const sumChips = [
+      [patIcon, `Patogen: ${patName}`],
+      ['people', `Sehat ${sel.sehat}`],
+      [sel.tested ? 'target' : 'info', `Tanpa Gejala ${asymText}`],
+      ['actIcu', `Kritis ${sel.kritis}`],
+      ['shield', `Imun ${sel.imun}`],
+      ['people', `Populasi ${Math.round((aliveHere / Math.max(1, sel.popTotal)) * 100)}%`],
+    ];
+    regionSummaryText.innerHTML =
+      `<span class="sum-name"><span class="sum-ic ${sel.statusColor}">${SVGI(`status${sel.statusColor[0].toUpperCase()}${sel.statusColor.slice(1)}`)}</span>` +
+      `${sel.name} <em>${t(`cat.${sel.category}`)} · ${t(`status.${sel.statusColor}`)}</em></span>` +
+      sumChips.map(([ic, text]) => `<span class="sum-chip"><span class="sum-ic">${SVGI(ic)}</span>${text}</span>`).join('');
+    // Detail lives in a floating card that only opens for a clicked region.
+    regionSummary.hidden = !(regionCardOpen && flow === 'playing');
+    if (sel.tested && sel.pathogen) {
+      btnEduRegion.hidden = false;
+      btnEduRegion.innerHTML = `<span class="btn-ic">${SVGI(PATHOGEN_ICONS[sel.pathogen] || 'virus')}</span>Pelajari: ${patName} — Sebab &amp; Cara Atasi`;
+    } else {
+      btnEduRegion.hidden = true;
+    }
+    lastHudSnapshot = { cash: S.cash, panic: S.panic };
+    // A changed tab or a newly selected region lets its panel rise into place.
+    const panelKey = `${S.activeTab}|${sel.id}`;
+    const panelChanged = panelKey !== lastSelShown;
+    lastSelShown = panelKey;
+
     tabRow.innerHTML = '';
     for (const tabKey of window.GAME_RULES.TABS) {
       const tb = document.createElement('button');
@@ -583,15 +1099,19 @@
       tb.setAttribute('aria-selected', String(S.activeTab === tabKey));
       if (S.activeTab !== tabKey) tb.setAttribute('data-ga-action', `tab-${tabKey}`);
       // Small screens give each tab one compact line, so use the short names.
-      const tabKeyName = compactPhone ? `tab.tiny.${tabKey}`
+      const tabKeyName = currentMode === 'phone' ? `tab.tiny.${tabKey}`
         : currentMode === 'desktop' ? `tab.${tabKey}` : `tab.short.${tabKey}`;
-      tb.textContent = t(tabKeyName);
+      const tabIcon = document.createElement('span');
+      tabIcon.className = 'tab-ic';
+      tabIcon.innerHTML = SVGI(TAB_ICONS[tabKey] || 'info');
+      tb.append(tabIcon, document.createTextNode(t(tabKeyName)));
       const tabPreview = document.createElement('span');
       tabPreview.className = 'tab-meta';
       tabPreview.dataset.gaPreview = '';
       tabPreview.dataset.gaImpact = 'low';
       const tabCount = window.GAME_RULES.ACTION_CATALOG.filter((a) => a.tab === tabKey).length;
-      tabPreview.textContent = currentMode === 'desktop' ? `${tabCount} aksi` : `${tabCount}`;
+      tabPreview.textContent = `${tabCount}`;
+      tabPreview.title = `${tabCount} aksi`;
       tb.append(tabPreview);
       tabRow.append(tb);
     }
@@ -616,7 +1136,19 @@
         btn.append(prompt);
       }
       const title = document.createElement('strong');
-      title.textContent = act.label;
+      // Cards enter in a short stagger when the panel changes, so a tab switch reads as a move.
+      if (panelChanged && !reducedMotion.matches) {
+        btn.style.animationDelay = `${tabActs.indexOf(act) * 34}ms`;
+      }
+      title.textContent = currentMode === 'desktop'
+        ? act.label
+        : (ACTION_SHORT[act.id] || act.label);
+      const head = document.createElement('span');
+      head.className = 'act-head';
+      const icon = document.createElement('span');
+      icon.className = 'act-icon';
+      icon.innerHTML = SVGI(ACTION_ICONS[act.id] || 'info');
+      head.append(icon, title);
       const preview = document.createElement('span');
       preview.className = 'act-meta';
       preview.dataset.gaPreview = '';
@@ -637,7 +1169,7 @@
           preview.append(pDelta);
         }
       }
-      btn.append(title, preview);
+      btn.append(head, preview);
       // Hover is meaningless on a touch screen; focus still opens the card when the player taps.
       if (matchMedia('(hover: hover)').matches && navigator.maxTouchPoints === 0) {
         btn.addEventListener('mouseenter', () => showTooltip(act));
@@ -646,6 +1178,15 @@
       btn.addEventListener('mouseleave', () => showTooltip(null));
       btn.addEventListener('blur', () => showTooltip(null));
       actionRow.append(btn);
+    }
+
+    if (panelChanged && !reducedMotion.matches) {
+      actionRow.classList.remove('enter');
+      void actionRow.offsetWidth;
+      actionRow.classList.add('enter');
+      regionSummaryText.classList.remove('enter');
+      void regionSummaryText.offsetWidth;
+      regionSummaryText.classList.add('enter');
     }
 
     // Measure HUD, status strip, and bottom console before positioning map hotspots
@@ -675,10 +1216,10 @@
       lbl.dataset.gaPreview = '';
       lbl.dataset.gaImpact = r.statusColor === 'aman' ? 'low' : r.statusColor === 'waspada' ? 'medium' : 'high';
       const nameLine = document.createElement('span');
-      // Phone and sideways columns are narrow, so the short name keeps the label
-      // on one line inside its own slot.
+      // The short name keeps every region label on one line and clear of its
+      // neighbours; the full name and its stats stay in the region summary.
       const narrowName = currentMode === 'phone' || currentMode === 'landscape';
-      nameLine.textContent = narrowName ? t(`region.short.${r.id}`) : r.name;
+      nameLine.textContent = t(`region.short.${r.id}`);
       const statusLine = document.createElement('span');
       statusLine.className = 'node-status';
       statusLine.textContent = t(`status.${r.statusColor}`);
@@ -698,7 +1239,9 @@
     // Edge columns would push their region label past the viewport and hide the
     // consequence preview, so nudge each label back inside the screen.
     const baseShift = currentMode === 'landscape' ? 6 : currentMode === 'phone' ? 14 : 10;
-    for (const lbl of hotspots.querySelectorAll('.node-label')) {
+    const labelBox = hotspots.querySelectorAll('.node-label');
+    const labelShift = new Map();
+    for (const lbl of labelBox) {
       lbl.style.transform = '';
       const r = lbl.getBoundingClientRect();
       const pad = 4;
@@ -707,7 +1250,42 @@
       else if (r.right > cam.W - pad) dx = cam.W - pad - r.right;
       if (r.top < pad) dy = pad - r.top;
       else if (r.bottom > cam.H - pad) dy = cam.H - pad - r.bottom;
-      if (dx || dy) lbl.style.transform = `translate(${Math.round(dx)}px, ${Math.round(baseShift + dy)}px)`;
+      labelShift.set(lbl, { r, dx, dy, push: 0 });
+    }
+    // On the free-form world map two labels can still cover each other when the
+    // window is between the phone and wide-desktop sizes. Line the lower one up
+    // under the label it collides with instead of letting the names overlap.
+    if (currentMode === 'desktop') {
+      const placed = [];
+      const maxBottom = safeBand.bottom + 22;
+      for (const lbl of labelBox) {
+        const s = labelShift.get(lbl);
+        let top = s.r.top + (s.dx || s.dy ? baseShift + s.dy : 0) + s.push;
+        let bottom = s.r.bottom + (s.dx || s.dy ? baseShift + s.dy : 0) + s.push;
+        const left = s.r.left + s.dx;
+        const right = s.r.right + s.dx;
+        for (let guard = 0; guard < 6; guard += 1) {
+          const hit = placed.find((p) => Math.min(right, p.right) - Math.max(left, p.left) > 1
+            && Math.min(bottom, p.bottom) - Math.max(top, p.top) > 1);
+          if (!hit) break;
+          s.push += hit.bottom - top + 2;
+          top += hit.bottom - top + 2;
+          bottom = top + (s.r.bottom - s.r.top);
+        }
+        if (bottom > maxBottom) {
+          const lift = bottom - maxBottom;
+          s.push -= lift;
+          top -= lift;
+          bottom -= lift;
+        }
+        placed.push({ left, right, top, bottom });
+      }
+    }
+    for (const lbl of labelBox) {
+      const s = labelShift.get(lbl);
+      if (s.dx || s.dy || s.push) {
+        lbl.style.transform = `translate(${Math.round(s.dx)}px, ${Math.round(baseShift + s.dy + s.push)}px)`;
+      }
     }
 
     if (refocus && flow !== 'ended' && active && !document.contains(active)) {
@@ -738,16 +1316,65 @@
         localStorage.setItem(bestKey, String(bestDays));
       } catch {}
       endStats.innerHTML = `
-        <div class="stat-box"><strong>Hari Bertahan</strong><div>${S.day} Hari</div></div>
-        <div class="stat-box"><strong>Rekor Terbaik</strong><div>${bestDays} Hari</div></div>
-        <div class="stat-box"><strong>Populasi Selamat</strong><div>${Math.round(S.alivePopRatio * 100)}%</div></div>
-        <div class="stat-box"><strong>Kas Tersisa</strong><div>${Math.round(S.cash)} M</div></div>
+        <div class="stat-box"><strong><span class="li-ic">${SVGI('day')}</span>Hari Bertahan</strong><div>${S.day} Hari</div></div>
+        <div class="stat-box"><strong><span class="li-ic">${SVGI('trophy')}</span>Rekor Terbaik</strong><div>${bestDays} Hari</div></div>
+        <div class="stat-box"><strong><span class="li-ic">${SVGI('people')}</span>Populasi Selamat</strong><div>${Math.round(S.alivePopRatio * 100)}%</div></div>
+        <div class="stat-box"><strong><span class="li-ic">${SVGI('cash')}</span>Kas Tersisa</strong><div>${Math.round(S.cash)} M</div></div>
       `;
       renderEndChart(S.history);
       const eradNames = S.eradicated.map((pid) => window.GAME_RULES.PATHOGEN_CATALOG.find((p) => p.id === pid)?.name || pid);
       endEradicated.textContent = eradNames.length
         ? `Wabah Dibasmi: ${eradNames.join(', ')}`
         : 'Wabah Dibasmi: Belum ada wabah padam sepenuhnya';
+      // Strategy verdict for both endings: the intervention that broke the
+      // chain most often, and the wrong-target habits that let it spread.
+      const bestEntry = Object.entries(actionStats.rightByAction).sort((a, b) => b[1] - a[1])[0];
+      const bestText = bestEntry ? `${actionLabel(bestEntry[0])} ×${bestEntry[1]}` : 'Belum ada — coba Rapid Test lalu aksi yang cocok dengan patogen';
+      const wrongText = actionStats.wrong > 0
+        ? `${actionStats.wrong} kali (${actionStats.wrongExamples.join(', ')})`
+        : 'Tidak ada yang salah sasaran';
+      const strategyHtml = `
+          <ul class="analysis-rows">
+            <li class="analysis-row" data-tone="ok"><span class="analysis-ic">${SVGI('statusAman')}</span><span>Paling efektif memutus rantai</span><b>${bestText}</b></li>
+            <li class="analysis-row" data-tone="${actionStats.wrong ? 'bad' : 'ok'}"><span class="analysis-ic">${SVGI('statusWaspada')}</span><span>Salah sasaran</span><b>${wrongText}</b></li>
+          </ul>`;
+      // A lost run explains itself: which meter broke, what it cost, and the one
+      // habit that would have changed the outcome.
+      if (st === 'lost') {
+        const causeKey = S.lossReason || (S.panic >= 100 ? 'panic' : S.cash < 0 ? 'cash' : 'alive');
+        const critical = S.regions.reduce((n, r) => n + r.kritis, 0);
+        const hiddenCases = S.regions.reduce((n, r) => n + r.asimtomatik, 0);
+        const raging = S.regions.filter((r) => r.statusColor !== 'aman').length;
+        const rows = [
+          ['statusKritis', 'Kepanikan global', `${Math.round(S.panic)}%`, S.panic >= 100 ? 'bad' : S.panic >= 60 ? 'warn' : 'ok'],
+          ['cash', 'Kas operasi', `${Math.round(S.cash)} M`, S.cash < 0 ? 'bad' : S.cash < 40 ? 'warn' : 'ok'],
+          ['people', 'Populasi selamat', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio < 0.35 ? 'bad' : S.alivePopRatio < 0.6 ? 'warn' : 'ok'],
+          ['actIcu', 'Kasus kritis terbawa', String(critical), critical > 0 ? 'warn' : 'ok'],
+          ['virus', 'Wilayah masih terjangkit', `${raging} dari ${S.regions.length}`, raging > 0 ? 'warn' : 'ok'],
+        ];
+        const tips = {
+          panic: 'Kepanikan menembus batas. Edukasi publik dan komunikasi krisis seharusnya dijalankan sebelum lockdown beruntun.',
+          cash: 'Kas habis. Intervensi mahal sebaiknya ditahan sampai wilayah benar-benar terkonfirmasi terinfeksi.',
+          alive: 'Populasi kolaps. Tes massal dan isolasi harus lebih awal, sebelum kasus tanpa gejala berubah menjadi kritis.',
+        };
+        endAnalysis.innerHTML = `
+          <h3><span class="li-ic">${SVGI('statusWaspada')}</span>Analisis Penyebab Kekalahan</h3>
+          <ul class="analysis-rows">
+            ${rows.map(([ic, label, value, tone]) => `<li class="analysis-row" data-tone="${tone}"><span class="analysis-ic">${SVGI(ic)}</span><span>${label}</span><b>${value}</b></li>`).join('')}
+          </ul>
+          ${hiddenCases > 0 ? `<p class="analysis-note">${SVGI('info')} ${hiddenCases} kasus tanpa gejala tidak terpantau saat operasi berakhir.</p>` : ''}
+          <p class="analysis-tip">${SVGI('megaphone')} ${tips[causeKey] || tips.alive}</p>
+          ${strategyHtml}
+        `;
+        endAnalysis.hidden = false;
+      } else {
+        endAnalysis.innerHTML = `
+          <h3><span class="li-ic">${SVGI('statusAman')}</span>Evaluasi Strategi</h3>
+          ${strategyHtml}
+          <p class="analysis-tip">${SVGI('megaphone')} Kuncinya: ungkap kasus tanpa gejala lebih dulu, lalu cocokkan aksi dengan jalur penularan patogen.</p>
+        `;
+        endAnalysis.hidden = false;
+      }
       btnContinueEndless.hidden = st !== 'won';
     }
   }
@@ -794,6 +1421,10 @@
   });
 
   document.body.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-ga-action]')) {
+      const ctrl = e.target.closest('button');
+      if (ctrl && !ctrl.disabled) SFX.play('tap');
+    }
     const spd = e.target.closest('.spd-btn');
     if (spd) {
       simSpeed = spd.dataset.speed;
@@ -844,7 +1475,7 @@
     const actEl = e.target.closest('[data-ga-action]');
     if (actEl) {
       const id = actEl.getAttribute('data-ga-action');
-      K.api.step(id);
+      if (!K.api.step(id)) SFX.play('denied');
     }
   });
 
@@ -855,6 +1486,24 @@
     if (ev === 'reset' && !resettingFromGame) {
       actorLife.clear();
       actorRevision = 0;
+      nodeStatusSeen.clear();
+      nodePopAt.clear();
+      nodeColorAnim.clear();
+      mapEffects.length = 0;
+      floaters.length = 0;
+      seenPathogens.clear();
+      regionCardOpen = false;
+      eduCard.hidden = true;
+      actionFeedback.hidden = true;
+      actionStats.right = 0;
+      actionStats.wrong = 0;
+      actionStats.rightByAction = {};
+      actionStats.wrongByAction = {};
+      actionStats.wrongExamples = [];
+      lastHudSnapshot = null;
+      lastDaySeen = 0;
+      daySweepAt = 0;
+      lastSoundStatus = 'playing';
       // A fresh run from the harness, agent or toolbar is a playable board, not a title card:
       // the HUD, hotspots and console must be ready for the next trusted input.
       setFlow('playing');
@@ -871,7 +1520,54 @@
       noteActorAction(action);
       lastActionFeedback = action?.at || K.S.selectedId;
       lastActionAt = performance.now();
-      for (const e of K.S.events || []) {
+      const actId = action?.id || '';
+      if (actId.startsWith('pilih-')) regionCardOpen = true;
+      // Signature map effect + floating numbers for every intervention.
+      if (actId.startsWith('aksi-') && lastActionFeedback) {
+        mapEffects.push({ regionId: lastActionFeedback, actionId: actId, start: performance.now() });
+        let slot = 0;
+        if (lastHudSnapshot) {
+          const cashDelta = Math.round(K.S.cash - lastHudSnapshot.cash);
+          const panicDelta = Math.round((K.S.panic - lastHudSnapshot.panic) * 10) / 10;
+          if (cashDelta !== 0) {
+            floaters.push({ regionId: lastActionFeedback, text: `${cashDelta > 0 ? '+' : ''}${cashDelta} M`, color: cashDelta < 0 ? '#FCA5A5' : '#86EFAC', start: performance.now(), slot: slot++ });
+          }
+          if (panicDelta !== 0) {
+            floaters.push({ regionId: lastActionFeedback, text: `Kepanikan ${panicDelta > 0 ? '+' : ''}${panicDelta}%`, color: panicDelta > 0 ? '#FDE047' : '#7DD3FC', start: performance.now(), slot: slot++ });
+          }
+        }
+        // Educational verdict: right target breaks the chain, wrong route does not.
+        const reg = K.S.regions.find((r) => r.id === lastActionFeedback);
+        const pat = reg?.tested && reg.pathogen ? pathogenById(reg.pathogen) : null;
+        const weakLabels = pat ? pat.weaknesses.map(actionLabel).join(' · ') : '';
+        if (actId === 'aksi-rapid-test' && reg?.tested) {
+          showFeedback('good', `<span class="li-ic">${SVGI('target')}</span><span><b>Tersingkap!</b> ${reg.asimtomatik} kasus tanpa gejala kini terlihat — sekarang cocokkan aksi dengan jenis penularannya.</span>`);
+        } else if (pat && pat.weaknesses.includes(actId)) {
+          actionStats.right += 1;
+          actionStats.rightByAction[actId] = (actionStats.rightByAction[actId] || 0) + 1;
+          showFeedback('good', `<span class="li-ic">${SVGI(PATHOGEN_ICONS[pat.id] || 'virus')}</span><span><b>Tepat sasaran.</b> ${PATHOGEN_EDU[pat.id]?.cure || ''}</span>`);
+        } else if (pat && TARGETED_ACTIONS.has(actId)) {
+          actionStats.wrong += 1;
+          actionStats.wrongByAction[actId] = (actionStats.wrongByAction[actId] || 0) + 1;
+          if (!actionStats.wrongExamples.includes(actionLabel(actId))) actionStats.wrongExamples.push(actionLabel(actId));
+          const immuneNote = pat.immunities.includes(actId)
+            ? `<b>${actionLabel(actId)} tidak mempan</b> terhadap ${pat.name} — penularannya bukan lewat jalur itu.`
+            : `<b>${actionLabel(actId)} kurang tepat</b> untuk ${pat.name}.`;
+          showFeedback('bad', `<span class="li-ic">${SVGI('statusKritis')}</span><span>${immuneNote} Gunakan ${weakLabels}.</span>`);
+        } else if (reg && reg.asimtomatik + reg.kritis === 0 && actId !== 'aksi-edukasi' && actId !== 'aksi-stimulus') {
+          showFeedback('info', `<span class="li-ic">${SVGI('info')}</span><span><b>Belum terkonfirmasi.</b> ${reg.name} tampak aman — simpan kas untuk wilayah yang benar-benar terjangkit.</span>`);
+        } else if (!pat && reg && actId !== 'aksi-rapid-test') {
+          showFeedback('info', `<span class="li-ic">${SVGI('virus')}</span><span><b>Patogen belum teridentifikasi.</b> Jalankan Posko Rapid Test dulu agar tahu jalur penularannya.</span>`);
+        }
+      }
+      // A pathogen identified for the first time opens its 3-step education card.
+      const fresh = K.S.regions.find((r) => r.tested && r.pathogen && !seenPathogens.has(r.pathogen));
+      if (fresh) {
+        for (const r of K.S.regions) if (r.tested && r.pathogen) seenPathogens.add(r.pathogen);
+        showEduCard(fresh.pathogen);
+      }
+      const events = K.S.events || [];
+      for (const e of events) {
         if (e.kind === 'alert' || e.kind === 'eradicated') {
           ceremony.textContent = K.S.alerts[0]?.text || '';
           ceremony.classList.remove('go');
@@ -879,11 +1575,25 @@
           ceremony.classList.add('go');
         }
       }
+      // Each kind of move gets its own cue, so the console can be read with eyes on the map.
+      if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
+      else if (events.some((e) => e.kind === 'alert')) SFX.play('alert');
+      else if (action?.id === 'tunggu') SFX.play('day');
+      else if (action?.id?.startsWith('pilih-')) SFX.play('select');
+      else if (action?.id?.startsWith('tab-')) SFX.play('tab');
+      else SFX.play('action');
     }
     layout();
+    const soundStatus = K.api.status();
+    if (soundStatus !== lastSoundStatus) {
+      lastSoundStatus = soundStatus;
+      if (soundStatus === 'won') SFX.play('win');
+      else if (soundStatus === 'lost') SFX.play('lose');
+    }
   });
 
   function frame(now) {
+    easeHudNumbers();
     drawWorld(now);
     const interval = SPEED_MS[simSpeed] || 0;
     if (!FAST && interval > 0 && flow === 'playing' && K.S?.userActed && K.api.status() === 'playing' && guideModal.hidden) {

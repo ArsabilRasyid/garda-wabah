@@ -15,7 +15,10 @@
 
   <header id="hud" class="band top" data-ga-hud>
     <div class="brand-box">
-      <h1 data-ga-copy="title" data-i18n="title">Garda Wabah</h1>
+      <span class="brand-line">
+        <span id="brand-mark" class="brand-mark" aria-hidden="true"></span>
+        <h1 data-ga-copy="title" data-i18n="title">Garda Wabah</h1>
+      </span>
       <p class="sub" data-ga-copy="subtitle" data-i18n="subtitle">Komando Pengendalian Wabah Global</p>
       <p id="goal" class="goal-line" data-ga-goal="main"></p>
     </div>
@@ -50,8 +53,11 @@
         <button type="button" class="spd-btn" data-speed="3x" data-i18n="speed.3x">3x</button>
       </div>
       <div id="hud-actions"></div>
-      <button type="button" id="btn-guide" class="ctrl-btn" data-i18n="action.guide">? Panduan</button>
-      <button type="button" id="pause" class="ga-button ctrl-btn" data-ga-ui="pause" data-i18n="action.pause">Menu Jeda</button>
+      <button type="button" id="btn-sound" class="ctrl-btn icon-btn" aria-pressed="true" aria-label="Suara efek" title="Suara efek">
+        <span id="sound-icon" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="btn-guide" class="ctrl-btn" data-i18n="action.guide">Panduan Wabah</button>
+      <button type="button" id="pause" class="ga-button ctrl-btn" data-ga-ui="pause" data-i18n="action.pause" aria-label="Menu Jeda">Menu Jeda</button>
     </div>
   </header>
 
@@ -61,11 +67,31 @@
       <button type="button" id="btn-skip-tutorial" class="skip-btn" data-i18n="action.skipTutorial">Lewati Tutorial</button>
     </div>
     <div id="alert-banner" class="alert-banner" role="status" aria-live="polite" hidden></div>
+    <div id="action-feedback" class="action-feedback" role="status" aria-live="polite" hidden></div>
   </div>
+
+  <aside id="region-card" class="region-card" hidden aria-label="Detail wilayah">
+    <div class="region-card-head">
+      <span id="confirm-pill" class="confirm-pill" hidden></span>
+      <button type="button" id="btn-close-region" class="region-close" aria-label="Tutup detail wilayah">✕</button>
+    </div>
+    <span id="region-summary-text"></span>
+    <button type="button" id="btn-edu-region" class="ctrl-btn edu-btn" hidden></button>
+  </aside>
+
+  <aside id="edu-card" class="edu-card" hidden aria-live="polite" aria-label="Kartu edukasi wabah">
+    <div class="edu-head">
+      <strong id="edu-title"></strong>
+      <button type="button" id="btn-close-edu" class="region-close" aria-label="Tutup kartu edukasi">✕</button>
+    </div>
+    <p id="edu-real" class="edu-real"></p>
+    <div class="edu-step"><span class="edu-badge sebab">1 · SEBAB MUNCULNYA</span><p id="edu-cause"></p></div>
+    <div class="edu-step"><span class="edu-badge penularan">2 · PENYEBAB PENULARAN</span><p id="edu-spread"></p></div>
+    <div class="edu-step"><span class="edu-badge atasi">3 · CARA ATASI &amp; LOGIKANYA</span><p id="edu-cure"></p></div>
+  </aside>
 
   <footer id="console" class="band bottom">
     <div class="console-top">
-      <div id="region-summary" class="region-summary"><span id="confirm-pill" class="confirm-pill" hidden></span><span id="region-summary-text"></span></div>
       <div id="tab-row" class="tab-row" role="tablist"></div>
     </div>
     <div id="action-row" class="action-row"></div>
@@ -73,7 +99,7 @@
   </footer>
 
   <dialog id="guide-modal" class="guide-modal" hidden>
-    <h2 data-i18n="guide.title">Panduan Komandan Garda Wabah</h2>
+    <h2>Panduan Wabah</h2>
     <div class="guide-grid">
       <div>
         <h3>Kode Warna Wilayah</h3>
@@ -82,14 +108,49 @@
         <p>Sehat, Tanpa Gejala (tersembunyi ??? sebelum Posko Rapid Test), Sakit Kritis, dan Imun/Sembuh.</p>
       </div>
       <div>
-        <h3>6 Tipe Wabah &amp; Strategi</h3>
-        <p>Flu Mutan (Masker &amp; Screening) · Kolera Hiper (Sterilisasi Air, kebal masker) · Demam Vektor (Fogging Tropis) · Spora Klandestin (Dekontaminasi Total) · Virus Zoonosis (ICU &amp; Antivirus) · Patogen Hibrida (Rotasi aksi lintas tab).</p>
+        <h3>Gesur Cepat</h3>
+        <p>Klik wilayah untuk detail · klik area kosong untuk menutup · arahkan kursor ke tombol aksi untuk kartu info · partikel biru = udara, hijau = air/laut, kuning = darat/vektor.</p>
       </div>
     </div>
+    <h3 class="guide-pathogen-title">6 Wabah: Sebab · Penularan · Cara Atasi</h3>
+    <div id="guide-pathogens" class="guide-pathogens"></div>
     <button type="button" id="btn-close-guide" class="ctrl-btn" data-i18n="guide.close">Tutup Panduan</button>
   </dialog>
 
   <section id="ready-screen" class="run-overlay">
+    <div class="scene-art" aria-hidden="true">
+      <svg viewBox="0 0 760 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="sceneGlow" cx="50%" cy="42%" r="62%">
+            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#22D3EE" stop-opacity="0.05" />
+            <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="380" cy="210" r="250" fill="url(#sceneGlow)" />
+        <g fill="none" stroke="#22D3EE" stroke-opacity="0.16" stroke-width="1.2">
+          <circle cx="380" cy="210" r="96" />
+          <circle cx="380" cy="210" r="150" stroke-dasharray="5 9" />
+          <circle cx="380" cy="210" r="210" stroke-opacity="0.09" />
+          <path d="M380 0v420M170 210h420" stroke-opacity="0.08" />
+        </g>
+        <g stroke="#22D3EE" stroke-opacity="0.3" stroke-width="2" fill="none" stroke-linecap="round">
+          <circle cx="380" cy="196" r="34" />
+          <path d="M380 148v20M380 224v20M332 196h20M408 196h20M346 162l14 14M400 216l14 14M414 162l-14 14M360 216l-14 14" />
+        </g>
+        <g stroke="#F97316" stroke-opacity="0.4" stroke-width="1.6" fill="none">
+          <circle cx="176" cy="330" r="15" />
+          <path d="M176 309v9M176 342v9M155 330h9M188 330h9" />
+          <circle cx="592" cy="112" r="11" />
+          <path d="M592 95v7M592 122v7M575 112h7M602 112h7" />
+          <circle cx="614" cy="352" r="9" />
+          <path d="M614 338v6M614 360v6M600 352h6M622 352h6" />
+        </g>
+        <g fill="none" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1">
+          <path d="M62 452h636M92 452v-18M212 452v-12M332 452v-18M452 452v-12M572 452v-18M692 452v-12" />
+        </g>
+      </svg>
+    </div>
     <div class="ready-card">
       <h2 data-ga-copy="title" data-i18n="title">Garda Wabah</h2>
       <p class="ready-sub" data-ga-copy="subtitle" data-i18n="subtitle">Komando Pengendalian Wabah Global</p>
@@ -108,6 +169,7 @@
     <p>Waktu simulasi berhenti. Lanjutkan operasi atau mulai ulang dari Hari 1.</p>
     <div class="end-buttons">
       <button type="button" id="btn-resume" class="ctrl-btn primary" data-ga-ui="resume">Lanjutkan</button>
+      <button type="button" id="btn-sound-menu" class="ctrl-btn" aria-pressed="true">Suara: Aktif</button>
       <button type="button" id="btn-reset" class="ctrl-btn" data-ga-ui="reset">Mulai Ulang</button>
     </div>
   </dialog>
@@ -122,6 +184,7 @@
         <svg id="end-chart" viewBox="0 0 460 150" aria-label="Grafik Kurva Infeksi dan Kesembuhan"></svg>
       </div>
       <div id="end-eradicated" class="end-eradicated"></div>
+      <section id="end-analysis" class="end-analysis" aria-live="polite" hidden></section>
       <section data-ga-history-container hidden></section>
       <div class="end-buttons">
         <button type="button" id="btn-continue-endless" class="ctrl-btn" hidden data-i18n="action.continueEndless">Lanjut Mode Endless</button>
@@ -135,6 +198,8 @@
   <script src="ga-kernel.js"></script>
   <script src="rules.js"></script>
   <script src="i18n.js"></script>
+  <script src="icons.js"></script>
+  <script src="sfx.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
