@@ -1,0 +1,149 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "tab-lingkungan",
+    "seed": 1,
+    "prefix": [],
+    "action": "tab-lingkungan"
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "tab-lingkungan",
+    "seed": 1,
+    "prefix": [],
+    "action": "tab-lingkungan",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\tab-lingkungan.motion.replay.json",
+    "actionKey": [
+      "tahap-1-dasar",
+      "tab-lingkungan"
+    ],
+    "perf": {
+      "frames": 55,
+      "p95Ms": 17.799999998882413,
+      "maxGapMs": 18.40000000037253
+    },
+    "timingTrials": [
+      {
+        "frames": 55,
+        "p95Ms": 17.799999998882413,
+        "maxGapMs": 18.40000000037253
+      }
+    ],
+    "normal": [
+      {
+        "ms": 32,
+        "cue": 51525,
+        "motion": 51525,
+        "idleMotion": 1979
+      },
+      {
+        "ms": 64,
+        "cue": 51569,
+        "motion": 512,
+        "idleMotion": 1958
+      },
+      {
+        "ms": 96,
+        "cue": 51577,
+        "motion": 593,
+        "idleMotion": 1980
+      },
+      {
+        "ms": 160,
+        "cue": 51455,
+        "motion": 1008,
+        "idleMotion": 3810
+      },
+      {
+        "ms": 224,
+        "cue": 51237,
+        "motion": 1202,
+        "idleMotion": 3860
+      },
+      {
+        "ms": 304,
+        "cue": 50780,
+        "motion": 1420,
+        "idleMotion": 4760
+      },
+      {
+        "ms": 600,
+        "cue": 48685,
+        "motion": 1289,
+        "idleMotion": 15349
+      },
+      {
+        "ms": 1008,
+        "cue": 48610,
+        "motion": 548,
+        "idleMotion": 18169
+      }
+    ],
+    "reduced": [
+      {
+        "ms": 32,
+        "cue": 51163,
+        "motion": 51163,
+        "idleMotion": 0
+      },
+      {
+        "ms": 64,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 96,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 160,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 224,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 304,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 600,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 1008,
+        "cue": 51163,
+        "motion": 0,
+        "idleMotion": 0
+      }
+    ],
+    "baseline": [
+      0,
+      0
+    ],
+    "minimum": 52,
+    "motionDensity": {
+      "idle": 1,
+      "action": 1
+    },
+    "reducedPeak": 0,
+    "problems": [],
+    "browserMs": 8510
+  }
+}

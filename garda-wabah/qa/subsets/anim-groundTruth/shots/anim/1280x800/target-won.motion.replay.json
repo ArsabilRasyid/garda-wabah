@@ -1,0 +1,565 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "target-won",
+    "seed": 5,
+    "prefix": [
+      "pilih-nusantara",
+      "tab-lingkungan",
+      "aksi-masker",
+      "aksi-masker",
+      "aksi-masker",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "pilih-meko",
+      "aksi-air",
+      "aksi-air",
+      "aksi-air",
+      "pilih-sela",
+      "aksi-air",
+      "pilih-meko",
+      "tab-medis",
+      "aksi-antivirus",
+      "aksi-antivirus"
+    ],
+    "action": "aksi-antivirus",
+    "terminal": "won",
+    "target": {
+      "selector": "#world"
+    }
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "target-won",
+    "seed": 5,
+    "prefix": [
+      "pilih-nusantara",
+      "tab-lingkungan",
+      "aksi-masker",
+      "aksi-masker",
+      "aksi-masker",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "tunggu",
+      "pilih-meko",
+      "aksi-air",
+      "aksi-air",
+      "aksi-air",
+      "pilih-sela",
+      "aksi-air",
+      "pilih-meko",
+      "tab-medis",
+      "aksi-antivirus",
+      "aksi-antivirus"
+    ],
+    "action": "aksi-antivirus",
+    "terminal": "won",
+    "target": {
+      "selector": "#world"
+    },
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\target-won.motion.replay.json",
+    "actionKey": [
+      "tahap-2-mutasi",
+      "aksi-antivirus"
+    ],
+    "perf": {
+      "frames": 55,
+      "p95Ms": 17.90000000037253,
+      "maxGapMs": 18.40000000037253
+    },
+    "timingTrials": [
+      {
+        "frames": 55,
+        "p95Ms": 17.90000000037253,
+        "maxGapMs": 18.40000000037253
+      }
+    ],
+    "normal": [
+      {
+        "ms": 32,
+        "cue": 257580,
+        "motion": 257580,
+        "idleMotion": 1998
+      },
+      {
+        "ms": 64,
+        "cue": 257500,
+        "motion": 1506,
+        "idleMotion": 2109
+      },
+      {
+        "ms": 96,
+        "cue": 257495,
+        "motion": 1225,
+        "idleMotion": 1949
+      },
+      {
+        "ms": 160,
+        "cue": 257296,
+        "motion": 2754,
+        "idleMotion": 4389
+      },
+      {
+        "ms": 224,
+        "cue": 256810,
+        "motion": 2593,
+        "idleMotion": 4403
+      },
+      {
+        "ms": 304,
+        "cue": 256972,
+        "motion": 2956,
+        "idleMotion": 5342
+      },
+      {
+        "ms": 600,
+        "cue": 256878,
+        "motion": 8122,
+        "idleMotion": 17432
+      },
+      {
+        "ms": 1008,
+        "cue": 256869,
+        "motion": 9226,
+        "idleMotion": 21611
+      }
+    ],
+    "reduced": [
+      {
+        "ms": 32,
+        "cue": 251650,
+        "motion": 251650,
+        "idleMotion": 0
+      },
+      {
+        "ms": 64,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 96,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 160,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 224,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 304,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 600,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 1008,
+        "cue": 251650,
+        "motion": 0,
+        "idleMotion": 0
+      }
+    ],
+    "baseline": [
+      0,
+      0
+    ],
+    "minimum": 52,
+    "motionDensity": {
+      "idle": 1,
+      "action": 1
+    },
+    "reducedPeak": 0,
+    "problems": [],
+    "browserMs": 95779,
+    "targetEvidence": {
+      "id": "target-won",
+      "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\target-won.target.replay.json",
+      "browserMs": 193651,
+      "problems": [],
+      "modes": {
+        "normal": {
+          "firstChangeMs": 17.994873046875,
+          "switchedMs": null,
+          "rows": [
+            {
+              "ms": 17.994873046875,
+              "cue": 8904,
+              "actedCue": 8904,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 32,
+              "cue": 2386,
+              "actedCue": 8904,
+              "quietCue": 8966,
+              "motion": 8966
+            },
+            {
+              "ms": 34.660888671875,
+              "cue": 268052,
+              "actedCue": 269558,
+              "quietCue": 8966,
+              "motion": 267609
+            },
+            {
+              "ms": 51.326904296875,
+              "cue": 268150,
+              "actedCue": 269952,
+              "quietCue": 9932,
+              "motion": 783
+            },
+            {
+              "ms": 64,
+              "cue": 268108,
+              "actedCue": 269952,
+              "quietCue": 10959,
+              "motion": 1361
+            },
+            {
+              "ms": 67.992919921875,
+              "cue": 268218,
+              "actedCue": 270390,
+              "quietCue": 10959,
+              "motion": 284
+            },
+            {
+              "ms": 84.658935546875,
+              "cue": 268243,
+              "actedCue": 270806,
+              "quietCue": 11944,
+              "motion": 892
+            },
+            {
+              "ms": 96,
+              "cue": 268102,
+              "actedCue": 270806,
+              "quietCue": 12817,
+              "motion": 1014
+            },
+            {
+              "ms": 160,
+              "cue": 268022,
+              "actedCue": 272338,
+              "quietCue": 16167,
+              "motion": 3415
+            },
+            {
+              "ms": 224,
+              "cue": 267022,
+              "actedCue": 273524,
+              "quietCue": 19083,
+              "motion": 3043
+            },
+            {
+              "ms": 304,
+              "cue": 266373,
+              "actedCue": 275679,
+              "quietCue": 20915,
+              "motion": 2581
+            },
+            {
+              "ms": 600,
+              "cue": 261426,
+              "actedCue": 278149,
+              "quietCue": 22770,
+              "motion": 8323
+            },
+            {
+              "ms": 1008,
+              "cue": 258624,
+              "actedCue": 277388,
+              "quietCue": 18624,
+              "motion": 9048
+            }
+          ],
+          "settledCue": 258485,
+          "minimum": 52,
+          "clip": {
+            "left": 0,
+            "top": 0,
+            "width": 1280,
+            "height": 800
+          },
+          "source": "compositor frame",
+          "switchedBaseline": null,
+          "point": {
+            "x": 482.1796875,
+            "y": 745.8046875
+          },
+          "status": "won"
+        },
+        "reduced": {
+          "firstChangeMs": 40.515869140625,
+          "switchedMs": null,
+          "rows": [
+            {
+              "ms": 23.849853515625,
+              "cue": 0,
+              "actedCue": 0,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 32,
+              "cue": 0,
+              "actedCue": 0,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 40.515869140625,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 251713
+            },
+            {
+              "ms": 57.18212890625,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 64,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 73.847900390625,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 90.513916015625,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 96,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 160,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 224,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 304,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 600,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            },
+            {
+              "ms": 1008,
+              "cue": 251713,
+              "actedCue": 251713,
+              "quietCue": 0,
+              "motion": 0
+            }
+          ],
+          "settledCue": 251713,
+          "minimum": 52,
+          "clip": {
+            "left": 0,
+            "top": 0,
+            "width": 1280,
+            "height": 800
+          },
+          "source": "compositor frame",
+          "switchedBaseline": null,
+          "point": {
+            "x": 482.1796875,
+            "y": 745.8046875
+          },
+          "status": "won"
+        },
+        "live setting change": {
+          "firstChangeMs": null,
+          "switchedMs": 64.599853515625,
+          "rows": [
+            {
+              "ms": 30.470703125,
+              "cue": 1653,
+              "actedCue": 10054,
+              "quietCue": 9041,
+              "motion": 0
+            },
+            {
+              "ms": 32,
+              "cue": 1653,
+              "actedCue": 10054,
+              "quietCue": 9041,
+              "motion": 0
+            },
+            {
+              "ms": 47.137939453125,
+              "cue": 267664,
+              "actedCue": 269934,
+              "quietCue": 10082,
+              "motion": 267817
+            },
+            {
+              "ms": 63.8037109375,
+              "cue": 267824,
+              "actedCue": 270375,
+              "quietCue": 11144,
+              "motion": 1636
+            },
+            {
+              "ms": 64,
+              "cue": 267824,
+              "actedCue": 270375,
+              "quietCue": 11144,
+              "motion": 0
+            },
+            {
+              "ms": 80.4697265625,
+              "cue": 251928,
+              "actedCue": 270806,
+              "quietCue": 18617,
+              "motion": 17257
+            },
+            {
+              "ms": 96,
+              "cue": 251928,
+              "actedCue": 270806,
+              "quietCue": 18617,
+              "motion": 0
+            },
+            {
+              "ms": 97.135986328125,
+              "cue": 252188,
+              "actedCue": 278750,
+              "quietCue": 18617,
+              "motion": 811
+            },
+            {
+              "ms": 160,
+              "cue": 252188,
+              "actedCue": 278750,
+              "quietCue": 18617,
+              "motion": 0
+            },
+            {
+              "ms": 224,
+              "cue": 252188,
+              "actedCue": 278750,
+              "quietCue": 18617,
+              "motion": 0
+            },
+            {
+              "ms": 304,
+              "cue": 252188,
+              "actedCue": 278750,
+              "quietCue": 18617,
+              "motion": 0
+            },
+            {
+              "ms": 600,
+              "cue": 252188,
+              "actedCue": 278750,
+              "quietCue": 18617,
+              "motion": 0
+            },
+            {
+              "ms": 1008,
+              "cue": 252188,
+              "actedCue": 278750,
+              "quietCue": 18617,
+              "motion": 0
+            }
+          ],
+          "settledCue": 252188,
+          "minimum": 52,
+          "clip": {
+            "left": 0,
+            "top": 0,
+            "width": 1280,
+            "height": 800
+          },
+          "source": "compositor frame",
+          "switchedBaseline": 97.135986328125,
+          "point": {
+            "x": 482.1796875,
+            "y": 745.8046875
+          },
+          "status": "won"
+        }
+      },
+      "outcome": "won",
+      "firstChangeMs": 17.994873046875
+    }
+  }
+}

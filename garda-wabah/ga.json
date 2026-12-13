@@ -23,7 +23,7 @@
     "episodes": 12,
     "randomEpisodes": 40,
     "idleEpisodes": 6,
-    "maxSteps": 360,
+    "maxSteps": 900,
     "minWinSteps": 18,
     "rollouts": 4,
     "rolloutDepth": 20
@@ -293,6 +293,89 @@
           "tab-sosial"
         ],
         "action": "aksi-tim-cepat"
+      },
+      {
+        "id": "target-playing",
+        "seed": 1,
+        "prefix": [],
+        "action": "pilih-nusantara",
+        "nextAction": "pilih-amut",
+        "target": {
+          "selector": "#tutorial-text"
+        }
+      },
+      {
+        "id": "target-won",
+        "seed": 5,
+        "prefix": [
+          "pilih-nusantara",
+          "tab-lingkungan",
+          "aksi-masker",
+          "aksi-masker",
+          "aksi-masker",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "tunggu",
+          "pilih-meko",
+          "aksi-air",
+          "aksi-air",
+          "aksi-air",
+          "pilih-sela",
+          "aksi-air",
+          "pilih-meko",
+          "tab-medis",
+          "aksi-antivirus",
+          "aksi-antivirus"
+        ],
+        "action": "aksi-antivirus",
+        "terminal": "won",
+        "target": {
+          "selector": "#world"
+        }
+      },
+      {
+        "id": "target-lost",
+        "seed": 1,
+        "prefix": [
+          "tab-transportasi",
+          "aksi-lockdown",
+          "aksi-lockdown",
+          "tunggu",
+          "tunggu",
+          "aksi-lockdown",
+          "aksi-lockdown",
+          "tunggu",
+          "tunggu",
+          "aksi-lockdown",
+          "aksi-lockdown",
+          "tunggu",
+          "tunggu",
+          "aksi-lockdown",
+          "aksi-lockdown",
+          "tunggu",
+          "tunggu",
+          "aksi-lockdown",
+          "aksi-lockdown",
+          "tunggu",
+          "tunggu"
+        ],
+        "action": "aksi-lockdown",
+        "terminal": "lost",
+        "target": {
+          "selector": "#world"
+        }
       }
     ]
   },

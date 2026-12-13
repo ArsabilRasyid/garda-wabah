@@ -1,0 +1,327 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "target-lost",
+    "seed": 1,
+    "prefix": [
+      "tab-transportasi",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu"
+    ],
+    "action": "aksi-lockdown",
+    "terminal": "lost",
+    "target": {
+      "selector": "#world"
+    }
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "target-lost",
+    "seed": 1,
+    "prefix": [
+      "tab-transportasi",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu"
+    ],
+    "action": "aksi-lockdown",
+    "terminal": "lost",
+    "target": {
+      "selector": "#world"
+    },
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\target-lost.motion.replay.json",
+    "actionKey": [
+      "tahap-1-dasar",
+      "aksi-lockdown"
+    ],
+    "perf": {
+      "frames": 55,
+      "p95Ms": 18,
+      "maxGapMs": 18
+    },
+    "timingTrials": [
+      {
+        "frames": 55,
+        "p95Ms": 18,
+        "maxGapMs": 18
+      }
+    ],
+    "normal": [
+      {
+        "ms": 32,
+        "cue": 721611,
+        "motion": 721611,
+        "idleMotion": 2136
+      },
+      {
+        "ms": 64,
+        "cue": 721517,
+        "motion": 1571,
+        "idleMotion": 2030
+      },
+      {
+        "ms": 96,
+        "cue": 721598,
+        "motion": 1516,
+        "idleMotion": 2106
+      },
+      {
+        "ms": 160,
+        "cue": 721695,
+        "motion": 2805,
+        "idleMotion": 3911
+      },
+      {
+        "ms": 224,
+        "cue": 721659,
+        "motion": 2692,
+        "idleMotion": 3736
+      },
+      {
+        "ms": 304,
+        "cue": 721789,
+        "motion": 3109,
+        "idleMotion": 4657
+      },
+      {
+        "ms": 600,
+        "cue": 723081,
+        "motion": 9108,
+        "idleMotion": 15269
+      },
+      {
+        "ms": 1008,
+        "cue": 722683,
+        "motion": 10483,
+        "idleMotion": 18939
+      }
+    ],
+    "reduced": [
+      {
+        "ms": 32,
+        "cue": 719962,
+        "motion": 719962,
+        "idleMotion": 0
+      },
+      {
+        "ms": 64,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 96,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 160,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 224,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 304,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 600,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 1008,
+        "cue": 719962,
+        "motion": 0,
+        "idleMotion": 0
+      }
+    ],
+    "baseline": [
+      0,
+      0
+    ],
+    "minimum": 52,
+    "motionDensity": {
+      "idle": 1,
+      "action": 1
+    },
+    "reducedPeak": 0,
+    "problems": [
+      "no accepted target change by 96 ms"
+    ],
+    "browserMs": 64816,
+    "targetEvidence": {
+      "id": "target-lost",
+      "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\target-lost.target.replay.json",
+      "browserMs": 46221,
+      "problems": [
+        "no accepted target change by 96 ms"
+      ],
+      "modes": {
+        "normal": {
+          "firstChangeMs": null,
+          "switchedMs": null,
+          "rows": [
+            {
+              "ms": 27.767822265625,
+              "cue": 14553,
+              "actedCue": 10921,
+              "quietCue": 9778,
+              "motion": 0
+            },
+            {
+              "ms": 32,
+              "cue": 14553,
+              "actedCue": 10921,
+              "quietCue": 9778,
+              "motion": 0
+            },
+            {
+              "ms": 44.433837890625,
+              "cue": 564626,
+              "actedCue": 565254,
+              "quietCue": 10939,
+              "motion": 564168
+            },
+            {
+              "ms": 61.10009765625,
+              "cue": 564646,
+              "actedCue": 565329,
+              "quietCue": 12261,
+              "motion": 2294
+            },
+            {
+              "ms": 64,
+              "cue": 564646,
+              "actedCue": 565329,
+              "quietCue": 12261,
+              "motion": 0
+            },
+            {
+              "ms": 77.765869140625,
+              "cue": 564613,
+              "actedCue": 565347,
+              "quietCue": 13523,
+              "motion": 2386
+            },
+            {
+              "ms": 94.431884765625,
+              "cue": 564716,
+              "actedCue": 565314,
+              "quietCue": 14630,
+              "motion": 2256
+            },
+            {
+              "ms": 96,
+              "cue": 564716,
+              "actedCue": 565314,
+              "quietCue": 14630,
+              "motion": 0
+            },
+            {
+              "ms": 160,
+              "cue": 564944,
+              "actedCue": 565100,
+              "quietCue": 19421,
+              "motion": 6951
+            },
+            {
+              "ms": 224,
+              "cue": 565987,
+              "actedCue": 564546,
+              "quietCue": 24119,
+              "motion": 7233
+            },
+            {
+              "ms": 304,
+              "cue": 567557,
+              "actedCue": 563628,
+              "quietCue": 29222,
+              "motion": 9050
+            },
+            {
+              "ms": 600,
+              "cue": 573752,
+              "actedCue": 562673,
+              "quietCue": 37587,
+              "motion": 16450
+            },
+            {
+              "ms": 1008,
+              "cue": 575115,
+              "actedCue": 563336,
+              "quietCue": 31000,
+              "motion": 16682
+            }
+          ],
+          "settledCue": 574920,
+          "minimum": 52,
+          "clip": {
+            "left": 0,
+            "top": 0,
+            "width": 1280,
+            "height": 800
+          },
+          "source": "compositor frame",
+          "switchedBaseline": null,
+          "point": {
+            "x": 493.8359375,
+            "y": 761.203125
+          },
+          "status": "lost"
+        }
+      },
+      "outcome": "lost",
+      "firstChangeMs": null
+    }
+  }
+}

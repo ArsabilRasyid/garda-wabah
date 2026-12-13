@@ -1,0 +1,149 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "region-atla",
+    "seed": 1,
+    "prefix": [],
+    "action": "pilih-atla"
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "region-atla",
+    "seed": 1,
+    "prefix": [],
+    "action": "pilih-atla",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\region-atla.motion.replay.json",
+    "actionKey": [
+      "tahap-1-dasar",
+      "pilih-atla"
+    ],
+    "perf": {
+      "frames": 55,
+      "p95Ms": 18.09999999962747,
+      "maxGapMs": 18.299999998882413
+    },
+    "timingTrials": [
+      {
+        "frames": 55,
+        "p95Ms": 18.09999999962747,
+        "maxGapMs": 18.299999998882413
+      }
+    ],
+    "normal": [
+      {
+        "ms": 32,
+        "cue": 81215,
+        "motion": 81215,
+        "idleMotion": 1979
+      },
+      {
+        "ms": 64,
+        "cue": 81271,
+        "motion": 696,
+        "idleMotion": 1958
+      },
+      {
+        "ms": 96,
+        "cue": 81117,
+        "motion": 750,
+        "idleMotion": 1980
+      },
+      {
+        "ms": 160,
+        "cue": 81333,
+        "motion": 1171,
+        "idleMotion": 3810
+      },
+      {
+        "ms": 224,
+        "cue": 81709,
+        "motion": 1310,
+        "idleMotion": 3860
+      },
+      {
+        "ms": 304,
+        "cue": 81857,
+        "motion": 1521,
+        "idleMotion": 4760
+      },
+      {
+        "ms": 600,
+        "cue": 81931,
+        "motion": 1637,
+        "idleMotion": 15349
+      },
+      {
+        "ms": 1008,
+        "cue": 80935,
+        "motion": 1079,
+        "idleMotion": 18169
+      }
+    ],
+    "reduced": [
+      {
+        "ms": 32,
+        "cue": 83611,
+        "motion": 83611,
+        "idleMotion": 0
+      },
+      {
+        "ms": 64,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 96,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 160,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 224,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 304,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 600,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      },
+      {
+        "ms": 1008,
+        "cue": 83611,
+        "motion": 0,
+        "idleMotion": 0
+      }
+    ],
+    "baseline": [
+      0,
+      0
+    ],
+    "minimum": 52,
+    "motionDensity": {
+      "idle": 1,
+      "action": 1
+    },
+    "reducedPeak": 0,
+    "problems": [],
+    "browserMs": 8281
+  }
+}

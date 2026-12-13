@@ -196,8 +196,11 @@
     const tight = currentMode === 'landscape';
     safeBand = {
       top: Math.ceil(topEdge + (tight ? 26 : compactPhone ? 32 : currentMode === 'phone' ? 34 : 30)),
-      bottom: Math.floor(consoleRect.top - (tight ? 28 : compactPhone ? 40 : currentMode === 'phone' ? 34 : 26)),
+      // Landscape labels hang below the dot, so the centre band stops above them
+      // instead of letting a label land on the tab row.
+      bottom: Math.floor(consoleRect.top - (tight ? 53 : compactPhone ? 40 : currentMode === 'phone' ? 34 : 26)),
     };
+    window.__GA_BAND__ = { top: safeBand.top, bottom: safeBand.bottom, consoleTop: Math.round(consoleRect.top), mode: currentMode, tight };
   }
 
   function regionPos(r, index = 0) {
@@ -212,14 +215,20 @@
       };
     }
     if (currentMode === 'landscape') {
+      const topY = safeBand.top;
+      const span = safeBand.bottom - topY;
+      if (span < 52) {
+        // One row of twelve keeps every 44px target out of the tab row when the
+        // sideways HUD leaves less than two rows of map band.
+        const colW = (cam.W - 88) / 11;
+        return { x: 44 + index * colW, y: topY + Math.max(0, span) / 2 };
+      }
       const col = index % 6;
       const row = Math.floor(index / 6);
       const colW = (cam.W - 140) / 5;
-      const topY = safeBand.top;
-      const span = Math.max(52, safeBand.bottom - topY);
       return {
         x: 70 + col * colW,
-        y: topY + row * span,
+        y: row ? safeBand.bottom : topY,
       };
     }
     const rawX = cam.ox + r.x * cam.s;
@@ -417,6 +426,17 @@
         g.fillStyle = '#22D3EE';
         g.fillRect(p.x + 11, p.y - 16, 9, 9);
       }
+
+      // Persistent defence pips: masking, water, fogging, decontamination,
+      // screening and antivirals each light one block. They stay visible without
+      // motion, so the world still answers an order under reduced motion.
+      const defences = (r.maskLevel > 0 ? 1 : 0) + (r.waterLevel > 0 ? 1 : 0)
+        + (r.foggingLevel > 0 ? 1 : 0) + (r.deconLevel > 0 ? 1 : 0)
+        + (r.screening ? 1 : 0) + ((r.antiviralDays || 0) > 0 ? 1 : 0);
+      for (let di = 0; di < defences; di++) {
+        g.fillStyle = di % 2 ? '#A5F3FC' : '#22D3EE';
+        g.fillRect(p.x - 26 + di * 11, p.y + 14, 9, 9);
+      }
     }
 
     if (lastActionFeedback && !reducedMotion.matches) {
@@ -440,8 +460,11 @@
       g.fillStyle = 'rgba(34, 197, 94, 0.14)';
       g.fillRect(0, 0, cam.W, cam.H);
     } else if (st === 'lost') {
-      g.fillStyle = 'rgba(239, 68, 68, 0.18)';
+      g.fillStyle = 'rgba(239, 68, 68, 0.32)';
       g.fillRect(0, 0, cam.W, cam.H);
+      g.strokeStyle = '#F87171';
+      g.lineWidth = 8;
+      g.strokeRect(4, 4, cam.W - 8, cam.H - 8);
     }
   }
 
@@ -582,7 +605,9 @@
       btn.type = 'button';
       btn.className = 'act-btn';
       btn.setAttribute('data-ga-action', act.id);
-      btn.disabled = S.cash < 0 || st !== 'playing';
+      // An operation costs cash up front; keep the button visible with its info card
+      // but disabled until the treasury can pay for it.
+      btn.disabled = st !== 'playing' || S.cash < act.cost;
       if (S.userActed && S.tutorialStep === 2 && act.id === 'aksi-rapid-test' && !sel.tested) {
         const prompt = document.createElement('span');
         prompt.className = 'prompt-pill';
@@ -650,9 +675,10 @@
       lbl.dataset.gaPreview = '';
       lbl.dataset.gaImpact = r.statusColor === 'aman' ? 'low' : r.statusColor === 'waspada' ? 'medium' : 'high';
       const nameLine = document.createElement('span');
-      // Phone columns are only ~140px apart; the short name keeps the label on one line and
-      // inside its own row, while desktop and landscape keep the full region name.
-      nameLine.textContent = currentMode === 'phone' ? t(`region.short.${r.id}`) : r.name;
+      // Phone and sideways columns are narrow, so the short name keeps the label
+      // on one line inside its own slot.
+      const narrowName = currentMode === 'phone' || currentMode === 'landscape';
+      nameLine.textContent = narrowName ? t(`region.short.${r.id}`) : r.name;
       const statusLine = document.createElement('span');
       statusLine.className = 'node-status';
       statusLine.textContent = t(`status.${r.statusColor}`);
@@ -661,9 +687,9 @@
         const prompt = document.createElement('span');
         prompt.className = 'prompt-pill';
         prompt.dataset.gaPrompt = actionId;
-        prompt.textContent = 'Klik di sini';
-        // On phones the cue sits inside its label so it cannot cover the row above.
-        (currentMode === 'phone' ? lbl : b).append(prompt);
+        prompt.textContent = narrowName ? 'Klik' : 'Klik di sini';
+        // On narrow layouts the cue sits inside its label so it cannot cover the row above.
+        (narrowName ? lbl : b).append(prompt);
       }
       b.append(lbl);
       hotspots.append(b);
@@ -842,7 +868,6 @@
     }
     if (ev === 'step' && flow === 'ready') setFlow('playing');
     if (ev === 'step' && K.S) {
-      K.S.lastAction = action?.id;
       noteActorAction(action);
       lastActionFeedback = action?.at || K.S.selectedId;
       lastActionAt = performance.now();

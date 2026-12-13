@@ -16,10 +16,11 @@
       "id": "tahap-2-mutasi",
       "kind": "practise",
       "intendedDifficulty": 3,
-      "rules": ["K2", "K3", "K4"],
+      "rules": ["K2", "K3", "K4", "K5"],
       "newConcepts": [
         "Kemunculan wabah kedua berbeda patogen",
-        "Dekontaminasi spora dan kapasitas ICU"
+        "Dekontaminasi spora dan kapasitas ICU",
+        "Variasi intervensi sebelum patogen beradaptasi"
       ],
       "goal": "Tangani mutasi dan wabah kedua (Hari 16–35) secara paralel."
     },
@@ -34,5 +35,14 @@
       ],
       "goal": "Bertahan menghadapi Patogen Hibrida ganda di Hari 36+ tanpa kolaps kas atau kepanikan."
     }
-  ]
+  ],
+  "turnPressure": {
+    "turnPath": ["dayIndex"],
+    "pressurePath": ["crisisPressure"],
+    "checkpoints": [
+      { "turn": 0, "intendedDifficulty": 1 },
+      { "turn": 7, "intendedDifficulty": 3 },
+      { "turn": 14, "intendedDifficulty": 5 }
+    ]
+  }
 }

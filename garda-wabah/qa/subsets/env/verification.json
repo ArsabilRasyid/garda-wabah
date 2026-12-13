@@ -1,0 +1,1689 @@
+{
+  "version": 1,
+  "game": "garda-wabah",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-12T20:16:37.935Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "env": {
+      "status": "PASS",
+      "summary": "RL environment: trains outbreak-diagnosis-containment; 12 tasks verified across difficulty 1–3, difficulty window passed, no leaks, headless = browser over 40 steps",
+      "details": {
+        "problems": [],
+        "leak": {
+          "pass": true,
+          "variants": 3,
+          "leaks": []
+        },
+        "tasks": [
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 1,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 137
+            }
+          },
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 2,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 151
+            }
+          },
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 125
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 1,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 129
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 2,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 131
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 107
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 1,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 97
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 2,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 92
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 92
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 1,
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 114
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 2,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 99
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 3,
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 99
+            }
+          }
+        ],
+        "windows": [
+          {
+            "pass": true,
+            "scenario": null,
+            "split": "heldout",
+            "seats": [
+              "player"
+            ],
+            "curves": {
+              "random": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 13,
+                  "rate": 0.8125,
+                  "interval": [
+                    0.5699111903802586,
+                    0.9340840092857187
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 13
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 4,
+                  "rate": 0.25,
+                  "interval": [
+                    0.10182067491213048,
+                    0.49498316535508774
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 4
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ],
+              "greedy": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 13,
+                  "rate": 0.8125,
+                  "interval": [
+                    0.5699111903802586,
+                    0.9340840092857187
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 13
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 3,
+                  "rate": 0.1875,
+                  "interval": [
+                    0.06591599071428142,
+                    0.4300888096197414
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 3
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ],
+              "informed": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                }
+              ],
+              "trainedInformed": [
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 5,
+                  "rate": 0.3125,
+                  "interval": [
+                    0.14164643854782039,
+                    0.5559564416525933
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 5
+                    }
+                  }
+                },
+                {
+                  "difficulty": 3,
+                  "n": 16,
+                  "wins": 4,
+                  "rate": 0.25,
+                  "interval": [
+                    0.10182067491213048,
+                    0.49498316535508774
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 4
+                    }
+                  }
+                }
+              ]
+            },
+            "witnesses": [
+              {
+                "policy": "random",
+                "difficulty": 2,
+                "rate": 0.25,
+                "decline": {
+                  "easier": 1,
+                  "harder": 3,
+                  "easierOnly": 13,
+                  "harderOnly": 0,
+                  "pValue": 0.000244140625
+                }
+              }
+            ],
+            "competence": {
+              "informedOnly": 31,
+              "randomOnly": 0,
+              "pValue": 9.313225746154785e-10
+            },
+            "policySources": {
+              "random": "legal-random",
+              "greedy": "train-only immediate rewards",
+              "informed": "agents/informed.mjs",
+              "trainedInformed": "train-only verifier outcomes"
+            },
+            "declaredInformed": {
+              "file": "agents/informed.mjs",
+              "measurement": "curves.informed"
+            },
+            "band": [
+              0.2,
+              0.8
+            ],
+            "trainEpisodes": 48,
+            "heldoutEpisodesPerPolicyPerTier": 16,
+            "maxSteps": 900,
+            "elapsedMs": 31601
+          }
+        ],
+        "window": {
+          "pass": true,
+          "scenario": null,
+          "split": "heldout",
+          "seats": [
+            "player"
+          ],
+          "curves": {
+            "random": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 13,
+                "rate": 0.8125,
+                "interval": [
+                  0.5699111903802586,
+                  0.9340840092857187
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 13
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 4,
+                "rate": 0.25,
+                "interval": [
+                  0.10182067491213048,
+                  0.49498316535508774
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 4
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ],
+            "greedy": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 13,
+                "rate": 0.8125,
+                "interval": [
+                  0.5699111903802586,
+                  0.9340840092857187
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 13
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 3,
+                "rate": 0.1875,
+                "interval": [
+                  0.06591599071428142,
+                  0.4300888096197414
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 3
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ],
+            "informed": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              }
+            ],
+            "trainedInformed": [
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 5,
+                "rate": 0.3125,
+                "interval": [
+                  0.14164643854782039,
+                  0.5559564416525933
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 5
+                  }
+                }
+              },
+              {
+                "difficulty": 3,
+                "n": 16,
+                "wins": 4,
+                "rate": 0.25,
+                "interval": [
+                  0.10182067491213048,
+                  0.49498316535508774
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 4
+                  }
+                }
+              }
+            ]
+          },
+          "witnesses": [
+            {
+              "policy": "random",
+              "difficulty": 2,
+              "rate": 0.25,
+              "decline": {
+                "easier": 1,
+                "harder": 3,
+                "easierOnly": 13,
+                "harderOnly": 0,
+                "pValue": 0.000244140625
+              }
+            }
+          ],
+          "competence": {
+            "informedOnly": 31,
+            "randomOnly": 0,
+            "pValue": 9.313225746154785e-10
+          },
+          "policySources": {
+            "random": "legal-random",
+            "greedy": "train-only immediate rewards",
+            "informed": "agents/informed.mjs",
+            "trainedInformed": "train-only verifier outcomes"
+          },
+          "declaredInformed": {
+            "file": "agents/informed.mjs",
+            "measurement": "curves.informed"
+          },
+          "band": [
+            0.2,
+            0.8
+          ],
+          "trainEpisodes": 48,
+          "heldoutEpisodesPerPolicyPerTier": 16,
+          "maxSteps": 900,
+          "elapsedMs": 31601
+        },
+        "taskFamilies": {
+          "format": "ga.env.task-families.v1",
+          "familyFolds": null,
+          "sampleSeed": 349129,
+          "maxEpisodesPerSplitPerCell": 48,
+          "cells": [
+            {
+              "scenario": null,
+              "difficulty": 1,
+              "seeds": {
+                "train": [
+                  101821,
+                  127373,
+                  115249,
+                  176205,
+                  105822,
+                  161587,
+                  129626,
+                  185099,
+                  165617,
+                  133788,
+                  178505,
+                  164526,
+                  125661,
+                  134385,
+                  147820,
+                  122664,
+                  163838,
+                  180087,
+                  163669,
+                  119771,
+                  109457,
+                  104663,
+                  120719,
+                  149414,
+                  163939,
+                  169924,
+                  160422,
+                  132579,
+                  126977,
+                  134647,
+                  198575,
+                  183034,
+                  182309,
+                  194213,
+                  102420,
+                  122142,
+                  194135,
+                  143987,
+                  162361,
+                  176561,
+                  106747,
+                  107565,
+                  181835,
+                  115792,
+                  119888,
+                  178579,
+                  157734,
+                  192354
+                ],
+                "heldout": [
+                  401821,
+                  427373,
+                  415249,
+                  476205,
+                  405822,
+                  461587,
+                  429626,
+                  485099,
+                  465617,
+                  433788,
+                  478505,
+                  464526,
+                  425661,
+                  434385,
+                  447820,
+                  422664,
+                  463838,
+                  480087,
+                  463669,
+                  419771,
+                  409457,
+                  404663,
+                  420719,
+                  449414,
+                  463939,
+                  469924,
+                  460422,
+                  432579,
+                  426977,
+                  434647,
+                  498575,
+                  483034,
+                  482309,
+                  494213,
+                  402420,
+                  422142,
+                  494135,
+                  443987,
+                  462361,
+                  476561,
+                  406747,
+                  407565,
+                  481835,
+                  415792,
+                  419888,
+                  478579,
+                  457734,
+                  492354
+                ]
+              },
+              "support": {
+                "train": {
+                  "episodes": 48,
+                  "distinctTasks": 47,
+                  "fingerprints": [
+                    "sha256:0521dc5abe1348fa034b7ac0e60b46871c070914aa300d183e9add855ddf244e",
+                    "sha256:09579ff1c490d1daba1153958d44e1286e93b9426d84b5e36cbad96ec68627df",
+                    "sha256:0b37d90bfb619a863060eadb82ea1aa51e4bbc173f00c6e21f1f3ffda17499c9",
+                    "sha256:134b7e394397d3f62b94e877b2ce199201921ebf51a5da23994f2aafc0c9d820",
+                    "sha256:1839f26b83a253cafb20f63b35326890ee34d2c3de8b920f890b8743e2b558ce",
+                    "sha256:1ff6c6f45811898474f70d1695b3b04690543127a9723ed3c6eb93af4d5b2843",
+                    "sha256:202cdaadb38f4e3f9e76429693ff06d3ef97adfface5bde7b4c58c6e249b8f54",
+                    "sha256:23ece5e1c7be1c02e78340de7f62dd07c86da66aee18d52ffbf5c9a3270fec0e",
+                    "sha256:2c7344fda3391e848bac1765701c9904ff79d0bcdde177026ca6e993abccb995",
+                    "sha256:3adfb402e84b7af42347953e1b202ab61d85096f8ba25363bd1ad254bbbfcd65",
+                    "sha256:3d5beff97b3cc9457b4e2f67c01c461f51dd7412044dcca601e5a13cff39a88c",
+                    "sha256:3e82573375f02f2620c4d4e7ba7c8b19b2064728ffb165b8512a67ed6307dcca",
+                    "sha256:4bc01f031dfc352aafdf120d4acab3fe7aa91bc6943da581de650f5e26847292",
+                    "sha256:53b24d1ab55556dc325c6e51c0e87121256ddd2b148e7dfffc1088452e765e93",
+                    "sha256:6176d97a384821d0f2f88cac86788a387054ba211591c635ff4470cd0228ffaa",
+                    "sha256:65e46146e59e19b5446279c9340ac214ecf1246a93f580f60f57303707880649",
+                    "sha256:66c508eece27f32a718add5e6be6a1441ff8f90eb82ff6548833c192fa2087d0",
+                    "sha256:6a991cda6b679e0a045094ebc2ef23d3a48435a663ea12066c30968c50096b62",
+                    "sha256:74e1a5ca40969aa02d3cc82d74547eaa3777ed3924991427b9c8273d52a5aa94",
+                    "sha256:7bc6fd3bb657e916317ba699146e5a2c7cf89507b6a64ff039956708f7c26b41",
+                    "sha256:905e8314d7fa06e4ddbbc1479f79832b74d91af8aaee51df44cf845aaf5aeea8",
+                    "sha256:94a66a1a39b0559881aa7904f5f7c9fc7c5e2154ee6edc5baed43a841aedd120",
+                    "sha256:97e70788547000acee549202fc5de4120b87b8492708dcf499afecba5b0deb15",
+                    "sha256:97f4072af63c946244c4c868b89713f2829dc694a4665b41e1a58e42dac3da2c",
+                    "sha256:addd856294f3748d03601614734f72d922d724e53adbd2e90983c01f5b28d71d",
+                    "sha256:afb248734b209f0780826931be2b24e86619f4df0f16fb752e62025c0fce0401",
+                    "sha256:b4d46b96bbea331bf734f841a3192337b7a08361da404ab030feb2a9a61ad236",
+                    "sha256:bb57fa572b294eaf0ce305c1ee0837155e4032879ad96956c1b6109af9cb5aa7",
+                    "sha256:bd4ad4b700a87ab2b0fc5803aedc3843789a542bd4dbee4bb5d726b99fb3b9e4",
+                    "sha256:bda6f592ef2567a2db30024303f01ab03d3d17ebb99901cd6381d22a0ace09f0",
+                    "sha256:c2c11341a0b855dbaa538665055c69ad1eee759b594fffe99646886648169dbc",
+                    "sha256:c2f37a1ea9f1aa23549db070e3dfa33c49a0918a313d661a886d94fb6bf8bfd0",
+                    "sha256:ceec618088a4dd9c8cc52bf47e1d007ecd05790184778f684cc9879ad51b3748",
+                    "sha256:cf3b476111aa332a084ce699efb3dd73f35adbd148d316bf9fd016d5ab25bba1",
+                    "sha256:d27259d090aea465ab3256927b0b51a931b47f0adc07cee7d317a73ec26e2f27",
+                    "sha256:d35a206c99a20efac697a5aaa1c8db5fec15895a2d82a5e307d9e76fb206d426",
+                    "sha256:d3e9e60c91415b6cd0fa73d78efe9904dfc846b86061737bec9e8eee940d7e4b",
+                    "sha256:d7d2260af5cd4040f829d09be0dfd792c6b41f73daf977f60239d1badb77ac03",
+                    "sha256:ddbbe995775a2d59681818b63b79d7700b7054f26586900d1be43e2940a89b95",
+                    "sha256:e31c0b8691cba6f11e2fc19d3b8a429981661139c6735ac20b9d16d0f48e15cc",
+                    "sha256:e68f20c0c13e40a93bdd34be42f9248742114fd39d5b89f3b821f7ce6b12cce2",
+                    "sha256:e7b750839b9ec29ae5debc91853fd9ae8cabf8b18abdbec91efa8984b421f57b",
+                    "sha256:e989a255eb674eb04076c6f8e02ed8cf2b78ac1211dea2a3b45cd818c1438a52",
+                    "sha256:eced062c8d56779bf2451d6736b6a8a9dc28b150c58034d8f92e0b9c1ebe2169",
+                    "sha256:f229640ece822931271bbd4efa570a42757f13fc8e96b986dc5f7451bbfa0bf6",
+                    "sha256:f56d5fbcfab0df349089417ab76efd89d7aeba811f6ae56bc4cb490efd0d0b9a",
+                    "sha256:f5983da490e7f728d80c895134fc55aa7c23897f46dbf022b5aa3aa53e944aca"
+                  ]
+                },
+                "heldout": {
+                  "episodes": 48,
+                  "distinctTasks": 47,
+                  "fingerprints": [
+                    "sha256:05e9e0fef28959591b4c127eb1de8d68609701e5c00ba18af06facfae22385cf",
+                    "sha256:06482560feb670ea239ee5e9b72f245d3bc64990dc868bfe4b7d1ad7853be412",
+                    "sha256:089f53afbaf6cb030ff911629c20d4c4ad12727210f13499b706a618d1502c30",
+                    "sha256:1eaa1d22fcb069423c15261464a731b142902f9bc5b69dc1e7311751cef012d8",
+                    "sha256:287bf7f4399fa6fe4dc141b867f9841403c4184b4147ead03211e62cf63987b2",
+                    "sha256:2941916d6409f66527eb1093b530a36a9474e890f525cda439062af9c32e6893",
+                    "sha256:2e47be11556d7044ff37a3a33192e77e246bd5e15068da3df6e92d82700c3752",
+                    "sha256:3533e8d24d3ed121f13aa955caec46fa49a560aec26aa411d6009c78b353036d",
+                    "sha256:37bd441de10ee907c9f1a071e7b79122e0f6e36ed0caf7c3e885c31788c5b46b",
+                    "sha256:3919e30767660b245a5f437a80708f857b5b29b9d07d43e1099cfdef5e997607",
+                    "sha256:3f3917f625bc24ee53d68f5cde62edd082841e7db211df06c7355c6d5f86f49e",
+                    "sha256:458f81939c7cda9183bfc60a3e9a21c0f97f8749636cf1e6c5ac5e898bfcf937",
+                    "sha256:4bd049a30d3ce7d404982b5d379c10ff50c81252054df0fb04c3995186a1828c",
+                    "sha256:4e0846b268546ee721c5b5565c017cb27f45688b89cc95ed81c3bee3b80a8387",
+                    "sha256:4fa80cdad9c23bffea0a533ae4f8cc5e87f55aa871d3a25261c755e7b04e3afb",
+                    "sha256:5229f6098a195c7fa1047ac5d52243b10b8a5b725fa861487152b8afc4d21731",
+                    "sha256:56b5381cc68bf4d30b07f71e76a9c1b4c68e0472b25a954573decd1bcda8b9fc",
+                    "sha256:5d4f7817f075b85273ed1768e37d7d72a5e6a49b9198494101995a0f6d9b4e77",
+                    "sha256:6715b0d839f29578a671b8545eaf242906841af6f56ed4b710ee735678399659",
+                    "sha256:684244726349f0ac6bc6656e1344163850143d4f2ecef668ee904916f3abfcf3",
+                    "sha256:6c15c190f06f059818d94eddc2addd9f0720644db72833c1f5fbb777bdd57044",
+                    "sha256:768056f054ba3a4c4f3dc27a68ca8c428346ec46799f4301d23d9a83349b8071",
+                    "sha256:81d1cd8111aeb2048800d7ff05949b3f8f444c345fad8726a9ff57abd8306122",
+                    "sha256:88baba3462ff24a50eeb37ad3953b05ce43b6ae3cb5d1366c907bd94389cbe99",
+                    "sha256:8931fc95def10104506bb4ee561f4fa125391082fc132ab7811ac5b2877ceed8",
+                    "sha256:9093a3a5a9f87bc94824608cf401a8d933e1b21223641fb957b9e268dc2c6d13",
+                    "sha256:9384b42553385f5b11f7c3071db8b8622cb1b758080b96b086e0dbcd517e5cdd",
+                    "sha256:95a386a26844a99ea8d2ec0da65caf94aab9805e52055f5164966e2f12334884",
+                    "sha256:95b2162a0e2e5f0505a67808f12dfa39f812d7ac16b05e4dbbc6456cb614b353",
+                    "sha256:974cfced93ddd64eab1a8d17ddece05dd6473f0c23fddd0439aa1eba4e44d8fd",
+                    "sha256:981339db831572ae7eb0e6ce68c392996407cf5772ad7e5e7bc19416a11cdaec",
+                    "sha256:9c97c0d5138892e89f5323b9eb025c6b990a138e3985873d5896b2ab94731bb3",
+                    "sha256:a26af46ea5b600559d19d22238b58af4056041ee3c5147a7332eb377285416a2",
+                    "sha256:a67486cc54a162261ba8b8416bc16bfdf2eb81c9ee5f3e9ea7ccf7fefb8f3cf3",
+                    "sha256:aaa08bb728358b5ea7b739b6b5ba1b5d3503dda7e3a830f013cb4c290b55c863",
+                    "sha256:abdad7934b16a6a1da614eb008037545dc1282919455cab42d01f4bc9d04a90a",
+                    "sha256:b12201aced7e90bee719faa09440c8b26800c4b526eec040beee9c6d6ff68237",
+                    "sha256:c49aaa640b5aa77efd01584c1b494d39557cabc0f5015d0275c58e2406852b28",
+                    "sha256:d1c0f74e825516a1ca23b4a2fc8b752392b931e8dd6c36345f5d9c71281c67e3",
+                    "sha256:d24f6e6e45e39cd17e4e3d6a7022e91d51de962a00d94a78235344bda5b8c6c9",
+                    "sha256:d3176d668025c30481241f06217b565dfbc4d175dea02a871494b93f5a4a27c5",
+                    "sha256:d53abe96859c4044aa5d2310593027607cee7528acc68c427116422849bfd1c9",
+                    "sha256:d837aa0209cd996ab757d00ba257f4398bfa069285a20d7f0d3a045343f063b9",
+                    "sha256:dcce140b4a0f5d0ab360aac84e1181e5133c7d98e0c741873e679a49cad3605b",
+                    "sha256:f5abf5ee59bddcb6f8924955884838b76e2360cd84b698e84e2f30217b1af01c",
+                    "sha256:fed702cb9286723ef2fef1a55dd6b24c50d890ad625594c251246c02a84078af",
+                    "sha256:ff188ec26c3c745ecd81e09dd3dc0f030c015c26c85a1afd5003c8930da7751d"
+                  ]
+                }
+              },
+              "sameDistributionOverlap": {
+                "distinctTasks": 0,
+                "fingerprints": []
+              },
+              "openingReplay": {
+                "reference": "agents/informed.mjs",
+                "trainingSplits": [
+                  "train"
+                ],
+                "openings": 10,
+                "evaluation": {
+                  "heldout": {
+                    "reference": {
+                      "episodes": 48,
+                      "completed": 48,
+                      "wins": 48,
+                      "winRate": 1,
+                      "meanScore": 169.33333333333334
+                    },
+                    "replay": {
+                      "episodes": 48,
+                      "completed": 48,
+                      "wins": 32,
+                      "winRate": 0.6666666666666666,
+                      "meanScore": 121.10416666666667
+                    },
+                    "memorizerGap": 0.33333333333333337,
+                    "scoreGap": 48.22916666666667,
+                    "lookupHits": 48,
+                    "fullyScripted": 39,
+                    "fallbackSteps": 9
+                  }
+                }
+              }
+            },
+            {
+              "scenario": null,
+              "difficulty": 2,
+              "seeds": {
+                "train": [
+                  101821,
+                  127373,
+                  115249,
+                  176205,
+                  105822,
+                  161587,
+                  129626,
+                  185099,
+                  165617,
+                  133788,
+                  178505,
+                  164526,
+                  125661,
+                  134385,
+                  147820,
+                  122664,
+                  163838,
+                  180087,
+                  163669,
+                  119771,
+                  109457,
+                  104663,
+                  120719,
+                  149414,
+                  163939,
+                  169924,
+                  160422,
+                  132579,
+                  126977,
+                  134647,
+                  198575,
+                  183034,
+                  182309,
+                  194213,
+                  102420,
+                  122142,
+                  194135,
+                  143987,
+                  162361,
+                  176561,
+                  106747,
+                  107565,
+                  181835,
+                  115792,
+                  119888,
+                  178579,
+                  157734,
+                  192354
+                ],
+                "heldout": [
+                  401821,
+                  427373,
+                  415249,
+                  476205,
+                  405822,
+                  461587,
+                  429626,
+                  485099,
+                  465617,
+                  433788,
+                  478505,
+                  464526,
+                  425661,
+                  434385,
+                  447820,
+                  422664,
+                  463838,
+                  480087,
+                  463669,
+                  419771,
+                  409457,
+                  404663,
+                  420719,
+                  449414,
+                  463939,
+                  469924,
+                  460422,
+                  432579,
+                  426977,
+                  434647,
+                  498575,
+                  483034,
+                  482309,
+                  494213,
+                  402420,
+                  422142,
+                  494135,
+                  443987,
+                  462361,
+                  476561,
+                  406747,
+                  407565,
+                  481835,
+                  415792,
+                  419888,
+                  478579,
+                  457734,
+                  492354
+                ]
+              },
+              "support": {
+                "train": {
+                  "episodes": 48,
+                  "distinctTasks": 47,
+                  "fingerprints": [
+                    "sha256:05da4f0b189bce366ced8e3a30b4bbafaacdd2a9d9ac2056b49ef5746967d41b",
+                    "sha256:122279fc087545779c77fed735200ab20ca3ebd959929cdfe195a03c16a22bcc",
+                    "sha256:1b1f1dc17af78a5815acdbb4eac36d443909ffbadad23a30136090fb3bd28470",
+                    "sha256:1e197a119ac533e1fc7712f77d767f883c7548e9086691a58aa6e89da6d3ba5d",
+                    "sha256:29b6d5ea9bceddc5fc4133ac5c424c35768508eaa5c9c6906ab43e6d929184ee",
+                    "sha256:2d1c4302ac76bb7aaa5f86358aecda0cee414565e42602b44b737ed6dd672d6e",
+                    "sha256:35a22a70b7f812af4f5f2f5db03142d2c9ff5377595c69a387b2102b433c3e16",
+                    "sha256:369a289cbe8a835566c13abb9c1f14f92dca3638980669f85fe286f40756c9cf",
+                    "sha256:37f4405bfaa7cdb3897d161a9e586bfd43c0de76bde1acfec5d59ec96f6dcfcf",
+                    "sha256:38d1a5a476ac19bff5ad5c3af314a97c74218ea2ecc5c0812833bd1b5c49723e",
+                    "sha256:42da2ae46938ff308e1735079ee7b48b420f5cef460b36e150d834956fa8e1e6",
+                    "sha256:4f37daac7cb821b78e6f8b4ab3613f4b63c5d74cea9975c3b13ff5b6a7b852b4",
+                    "sha256:50b21dc5ad85d4b659c1b6859efff98840ac1d49a198f8de96fa99fdea51dc3f",
+                    "sha256:54daca0a308a842cab9ef9a0930b95b6fd1c212f03d1d36936ca29746f3f57cc",
+                    "sha256:5d2d05dd1934a818314315c7d38c883ee1dba023ef227a5bcbf9f16551cdd125",
+                    "sha256:60e18b53730bba82e77074e0bff6819c6193e9a24c3bb6b65e13e958a8839187",
+                    "sha256:62560f802385ea9251908944e2e30c06500d74e87c1250a84ebff97f553b7a49",
+                    "sha256:64404fdb8795c0a64885c3053328dbdb7a54fa2bfe82fcff104a68af13cf7fa1",
+                    "sha256:677b264bd2bdb247c97da1d421d2add8bf6bab1b2f9154014f179b1503cb51d9",
+                    "sha256:7a90b323e60047815e63f4bcf0355756f5d4b878d2a8d02a900dfbf78d7797e5",
+                    "sha256:7c476a2da684545db729831f5227714a13ed9e7b80fb4bb2d536903b33c51e47",
+                    "sha256:7c6b7abc5cf755546691ac51797ba825d81d32c3d7161a7304c647d9b24c9f2b",
+                    "sha256:7d48e5c39f246187f4717ec95a4803cc6df394aae3b6a1c701cfc3e4790913bb",
+                    "sha256:7df1a0418738f2c3cfc220b7dfdefca665d3f9795cc45f72e3a7a5a59a645c23",
+                    "sha256:7f2ecb9ddeaa29d9c916cb371cec464c429cec31d2df8c432681b3affa7cb476",
+                    "sha256:8a29fd610636c0fad9f6d841c5e21254587591f8a1ca68192970bc053fa9f786",
+                    "sha256:8e25549d1500ae9071dde07c53c46128852062261785114ac48f4df62c179aed",
+                    "sha256:903d70050f7153e7d320a7e4e7b8d27145ccb47621c5c20e658d676b73fa539e",
+                    "sha256:9a88fd89558ee743094c03cb6c0324a8831ba0a2017738a4089b245f3644b7bc",
+                    "sha256:9f732cb212998a11e9bd56b07ec23c0f719601643ce03373ac3736f32ee32bbd",
+                    "sha256:a524784ee419ef6fc23c65c22834c124a3d01a75ebbf58b61ab7c6caf252a076",
+                    "sha256:a880714c3a624a08d5eb10f4e1cbc25d7e905593ee3840b01cd7619a4baa9d5d",
+                    "sha256:abe4a1f4c3c64cbc04754d15da62e777e73d26ee07f265664f3945f21a4df7d5",
+                    "sha256:adeff04b979d644cf9bbb2e158d5508fc6380fa3432d7faaf6f1b206afe80c8e",
+                    "sha256:b10644e9a0cc547f894fb612f7cb7a70865733f5cc125b1de37f27609515f07c",
+                    "sha256:b1857ef16a6dde014b5b46d202de80c99096f5baba2e89d45626833310316413",
+                    "sha256:bb9d0f817537e48f2faa226db3015521b180ee3e0943fa14645f8c486ca5fa94",
+                    "sha256:bdb4bae576d5ad9e62eaf6d3a751e28eadae71dbe9840350c95ab950a810f457",
+                    "sha256:c77c2c411f479538c5c336ca2f47ce376fcabd2117c0d2514dfeeaa612ba566a",
+                    "sha256:d461061aef594d59b8b5e1ca13204791c3260fdfa7fa4887938d50ff6fd3a9c7",
+                    "sha256:d9275724e04abc82f6a48558f6badc93005a3198283bdedcbd9c2086e66da323",
+                    "sha256:dadc7908b52143c6a9d2152932915f5e3b020453d47d18f798512a2b43826f1d",
+                    "sha256:e6813d5c0b0dc1a8c2c4af3eddbf398ed79369ad3495e3672019fa5eeb97e106",
+                    "sha256:ecd3dd91c2c322c258d11ce512d8720e485299175abede891a1c03beba5aa974",
+                    "sha256:f24a787329f9cc79c00fdf45476507f80cff58f9161e65c8e365a36488bf8d34",
+                    "sha256:fdbc4f142c817a09e079c05e054f8d60e1835fa32e224be8dc24f34b81e07bff",
+                    "sha256:ff0f96cedc680ecf0d22e2e985e5e899e58016529f06734d80b7487f169a1aaa"
+                  ]
+                },
+                "heldout": {
+                  "episodes": 48,
+                  "distinctTasks": 47,
+                  "fingerprints": [
+                    "sha256:0ec8aa0d2c65e5e1b4d61fa7a9e182cfaaffb8aab2bb7d0884b17d1a192b6188",
+                    "sha256:1abec3324497849ede958979ef7c0019b7c8bbff67cc8a1a354b052d759bf314",
+                    "sha256:1bb5469a49998284358944024f8365ddf4fe0e7e3c5a1256307bbff5f32a05dd",
+                    "sha256:1edead71933a395a755582b19f6825f833a75a13b884f570878f82bf8a9d4ed8",
+                    "sha256:29b5ca0b204d0ddc8ae6e190189dd2b32dfe4dd182d036c48f760b02e757777b",
+                    "sha256:2f6451484d0ce19b6f6faa723dd70d6de3ccd646b93c2d1a822dd3cf677b2e65",
+                    "sha256:2f87a53e72b6a079d5311773877108c3d6e2c49042a39f56a5c252c433b933d9",
+                    "sha256:3497e9ce06f1bef08a92958ba80b04cea96b47f511b6c1c41d7a79a40b343d33",
+                    "sha256:3f40ec705d57f75a8ddd0d4589be544aad84f5a43d4e606c89d2831568c746ae",
+                    "sha256:43eb375aa7c8d1a682dddfd01d156ac8e968f935109b5a1250a35ade59acc87d",
+                    "sha256:467781f65b71df6a6fb2ad1373a994d361627c6345c22afa9044b102261343ef",
+                    "sha256:47477bd3fae76b0ade53c7d5b10e8790f9d04481885e1e008a0a7453c2a00947",
+                    "sha256:49739a891c6ec18a1850f41b4d0a38c14191f0ee03b046e5a3e98ff2c38100b5",
+                    "sha256:4ff42f488b895f29cccbea5867d93b50ff36ef720fb605a33c38355ce14d8a49",
+                    "sha256:532c25e27a522f029dbd2dedae449c37e8a49b9a0dc5d3b0949ba584092ad353",
+                    "sha256:57804ceca9df39dcf4073896106dce8084591cbe5629b8ac57c354e90b22e9d0",
+                    "sha256:58d9fffd8c3bec1f82636dc5d458eae1b944d8a9ea7740bcba76c33f48dd6565",
+                    "sha256:693c3a9970fe67d81889d68ce19f4d1861588f3762292394378dfca99d7d889c",
+                    "sha256:6978def85ff92187af2eb3719b945836f4df14236fb8c035ddd498ccf686e53c",
+                    "sha256:75e704c2961fee79bdd79c4bf1a19003b4a1e5bd01c228e44195ee2bfbdddac9",
+                    "sha256:767b80b08f2df57e79f9803adbd8e609168f38bff80733c781514305b423041a",
+                    "sha256:7c7e022a8a0293db4f7e3b3ba762410fa5c2e1245c908ff6f7d8a7399ec57672",
+                    "sha256:81da1e9f0696dba2e1f417a590e4910a4512d2a625311f55240f2b313296e0d6",
+                    "sha256:8c54b2c9477c15f0a95d7204b6b67a5668341d734417fa3713439a36a765111e",
+                    "sha256:8c5f00f7614af2db81bca533c7cbbf0f73005f91ee08e2c75a00ef5175686fe0",
+                    "sha256:92df1e984531431aa5dcc143a81febbd7a25940b14313fd555d43635ab8379c6",
+                    "sha256:9cedf787a7dab5b739ad12a7abaca8e12ba916f6dfb01155b80b37bfdd93044a",
+                    "sha256:a1542ca2a16f0f3d42f33fc64bdf076f14a4bbb0f08c1fd6070e3db12e6f3123",
+                    "sha256:a3bc2ff24e980175d5ba54933c3b8c3d7621bbff6b67da2f208fdfc04201873e",
+                    "sha256:a85d57baa731d77032d32593af176b2b9b915e4fefda4e3cec79569ee9e57d3b",
+                    "sha256:ae3505a0ee8da709cf97137700af99129e7fbeb64ffd5ab86a6dbf43609ef043",
+                    "sha256:b0fd31be71bfd52c9756f5102baa6cc6c56b22a651798db37a22ea003300d7d3",
+                    "sha256:b4531265faaf80fad212fa7524ac343f369cea03ff50fd2d4b6e517ab47290a0",
+                    "sha256:b7d8c8cc206c1cbd7ca0cf77692d8cb0360e3fa15cd8894e8097d4c7d5653c3d",
+                    "sha256:c24cf8f69a9e994f4d68f1f2d82987f885286cdb62d013ae00b9296b2e4f2634",
+                    "sha256:c549a93ee1bfd7b67288ffddc92bce58767599b517a685162b7697501ccd5e5f",
+                    "sha256:c7f3a0811aa449afa8690cfe33fc9595823fd2331b6b79d258444d3ac538232e",
+                    "sha256:d6b525f6fffc9e4fc3f3e775fc62115762133b2dc6ca4784924473927eda8c24",
+                    "sha256:d981e63ec138c7e6fb711e1dbc2d648c7679bfe5674c24d9fcccff9c1145296b",
+                    "sha256:ddf0997efb3e5c23f7151dbe00c25da264438a56683c9a563b67684085357fba",
+                    "sha256:df0b469c1f5156e96a8911eea2d9a3bc44dc2d4120fd17064af6d97a201e1dfa",
+                    "sha256:e504a31ae1bd997b842e0fdaf13271c9956387453c44d2debf692f34d85dc4ab",
+                    "sha256:eb0f347db4080b49b4233220b2467581a2de3c2ae00a29f5c78938420fac49ac",
+                    "sha256:eb44ca1054526ca8a10a3f494e45a2de3345e348d49a02b4b9ce6fcf4622c164",
+                    "sha256:ecb2b57168152960827f3282b59315cdb8c2c463b8e1e04feca657e9c869ee5b",
+                    "sha256:ee283a278e7d253977d5358520b72808f46b11167e090e7720554af4799a8f50",
+                    "sha256:f56ed86f4761b4627fdd7e49f27252b52c59a6eca151c9b7c9622a8610d2e26f"
+                  ]
+                }
+              },
+              "sameDistributionOverlap": {
+                "distinctTasks": 0,
+                "fingerprints": []
+              }
+            },
+            {
+              "scenario": null,
+              "difficulty": 3,
+              "seeds": {
+                "train": [
+                  101821,
+                  127373,
+                  115249,
+                  176205,
+                  105822,
+                  161587,
+                  129626,
+                  185099,
+                  165617,
+                  133788,
+                  178505,
+                  164526,
+                  125661,
+                  134385,
+                  147820,
+                  122664,
+                  163838,
+                  180087,
+                  163669,
+                  119771,
+                  109457,
+                  104663,
+                  120719,
+                  149414,
+                  163939,
+                  169924,
+                  160422,
+                  132579,
+                  126977,
+                  134647,
+                  198575,
+                  183034,
+                  182309,
+                  194213,
+                  102420,
+                  122142,
+                  194135,
+                  143987,
+                  162361,
+                  176561,
+                  106747,
+                  107565,
+                  181835,
+                  115792,
+                  119888,
+                  178579,
+                  157734,
+                  192354
+                ],
+                "heldout": [
+                  401821,
+                  427373,
+                  415249,
+                  476205,
+                  405822,
+                  461587,
+                  429626,
+                  485099,
+                  465617,
+                  433788,
+                  478505,
+                  464526,
+                  425661,
+                  434385,
+                  447820,
+                  422664,
+                  463838,
+                  480087,
+                  463669,
+                  419771,
+                  409457,
+                  404663,
+                  420719,
+                  449414,
+                  463939,
+                  469924,
+                  460422,
+                  432579,
+                  426977,
+                  434647,
+                  498575,
+                  483034,
+                  482309,
+                  494213,
+                  402420,
+                  422142,
+                  494135,
+                  443987,
+                  462361,
+                  476561,
+                  406747,
+                  407565,
+                  481835,
+                  415792,
+                  419888,
+                  478579,
+                  457734,
+                  492354
+                ]
+              },
+              "support": {
+                "train": {
+                  "episodes": 48,
+                  "distinctTasks": 47,
+                  "fingerprints": [
+                    "sha256:02c5a1b4876f39e36d03c194cd65846674e2f9b79d0385047b906952c5fffafb",
+                    "sha256:036d69fc9c5034fff79481b923ac3f3bab358f19b8577ed3d6f4cea8a7424342",
+                    "sha256:088f9deccf5e4cf2094ecd8b63fe9e129b7c74135554bb9e93e614168249612f",
+                    "sha256:0a229f64201b0ca59897f2a3d8b0ca9bbc72257599fad1900fca98a79339af96",
+                    "sha256:15b734674ee617dbae72b0fa8d75ea6938d7d97f99bae5a4468aceb6111e8b6f",
+                    "sha256:1849db914c65b72f47b42b97823fdffa08559c7412232f3340d29948bf6da56e",
+                    "sha256:1be55142d732cec67fb378a1c5997adaa583c64394f7faa88c7e74ee1621a466",
+                    "sha256:1f5e5890d4eb47457a94ca8e4f7d92bdf239ed2bb35bd422b17fee3e0724431d",
+                    "sha256:22050bdd39c4613a78a523ba9130823a7a0b16bd21e11f4ffdc3cb0a8633e89d",
+                    "sha256:2459f241ffa3ea460f93a1318a99d6ab26d64001c42aae98805498dea12b77a3",
+                    "sha256:252341a36c8012e90759801b11d9611dd69e2a7c0dd3f2099450725432694461",
+                    "sha256:25bb80cf5bab6cb8ecc32d273c6fc9b865e6fb7451eedf539342b220e6fcb827",
+                    "sha256:29e9e75565b4de441c48767a7d65b9963b23c93ed4d29b0d677cc4400f6b4ac0",
+                    "sha256:2d6fbb9ac07f08c67cebcdaf11656fdcc83b5f85aa659c27dab62ec705b4261c",
+                    "sha256:3fa21e06e3830202583e701180647638833e5bc277c191d90c0f5f6954b872de",
+                    "sha256:3fa24d6fce8f49545e0949c8d999e3f110b9cf1f26607e45a7d4ae7834883013",
+                    "sha256:43740335113b0780b36e3bdf986cf49d18eb15963e588c6490c988f7d61f5c5e",
+                    "sha256:494ed86211413846b27554c9c28fd094e87f512c3413b4337bde777a5270d452",
+                    "sha256:4a19f847a7207f6972aa5ebecff5f02802eb6ec25fb0cb9ed920d964021f6d2f",
+                    "sha256:4acdc57fed88bc425b9a10750265a136e7df782f5eb8115bc249fb8b8b1eac6c",
+                    "sha256:5a7c193046acca52a5e6caf80b04763ca5b36bb4467ea081cadcdd2df5398cef",
+                    "sha256:6325cddc5c338d0fc605fc37f754f3518bf12b1572cb5e4c551a15398d4f38c9",
+                    "sha256:634be845399e7c165e511f761b8eaf7ff8c3e3b653f4c6cbd48d15da03b00521",
+                    "sha256:6415d48d591594acc89b791eabdcb3a313c35515a48ffd814dfea13779b6fc09",
+                    "sha256:68da1f556379cfb514cdb69c26cb4b18045aed3264fa6019cdec392bc21b0061",
+                    "sha256:778f894650d6bc44d4ec97c54b1617dbc4e4c59f0737a03521410f385b2e64be",
+                    "sha256:9465e9d42fa4d0f1e6093796bd9ebb0afa54cc9f0260b41bad25a4f95cfaeb9a",
+                    "sha256:9afd7cae3c5c4085ca4d2233460756d4f0368d4631da759192b48f03713968fe",
+                    "sha256:9b2446946cdebb90723fe00ebf24d4e9c5e0ec1afdd2a177cd9f2714f0fd2766",
+                    "sha256:9d11aabc48bd4ec99b21888dc818420486285367523dfae7dfba569d613b1ff1",
+                    "sha256:a54beb73a77c4ddc97f1a42ef25a768b8d232994531abe4150c1c356f5608c3e",
+                    "sha256:abc05992b840398de6cf5b46948cd1065b688e29822e7dc04bc86a9ee599f505",
+                    "sha256:af853a79a47a5bb8955f97e699586d7d6cd065705ff26e25e4cda9cacaae6221",
+                    "sha256:bb3fb0368c799b8735f47855cc376ce9eab58caa8b9a2beac10327402d6f4d7f",
+                    "sha256:bb70bbbfce9bc9921ad74dff0382fd43a0cbb1bb1ee5f00a109b70895ed1c650",
+                    "sha256:bbcb804bbe6a8da00b0e6965ce9cb7b5f0320bcd32a49fcb7a6378ea260200b2",
+                    "sha256:bbd72c7b7e054e3bb2cf7070dd8557d8aaa7f8c1148b113b017556f29f432dde",
+                    "sha256:bd81c720ebb9e5e55cc0603175408a9d35623809b39b688fbff79497a691caad",
+                    "sha256:c0d6d38d51d1887e6f0194c4d3dea23dc8da5884f6ccd7aa70a925a28b6d46e1",
+                    "sha256:ca0268377bdb9ffa4eb22d06b50d8538cabc7bfd9b902bae9ca26d2893326587",
+                    "sha256:ca2d97133c15b2a188e49586eb97bb9f7f1552400f5aca34b729b2e0602a43bc",
+                    "sha256:d26fd00b9929c7eece4e6d55548badcf8e854f28e78fbc70235d5bea5f0be5a7",
+                    "sha256:dbd27d605e746eb1e133de3f23b0d44661fb60b4549c36bbf546d0c269fdb999",
+                    "sha256:e0d55f78265ee9f985a6df908aeca3e8bb54cc4081f9e88b80100440b9c50d79",
+                    "sha256:e2d289dde0a509c7d24a402145ec0d2e41d33d15ecfd16e356a93da7f7d0248b",
+                    "sha256:e90dcf8996bf217727556e6e96b3ff68d2e414f8b88da329292469c1f4233b9d",
+                    "sha256:fcc7654ae73d646ef9bbc0c6cc742d3045002a879847d3c4d63f1d3723d553cd"
+                  ]
+                },
+                "heldout": {
+                  "episodes": 48,
+                  "distinctTasks": 47,
+                  "fingerprints": [
+                    "sha256:15d909ccc437e60bb6f5f69ca88785022009cf1a18b709403628ba9ea92fa94c",
+                    "sha256:1ba37e454f3f7d1884eb0a2518d276c43aff0173dc55000b1dec86142e2bb9d2",
+                    "sha256:1d149cde44a9918a010a61648b4e69e15b5cfda90fbb616e81634f5d5cd8c1ae",
+                    "sha256:251c642a5e323fa7e5728bcbffc8bdd3f4245b85fd494337aa5d91526ceb7563",
+                    "sha256:27df5e55749e34d6e5f0c21ada92a901476b8af23714c25e320140823206c423",
+                    "sha256:329620d3cc4709a78fbe61e708cec3fdb6be9efbcd2cefe458986763b45902fc",
+                    "sha256:36c19e54ea701afcabbd2d11691b5a48a4863e6d62038f5f7f5447baa599a977",
+                    "sha256:3c57845002d50fd57f92bdf2aa7c1c97f8b250093d9ce1d9c334460f6a023a40",
+                    "sha256:3d94b90be54801e7d1d6ce9a1771e8346ac20fcf3ff0a131faca012ca156d53c",
+                    "sha256:3f0bf5c80365d6f21fdd75c65d5e1925973efa20aa35f341c4bb0f5b33550ed8",
+                    "sha256:42ed750f79cb70ce49b85678537de801e2c4f581b49cd666989d59a418d0c7df",
+                    "sha256:4534ec0b5b7cb68dd6dba1ef6e4177f73aaa0761d87dca58381e17fc801f0707",
+                    "sha256:4a04eb0442b0e3b0322e529a6dcfd0fffa6cdf0dc5bdd8f729873dd746724072",
+                    "sha256:4ed2b01389ab287fee1539cbe459625b6f212bf01084f08b82069227223a8d18",
+                    "sha256:5169094ee44a37cd31b2e8033cd887ee9e2dcd885007cf56acd2520e3cb8b785",
+                    "sha256:54a1633693ead7fbf6010174c0a28e5ac6acdc6f8b814a9fbbfc3147e557920e",
+                    "sha256:54e1e11d3577764982da9f1fa50254507e596acffa6c4bf096b43ce38e74bcd0",
+                    "sha256:56a5e481b605994d86e1e28dfb92bf46ab7a6931326392e0d70edfb6025201c7",
+                    "sha256:5ace58e0115c23f2b5733ca70b16bed259bf8d3bf4988686ca1088c30a13650f",
+                    "sha256:66a6e51fcfceaeaa0011dfc4e24377642e430671127acbd18558646c9b9256de",
+                    "sha256:6aeb29b1c905d6814839e00330bc5fd55ab58cc41466f95a9da563de9e340843",
+                    "sha256:77ad90b12045757dfabc4562a1a0e23dad1c784f946a50c7481136b55f6b2bfc",
+                    "sha256:791aa2afdd428f660c46a9af5ac49aa21bde9cebb225cc5a2e445f4cb5b1107f",
+                    "sha256:7e953a17b0c97ef21b0d01e96e294aa4b47c992e0a8e1379233a4318147eedd5",
+                    "sha256:8d273ff3b1c0acd29f4503f368e79eea16026262a7e33236baf370d305e63cf7",
+                    "sha256:96b5ba0b1cf752514c80c171d5b02ac033dcd7b1ccafffbab43e3d70f54d5def",
+                    "sha256:96eec901d6ad0b3d640e22689e36eb29843ceca1e81fac2f8a172de7965289f1",
+                    "sha256:9a3a387e52d7d41f7f1b3ce9d3c9a77c520716fe7eadc1df93e11ee60e91e52f",
+                    "sha256:9c197ead78e38405c6d29511f76034ec1a121932ac23df2dbdcbba8f70193dc9",
+                    "sha256:b3a4321fd280befb30137bc96ade748e23f066a2fe0ae8b3a863b3bcc98b286d",
+                    "sha256:b519d1ab3b23b04504dede609198f853e58fb556fd3ab106da6cefa64ed2c2e7",
+                    "sha256:b5cc191040c43551fdf635ae3efada4f892062fb1bc0b904bc29e02f5e2a3f56",
+                    "sha256:b831c37719d10df16104be11d8a25b413de3379146e74238d7fae9c015e0dd59",
+                    "sha256:b8b13e967514df0c3efa8a4d6177cdbc36191d32cef6e87bd4a23c2b5e1753f0",
+                    "sha256:c05bff00f59c0ebca5506dce33d519da3c04feee050a8ba4379e8a3e74c4aa57",
+                    "sha256:c33fc115b5b356e7a7fe1c24ceebbdcb58f10a2b1e424d3697eb8ca5412619e6",
+                    "sha256:c378aaa4a2fdaf6784edcee44f086c61e66efe14dffc9f662a7040d8d59c6913",
+                    "sha256:d869a2405cdefb50245b734e3e44099211ccd8cdfff6f2b50971f7c7d871b639",
+                    "sha256:da967229517ef60bb71476a603235fd39fe197316fdea4cce5522cb0fe9a58a8",
+                    "sha256:ea3df479d43345075239ed3c8571c4c986e904a9426ce44ca951af3cc8fa4861",
+                    "sha256:ec9c4c8267fe6415577ae8ee515aa1fccf10adde7226c4284dcd4465c6676d8f",
+                    "sha256:f5cf816601209ef10d1e1de34d73d1b84c5f8f805b3c388d59cff65eab619c43",
+                    "sha256:f7a97eaf455020c400e49f75dc4fcdc34cbeccff946861c697f09d1484ad542f",
+                    "sha256:fa1a54d7b58559664ba8d47d6b5f5f563ee5029d418dae530b5815b90242ccfa",
+                    "sha256:fe920fbfa3495e07c00deeaae0034a2aae92d1788e0004916e1593d134020a31",
+                    "sha256:ff66c391fbab7ef8c9a5c09ee3cf8a4caf81b524b864b8aef5f320f7ca13f0cf",
+                    "sha256:ff956282c2f6c19041c458cf7b85eec19d74a46e60792cdbf340c94ed9424475"
+                  ]
+                }
+              },
+              "sameDistributionOverlap": {
+                "distinctTasks": 0,
+                "fingerprints": []
+              },
+              "openingReplay": {
+                "reference": "agents/informed.mjs",
+                "trainingSplits": [
+                  "train"
+                ],
+                "openings": 10,
+                "evaluation": {
+                  "heldout": {
+                    "reference": {
+                      "episodes": 48,
+                      "completed": 48,
+                      "wins": 48,
+                      "winRate": 1,
+                      "meanScore": 204.875
+                    },
+                    "replay": {
+                      "episodes": 48,
+                      "completed": 48,
+                      "wins": 6,
+                      "winRate": 0.125,
+                      "meanScore": 125.91666666666667
+                    },
+                    "memorizerGap": 0.875,
+                    "scoreGap": 78.95833333333333,
+                    "lookupHits": 48,
+                    "fullyScripted": 44,
+                    "fallbackSteps": 18
+                  }
+                }
+              }
+            }
+          ],
+          "support": {
+            "train": {
+              "episodes": 144,
+              "distinctTasks": 141,
+              "fingerprints": [
+                "sha256:02c5a1b4876f39e36d03c194cd65846674e2f9b79d0385047b906952c5fffafb",
+                "sha256:036d69fc9c5034fff79481b923ac3f3bab358f19b8577ed3d6f4cea8a7424342",
+                "sha256:0521dc5abe1348fa034b7ac0e60b46871c070914aa300d183e9add855ddf244e",
+                "sha256:05da4f0b189bce366ced8e3a30b4bbafaacdd2a9d9ac2056b49ef5746967d41b",
+                "sha256:088f9deccf5e4cf2094ecd8b63fe9e129b7c74135554bb9e93e614168249612f",
+                "sha256:09579ff1c490d1daba1153958d44e1286e93b9426d84b5e36cbad96ec68627df",
+                "sha256:0a229f64201b0ca59897f2a3d8b0ca9bbc72257599fad1900fca98a79339af96",
+                "sha256:0b37d90bfb619a863060eadb82ea1aa51e4bbc173f00c6e21f1f3ffda17499c9",
+                "sha256:122279fc087545779c77fed735200ab20ca3ebd959929cdfe195a03c16a22bcc",
+                "sha256:134b7e394397d3f62b94e877b2ce199201921ebf51a5da23994f2aafc0c9d820",
+                "sha256:15b734674ee617dbae72b0fa8d75ea6938d7d97f99bae5a4468aceb6111e8b6f",
+                "sha256:1839f26b83a253cafb20f63b35326890ee34d2c3de8b920f890b8743e2b558ce",
+                "sha256:1849db914c65b72f47b42b97823fdffa08559c7412232f3340d29948bf6da56e",
+                "sha256:1b1f1dc17af78a5815acdbb4eac36d443909ffbadad23a30136090fb3bd28470",
+                "sha256:1be55142d732cec67fb378a1c5997adaa583c64394f7faa88c7e74ee1621a466",
+                "sha256:1e197a119ac533e1fc7712f77d767f883c7548e9086691a58aa6e89da6d3ba5d",
+                "sha256:1f5e5890d4eb47457a94ca8e4f7d92bdf239ed2bb35bd422b17fee3e0724431d",
+                "sha256:1ff6c6f45811898474f70d1695b3b04690543127a9723ed3c6eb93af4d5b2843",
+                "sha256:202cdaadb38f4e3f9e76429693ff06d3ef97adfface5bde7b4c58c6e249b8f54",
+                "sha256:22050bdd39c4613a78a523ba9130823a7a0b16bd21e11f4ffdc3cb0a8633e89d",
+                "sha256:23ece5e1c7be1c02e78340de7f62dd07c86da66aee18d52ffbf5c9a3270fec0e",
+                "sha256:2459f241ffa3ea460f93a1318a99d6ab26d64001c42aae98805498dea12b77a3",
+                "sha256:252341a36c8012e90759801b11d9611dd69e2a7c0dd3f2099450725432694461",
+                "sha256:25bb80cf5bab6cb8ecc32d273c6fc9b865e6fb7451eedf539342b220e6fcb827",
+                "sha256:29b6d5ea9bceddc5fc4133ac5c424c35768508eaa5c9c6906ab43e6d929184ee",
+                "sha256:29e9e75565b4de441c48767a7d65b9963b23c93ed4d29b0d677cc4400f6b4ac0",
+                "sha256:2c7344fda3391e848bac1765701c9904ff79d0bcdde177026ca6e993abccb995",
+                "sha256:2d1c4302ac76bb7aaa5f86358aecda0cee414565e42602b44b737ed6dd672d6e",
+                "sha256:2d6fbb9ac07f08c67cebcdaf11656fdcc83b5f85aa659c27dab62ec705b4261c",
+                "sha256:35a22a70b7f812af4f5f2f5db03142d2c9ff5377595c69a387b2102b433c3e16",
+                "sha256:369a289cbe8a835566c13abb9c1f14f92dca3638980669f85fe286f40756c9cf",
+                "sha256:37f4405bfaa7cdb3897d161a9e586bfd43c0de76bde1acfec5d59ec96f6dcfcf",
+                "sha256:38d1a5a476ac19bff5ad5c3af314a97c74218ea2ecc5c0812833bd1b5c49723e",
+                "sha256:3adfb402e84b7af42347953e1b202ab61d85096f8ba25363bd1ad254bbbfcd65",
+                "sha256:3d5beff97b3cc9457b4e2f67c01c461f51dd7412044dcca601e5a13cff39a88c",
+                "sha256:3e82573375f02f2620c4d4e7ba7c8b19b2064728ffb165b8512a67ed6307dcca",
+                "sha256:3fa21e06e3830202583e701180647638833e5bc277c191d90c0f5f6954b872de",
+                "sha256:3fa24d6fce8f49545e0949c8d999e3f110b9cf1f26607e45a7d4ae7834883013",
+                "sha256:42da2ae46938ff308e1735079ee7b48b420f5cef460b36e150d834956fa8e1e6",
+                "sha256:43740335113b0780b36e3bdf986cf49d18eb15963e588c6490c988f7d61f5c5e",
+                "sha256:494ed86211413846b27554c9c28fd094e87f512c3413b4337bde777a5270d452",
+                "sha256:4a19f847a7207f6972aa5ebecff5f02802eb6ec25fb0cb9ed920d964021f6d2f",
+                "sha256:4acdc57fed88bc425b9a10750265a136e7df782f5eb8115bc249fb8b8b1eac6c",
+                "sha256:4bc01f031dfc352aafdf120d4acab3fe7aa91bc6943da581de650f5e26847292",
+                "sha256:4f37daac7cb821b78e6f8b4ab3613f4b63c5d74cea9975c3b13ff5b6a7b852b4",
+                "sha256:50b21dc5ad85d4b659c1b6859efff98840ac1d49a198f8de96fa99fdea51dc3f",
+                "sha256:53b24d1ab55556dc325c6e51c0e87121256ddd2b148e7dfffc1088452e765e93",
+                "sha256:54daca0a308a842cab9ef9a0930b95b6fd1c212f03d1d36936ca29746f3f57cc",
+                "sha256:5a7c193046acca52a5e6caf80b04763ca5b36bb4467ea081cadcdd2df5398cef",
+                "sha256:5d2d05dd1934a818314315c7d38c883ee1dba023ef227a5bcbf9f16551cdd125",
+                "sha256:60e18b53730bba82e77074e0bff6819c6193e9a24c3bb6b65e13e958a8839187",
+                "sha256:6176d97a384821d0f2f88cac86788a387054ba211591c635ff4470cd0228ffaa",
+                "sha256:62560f802385ea9251908944e2e30c06500d74e87c1250a84ebff97f553b7a49",
+                "sha256:6325cddc5c338d0fc605fc37f754f3518bf12b1572cb5e4c551a15398d4f38c9",
+                "sha256:634be845399e7c165e511f761b8eaf7ff8c3e3b653f4c6cbd48d15da03b00521",
+                "sha256:6415d48d591594acc89b791eabdcb3a313c35515a48ffd814dfea13779b6fc09",
+                "sha256:64404fdb8795c0a64885c3053328dbdb7a54fa2bfe82fcff104a68af13cf7fa1",
+                "sha256:65e46146e59e19b5446279c9340ac214ecf1246a93f580f60f57303707880649",
+                "sha256:66c508eece27f32a718add5e6be6a1441ff8f90eb82ff6548833c192fa2087d0",
+                "sha256:677b264bd2bdb247c97da1d421d2add8bf6bab1b2f9154014f179b1503cb51d9",
+                "sha256:68da1f556379cfb514cdb69c26cb4b18045aed3264fa6019cdec392bc21b0061",
+                "sha256:6a991cda6b679e0a045094ebc2ef23d3a48435a663ea12066c30968c50096b62",
+                "sha256:74e1a5ca40969aa02d3cc82d74547eaa3777ed3924991427b9c8273d52a5aa94",
+                "sha256:778f894650d6bc44d4ec97c54b1617dbc4e4c59f0737a03521410f385b2e64be",
+                "sha256:7a90b323e60047815e63f4bcf0355756f5d4b878d2a8d02a900dfbf78d7797e5",
+                "sha256:7bc6fd3bb657e916317ba699146e5a2c7cf89507b6a64ff039956708f7c26b41",
+                "sha256:7c476a2da684545db729831f5227714a13ed9e7b80fb4bb2d536903b33c51e47",
+                "sha256:7c6b7abc5cf755546691ac51797ba825d81d32c3d7161a7304c647d9b24c9f2b",
+                "sha256:7d48e5c39f246187f4717ec95a4803cc6df394aae3b6a1c701cfc3e4790913bb",
+                "sha256:7df1a0418738f2c3cfc220b7dfdefca665d3f9795cc45f72e3a7a5a59a645c23",
+                "sha256:7f2ecb9ddeaa29d9c916cb371cec464c429cec31d2df8c432681b3affa7cb476",
+                "sha256:8a29fd610636c0fad9f6d841c5e21254587591f8a1ca68192970bc053fa9f786",
+                "sha256:8e25549d1500ae9071dde07c53c46128852062261785114ac48f4df62c179aed",
+                "sha256:903d70050f7153e7d320a7e4e7b8d27145ccb47621c5c20e658d676b73fa539e",
+                "sha256:905e8314d7fa06e4ddbbc1479f79832b74d91af8aaee51df44cf845aaf5aeea8",
+                "sha256:9465e9d42fa4d0f1e6093796bd9ebb0afa54cc9f0260b41bad25a4f95cfaeb9a",
+                "sha256:94a66a1a39b0559881aa7904f5f7c9fc7c5e2154ee6edc5baed43a841aedd120",
+                "sha256:97e70788547000acee549202fc5de4120b87b8492708dcf499afecba5b0deb15",
+                "sha256:97f4072af63c946244c4c868b89713f2829dc694a4665b41e1a58e42dac3da2c",
+                "sha256:9a88fd89558ee743094c03cb6c0324a8831ba0a2017738a4089b245f3644b7bc",
+                "sha256:9afd7cae3c5c4085ca4d2233460756d4f0368d4631da759192b48f03713968fe",
+                "sha256:9b2446946cdebb90723fe00ebf24d4e9c5e0ec1afdd2a177cd9f2714f0fd2766",
+                "sha256:9d11aabc48bd4ec99b21888dc818420486285367523dfae7dfba569d613b1ff1",
+                "sha256:9f732cb212998a11e9bd56b07ec23c0f719601643ce03373ac3736f32ee32bbd",
+                "sha256:a524784ee419ef6fc23c65c22834c124a3d01a75ebbf58b61ab7c6caf252a076",
+                "sha256:a54beb73a77c4ddc97f1a42ef25a768b8d232994531abe4150c1c356f5608c3e",
+                "sha256:a880714c3a624a08d5eb10f4e1cbc25d7e905593ee3840b01cd7619a4baa9d5d",
+                "sha256:abc05992b840398de6cf5b46948cd1065b688e29822e7dc04bc86a9ee599f505",
+                "sha256:abe4a1f4c3c64cbc04754d15da62e777e73d26ee07f265664f3945f21a4df7d5",
+                "sha256:addd856294f3748d03601614734f72d922d724e53adbd2e90983c01f5b28d71d",
+                "sha256:adeff04b979d644cf9bbb2e158d5508fc6380fa3432d7faaf6f1b206afe80c8e",
+                "sha256:af853a79a47a5bb8955f97e699586d7d6cd065705ff26e25e4cda9cacaae6221",
+                "sha256:afb248734b209f0780826931be2b24e86619f4df0f16fb752e62025c0fce0401",
+                "sha256:b10644e9a0cc547f894fb612f7cb7a70865733f5cc125b1de37f27609515f07c",
+                "sha256:b1857ef16a6dde014b5b46d202de80c99096f5baba2e89d45626833310316413",
+                "sha256:b4d46b96bbea331bf734f841a3192337b7a08361da404ab030feb2a9a61ad236",
+                "sha256:bb3fb0368c799b8735f47855cc376ce9eab58caa8b9a2beac10327402d6f4d7f",
+                "sha256:bb57fa572b294eaf0ce305c1ee0837155e4032879ad96956c1b6109af9cb5aa7",
+                "sha256:bb70bbbfce9bc9921ad74dff0382fd43a0cbb1bb1ee5f00a109b70895ed1c650",
+                "sha256:bb9d0f817537e48f2faa226db3015521b180ee3e0943fa14645f8c486ca5fa94",
+                "sha256:bbcb804bbe6a8da00b0e6965ce9cb7b5f0320bcd32a49fcb7a6378ea260200b2",
+                "sha256:bbd72c7b7e054e3bb2cf7070dd8557d8aaa7f8c1148b113b017556f29f432dde",
+                "sha256:bd4ad4b700a87ab2b0fc5803aedc3843789a542bd4dbee4bb5d726b99fb3b9e4",
+                "sha256:bd81c720ebb9e5e55cc0603175408a9d35623809b39b688fbff79497a691caad",
+                "sha256:bda6f592ef2567a2db30024303f01ab03d3d17ebb99901cd6381d22a0ace09f0",
+                "sha256:bdb4bae576d5ad9e62eaf6d3a751e28eadae71dbe9840350c95ab950a810f457",
+                "sha256:c0d6d38d51d1887e6f0194c4d3dea23dc8da5884f6ccd7aa70a925a28b6d46e1",
+                "sha256:c2c11341a0b855dbaa538665055c69ad1eee759b594fffe99646886648169dbc",
+                "sha256:c2f37a1ea9f1aa23549db070e3dfa33c49a0918a313d661a886d94fb6bf8bfd0",
+                "sha256:c77c2c411f479538c5c336ca2f47ce376fcabd2117c0d2514dfeeaa612ba566a",
+                "sha256:ca0268377bdb9ffa4eb22d06b50d8538cabc7bfd9b902bae9ca26d2893326587",
+                "sha256:ca2d97133c15b2a188e49586eb97bb9f7f1552400f5aca34b729b2e0602a43bc",
+                "sha256:ceec618088a4dd9c8cc52bf47e1d007ecd05790184778f684cc9879ad51b3748",
+                "sha256:cf3b476111aa332a084ce699efb3dd73f35adbd148d316bf9fd016d5ab25bba1",
+                "sha256:d26fd00b9929c7eece4e6d55548badcf8e854f28e78fbc70235d5bea5f0be5a7",
+                "sha256:d27259d090aea465ab3256927b0b51a931b47f0adc07cee7d317a73ec26e2f27",
+                "sha256:d35a206c99a20efac697a5aaa1c8db5fec15895a2d82a5e307d9e76fb206d426",
+                "sha256:d3e9e60c91415b6cd0fa73d78efe9904dfc846b86061737bec9e8eee940d7e4b",
+                "sha256:d461061aef594d59b8b5e1ca13204791c3260fdfa7fa4887938d50ff6fd3a9c7",
+                "sha256:d7d2260af5cd4040f829d09be0dfd792c6b41f73daf977f60239d1badb77ac03",
+                "sha256:d9275724e04abc82f6a48558f6badc93005a3198283bdedcbd9c2086e66da323",
+                "sha256:dadc7908b52143c6a9d2152932915f5e3b020453d47d18f798512a2b43826f1d",
+                "sha256:dbd27d605e746eb1e133de3f23b0d44661fb60b4549c36bbf546d0c269fdb999",
+                "sha256:ddbbe995775a2d59681818b63b79d7700b7054f26586900d1be43e2940a89b95",
+                "sha256:e0d55f78265ee9f985a6df908aeca3e8bb54cc4081f9e88b80100440b9c50d79",
+                "sha256:e2d289dde0a509c7d24a402145ec0d2e41d33d15ecfd16e356a93da7f7d0248b",
+                "sha256:e31c0b8691cba6f11e2fc19d3b8a429981661139c6735ac20b9d16d0f48e15cc",
+                "sha256:e6813d5c0b0dc1a8c2c4af3eddbf398ed79369ad3495e3672019fa5eeb97e106",
+                "sha256:e68f20c0c13e40a93bdd34be42f9248742114fd39d5b89f3b821f7ce6b12cce2",
+                "sha256:e7b750839b9ec29ae5debc91853fd9ae8cabf8b18abdbec91efa8984b421f57b",
+                "sha256:e90dcf8996bf217727556e6e96b3ff68d2e414f8b88da329292469c1f4233b9d",
+                "sha256:e989a255eb674eb04076c6f8e02ed8cf2b78ac1211dea2a3b45cd818c1438a52",
+                "sha256:ecd3dd91c2c322c258d11ce512d8720e485299175abede891a1c03beba5aa974",
+                "sha256:eced062c8d56779bf2451d6736b6a8a9dc28b150c58034d8f92e0b9c1ebe2169",
+                "sha256:f229640ece822931271bbd4efa570a42757f13fc8e96b986dc5f7451bbfa0bf6",
+                "sha256:f24a787329f9cc79c00fdf45476507f80cff58f9161e65c8e365a36488bf8d34",
+                "sha256:f56d5fbcfab0df349089417ab76efd89d7aeba811f6ae56bc4cb490efd0d0b9a",
+                "sha256:f5983da490e7f728d80c895134fc55aa7c23897f46dbf022b5aa3aa53e944aca",
+                "sha256:fcc7654ae73d646ef9bbc0c6cc742d3045002a879847d3c4d63f1d3723d553cd",
+                "sha256:fdbc4f142c817a09e079c05e054f8d60e1835fa32e224be8dc24f34b81e07bff",
+                "sha256:ff0f96cedc680ecf0d22e2e985e5e899e58016529f06734d80b7487f169a1aaa"
+              ]
+            },
+            "heldout": {
+              "episodes": 144,
+              "distinctTasks": 141,
+              "fingerprints": [
+                "sha256:05e9e0fef28959591b4c127eb1de8d68609701e5c00ba18af06facfae22385cf",
+                "sha256:06482560feb670ea239ee5e9b72f245d3bc64990dc868bfe4b7d1ad7853be412",
+                "sha256:089f53afbaf6cb030ff911629c20d4c4ad12727210f13499b706a618d1502c30",
+                "sha256:0ec8aa0d2c65e5e1b4d61fa7a9e182cfaaffb8aab2bb7d0884b17d1a192b6188",
+                "sha256:15d909ccc437e60bb6f5f69ca88785022009cf1a18b709403628ba9ea92fa94c",
+                "sha256:1abec3324497849ede958979ef7c0019b7c8bbff67cc8a1a354b052d759bf314",
+                "sha256:1ba37e454f3f7d1884eb0a2518d276c43aff0173dc55000b1dec86142e2bb9d2",
+                "sha256:1bb5469a49998284358944024f8365ddf4fe0e7e3c5a1256307bbff5f32a05dd",
+                "sha256:1d149cde44a9918a010a61648b4e69e15b5cfda90fbb616e81634f5d5cd8c1ae",
+                "sha256:1eaa1d22fcb069423c15261464a731b142902f9bc5b69dc1e7311751cef012d8",
+                "sha256:1edead71933a395a755582b19f6825f833a75a13b884f570878f82bf8a9d4ed8",
+                "sha256:251c642a5e323fa7e5728bcbffc8bdd3f4245b85fd494337aa5d91526ceb7563",
+                "sha256:27df5e55749e34d6e5f0c21ada92a901476b8af23714c25e320140823206c423",
+                "sha256:287bf7f4399fa6fe4dc141b867f9841403c4184b4147ead03211e62cf63987b2",
+                "sha256:2941916d6409f66527eb1093b530a36a9474e890f525cda439062af9c32e6893",
+                "sha256:29b5ca0b204d0ddc8ae6e190189dd2b32dfe4dd182d036c48f760b02e757777b",
+                "sha256:2e47be11556d7044ff37a3a33192e77e246bd5e15068da3df6e92d82700c3752",
+                "sha256:2f6451484d0ce19b6f6faa723dd70d6de3ccd646b93c2d1a822dd3cf677b2e65",
+                "sha256:2f87a53e72b6a079d5311773877108c3d6e2c49042a39f56a5c252c433b933d9",
+                "sha256:329620d3cc4709a78fbe61e708cec3fdb6be9efbcd2cefe458986763b45902fc",
+                "sha256:3497e9ce06f1bef08a92958ba80b04cea96b47f511b6c1c41d7a79a40b343d33",
+                "sha256:3533e8d24d3ed121f13aa955caec46fa49a560aec26aa411d6009c78b353036d",
+                "sha256:36c19e54ea701afcabbd2d11691b5a48a4863e6d62038f5f7f5447baa599a977",
+                "sha256:37bd441de10ee907c9f1a071e7b79122e0f6e36ed0caf7c3e885c31788c5b46b",
+                "sha256:3919e30767660b245a5f437a80708f857b5b29b9d07d43e1099cfdef5e997607",
+                "sha256:3c57845002d50fd57f92bdf2aa7c1c97f8b250093d9ce1d9c334460f6a023a40",
+                "sha256:3d94b90be54801e7d1d6ce9a1771e8346ac20fcf3ff0a131faca012ca156d53c",
+                "sha256:3f0bf5c80365d6f21fdd75c65d5e1925973efa20aa35f341c4bb0f5b33550ed8",
+                "sha256:3f3917f625bc24ee53d68f5cde62edd082841e7db211df06c7355c6d5f86f49e",
+                "sha256:3f40ec705d57f75a8ddd0d4589be544aad84f5a43d4e606c89d2831568c746ae",
+                "sha256:42ed750f79cb70ce49b85678537de801e2c4f581b49cd666989d59a418d0c7df",
+                "sha256:43eb375aa7c8d1a682dddfd01d156ac8e968f935109b5a1250a35ade59acc87d",
+                "sha256:4534ec0b5b7cb68dd6dba1ef6e4177f73aaa0761d87dca58381e17fc801f0707",
+                "sha256:458f81939c7cda9183bfc60a3e9a21c0f97f8749636cf1e6c5ac5e898bfcf937",
+                "sha256:467781f65b71df6a6fb2ad1373a994d361627c6345c22afa9044b102261343ef",
+                "sha256:47477bd3fae76b0ade53c7d5b10e8790f9d04481885e1e008a0a7453c2a00947",
+                "sha256:49739a891c6ec18a1850f41b4d0a38c14191f0ee03b046e5a3e98ff2c38100b5",
+                "sha256:4a04eb0442b0e3b0322e529a6dcfd0fffa6cdf0dc5bdd8f729873dd746724072",
+                "sha256:4bd049a30d3ce7d404982b5d379c10ff50c81252054df0fb04c3995186a1828c",
+                "sha256:4e0846b268546ee721c5b5565c017cb27f45688b89cc95ed81c3bee3b80a8387",
+                "sha256:4ed2b01389ab287fee1539cbe459625b6f212bf01084f08b82069227223a8d18",
+                "sha256:4fa80cdad9c23bffea0a533ae4f8cc5e87f55aa871d3a25261c755e7b04e3afb",
+                "sha256:4ff42f488b895f29cccbea5867d93b50ff36ef720fb605a33c38355ce14d8a49",
+                "sha256:5169094ee44a37cd31b2e8033cd887ee9e2dcd885007cf56acd2520e3cb8b785",
+                "sha256:5229f6098a195c7fa1047ac5d52243b10b8a5b725fa861487152b8afc4d21731",
+                "sha256:532c25e27a522f029dbd2dedae449c37e8a49b9a0dc5d3b0949ba584092ad353",
+                "sha256:54a1633693ead7fbf6010174c0a28e5ac6acdc6f8b814a9fbbfc3147e557920e",
+                "sha256:54e1e11d3577764982da9f1fa50254507e596acffa6c4bf096b43ce38e74bcd0",
+                "sha256:56a5e481b605994d86e1e28dfb92bf46ab7a6931326392e0d70edfb6025201c7",
+                "sha256:56b5381cc68bf4d30b07f71e76a9c1b4c68e0472b25a954573decd1bcda8b9fc",
+                "sha256:57804ceca9df39dcf4073896106dce8084591cbe5629b8ac57c354e90b22e9d0",
+                "sha256:58d9fffd8c3bec1f82636dc5d458eae1b944d8a9ea7740bcba76c33f48dd6565",
+                "sha256:5ace58e0115c23f2b5733ca70b16bed259bf8d3bf4988686ca1088c30a13650f",
+                "sha256:5d4f7817f075b85273ed1768e37d7d72a5e6a49b9198494101995a0f6d9b4e77",
+                "sha256:66a6e51fcfceaeaa0011dfc4e24377642e430671127acbd18558646c9b9256de",
+                "sha256:6715b0d839f29578a671b8545eaf242906841af6f56ed4b710ee735678399659",
+                "sha256:684244726349f0ac6bc6656e1344163850143d4f2ecef668ee904916f3abfcf3",
+                "sha256:693c3a9970fe67d81889d68ce19f4d1861588f3762292394378dfca99d7d889c",
+                "sha256:6978def85ff92187af2eb3719b945836f4df14236fb8c035ddd498ccf686e53c",
+                "sha256:6aeb29b1c905d6814839e00330bc5fd55ab58cc41466f95a9da563de9e340843",
+                "sha256:6c15c190f06f059818d94eddc2addd9f0720644db72833c1f5fbb777bdd57044",
+                "sha256:75e704c2961fee79bdd79c4bf1a19003b4a1e5bd01c228e44195ee2bfbdddac9",
+                "sha256:767b80b08f2df57e79f9803adbd8e609168f38bff80733c781514305b423041a",
+                "sha256:768056f054ba3a4c4f3dc27a68ca8c428346ec46799f4301d23d9a83349b8071",
+                "sha256:77ad90b12045757dfabc4562a1a0e23dad1c784f946a50c7481136b55f6b2bfc",
+                "sha256:791aa2afdd428f660c46a9af5ac49aa21bde9cebb225cc5a2e445f4cb5b1107f",
+                "sha256:7c7e022a8a0293db4f7e3b3ba762410fa5c2e1245c908ff6f7d8a7399ec57672",
+                "sha256:7e953a17b0c97ef21b0d01e96e294aa4b47c992e0a8e1379233a4318147eedd5",
+                "sha256:81d1cd8111aeb2048800d7ff05949b3f8f444c345fad8726a9ff57abd8306122",
+                "sha256:81da1e9f0696dba2e1f417a590e4910a4512d2a625311f55240f2b313296e0d6",
+                "sha256:88baba3462ff24a50eeb37ad3953b05ce43b6ae3cb5d1366c907bd94389cbe99",
+                "sha256:8931fc95def10104506bb4ee561f4fa125391082fc132ab7811ac5b2877ceed8",
+                "sha256:8c54b2c9477c15f0a95d7204b6b67a5668341d734417fa3713439a36a765111e",
+                "sha256:8c5f00f7614af2db81bca533c7cbbf0f73005f91ee08e2c75a00ef5175686fe0",
+                "sha256:8d273ff3b1c0acd29f4503f368e79eea16026262a7e33236baf370d305e63cf7",
+                "sha256:9093a3a5a9f87bc94824608cf401a8d933e1b21223641fb957b9e268dc2c6d13",
+                "sha256:92df1e984531431aa5dcc143a81febbd7a25940b14313fd555d43635ab8379c6",
+                "sha256:9384b42553385f5b11f7c3071db8b8622cb1b758080b96b086e0dbcd517e5cdd",
+                "sha256:95a386a26844a99ea8d2ec0da65caf94aab9805e52055f5164966e2f12334884",
+                "sha256:95b2162a0e2e5f0505a67808f12dfa39f812d7ac16b05e4dbbc6456cb614b353",
+                "sha256:96b5ba0b1cf752514c80c171d5b02ac033dcd7b1ccafffbab43e3d70f54d5def",
+                "sha256:96eec901d6ad0b3d640e22689e36eb29843ceca1e81fac2f8a172de7965289f1",
+                "sha256:974cfced93ddd64eab1a8d17ddece05dd6473f0c23fddd0439aa1eba4e44d8fd",
+                "sha256:981339db831572ae7eb0e6ce68c392996407cf5772ad7e5e7bc19416a11cdaec",
+                "sha256:9a3a387e52d7d41f7f1b3ce9d3c9a77c520716fe7eadc1df93e11ee60e91e52f",
+                "sha256:9c197ead78e38405c6d29511f76034ec1a121932ac23df2dbdcbba8f70193dc9",
+                "sha256:9c97c0d5138892e89f5323b9eb025c6b990a138e3985873d5896b2ab94731bb3",
+                "sha256:9cedf787a7dab5b739ad12a7abaca8e12ba916f6dfb01155b80b37bfdd93044a",
+                "sha256:a1542ca2a16f0f3d42f33fc64bdf076f14a4bbb0f08c1fd6070e3db12e6f3123",
+                "sha256:a26af46ea5b600559d19d22238b58af4056041ee3c5147a7332eb377285416a2",
+                "sha256:a3bc2ff24e980175d5ba54933c3b8c3d7621bbff6b67da2f208fdfc04201873e",
+                "sha256:a67486cc54a162261ba8b8416bc16bfdf2eb81c9ee5f3e9ea7ccf7fefb8f3cf3",
+                "sha256:a85d57baa731d77032d32593af176b2b9b915e4fefda4e3cec79569ee9e57d3b",
+                "sha256:aaa08bb728358b5ea7b739b6b5ba1b5d3503dda7e3a830f013cb4c290b55c863",
+                "sha256:abdad7934b16a6a1da614eb008037545dc1282919455cab42d01f4bc9d04a90a",
+                "sha256:ae3505a0ee8da709cf97137700af99129e7fbeb64ffd5ab86a6dbf43609ef043",
+                "sha256:b0fd31be71bfd52c9756f5102baa6cc6c56b22a651798db37a22ea003300d7d3",
+                "sha256:b12201aced7e90bee719faa09440c8b26800c4b526eec040beee9c6d6ff68237",
+                "sha256:b3a4321fd280befb30137bc96ade748e23f066a2fe0ae8b3a863b3bcc98b286d",
+                "sha256:b4531265faaf80fad212fa7524ac343f369cea03ff50fd2d4b6e517ab47290a0",
+                "sha256:b519d1ab3b23b04504dede609198f853e58fb556fd3ab106da6cefa64ed2c2e7",
+                "sha256:b5cc191040c43551fdf635ae3efada4f892062fb1bc0b904bc29e02f5e2a3f56",
+                "sha256:b7d8c8cc206c1cbd7ca0cf77692d8cb0360e3fa15cd8894e8097d4c7d5653c3d",
+                "sha256:b831c37719d10df16104be11d8a25b413de3379146e74238d7fae9c015e0dd59",
+                "sha256:b8b13e967514df0c3efa8a4d6177cdbc36191d32cef6e87bd4a23c2b5e1753f0",
+                "sha256:c05bff00f59c0ebca5506dce33d519da3c04feee050a8ba4379e8a3e74c4aa57",
+                "sha256:c24cf8f69a9e994f4d68f1f2d82987f885286cdb62d013ae00b9296b2e4f2634",
+                "sha256:c33fc115b5b356e7a7fe1c24ceebbdcb58f10a2b1e424d3697eb8ca5412619e6",
+                "sha256:c378aaa4a2fdaf6784edcee44f086c61e66efe14dffc9f662a7040d8d59c6913",
+                "sha256:c49aaa640b5aa77efd01584c1b494d39557cabc0f5015d0275c58e2406852b28",
+                "sha256:c549a93ee1bfd7b67288ffddc92bce58767599b517a685162b7697501ccd5e5f",
+                "sha256:c7f3a0811aa449afa8690cfe33fc9595823fd2331b6b79d258444d3ac538232e",
+                "sha256:d1c0f74e825516a1ca23b4a2fc8b752392b931e8dd6c36345f5d9c71281c67e3",
+                "sha256:d24f6e6e45e39cd17e4e3d6a7022e91d51de962a00d94a78235344bda5b8c6c9",
+                "sha256:d3176d668025c30481241f06217b565dfbc4d175dea02a871494b93f5a4a27c5",
+                "sha256:d53abe96859c4044aa5d2310593027607cee7528acc68c427116422849bfd1c9",
+                "sha256:d6b525f6fffc9e4fc3f3e775fc62115762133b2dc6ca4784924473927eda8c24",
+                "sha256:d837aa0209cd996ab757d00ba257f4398bfa069285a20d7f0d3a045343f063b9",
+                "sha256:d869a2405cdefb50245b734e3e44099211ccd8cdfff6f2b50971f7c7d871b639",
+                "sha256:d981e63ec138c7e6fb711e1dbc2d648c7679bfe5674c24d9fcccff9c1145296b",
+                "sha256:da967229517ef60bb71476a603235fd39fe197316fdea4cce5522cb0fe9a58a8",
+                "sha256:dcce140b4a0f5d0ab360aac84e1181e5133c7d98e0c741873e679a49cad3605b",
+                "sha256:ddf0997efb3e5c23f7151dbe00c25da264438a56683c9a563b67684085357fba",
+                "sha256:df0b469c1f5156e96a8911eea2d9a3bc44dc2d4120fd17064af6d97a201e1dfa",
+                "sha256:e504a31ae1bd997b842e0fdaf13271c9956387453c44d2debf692f34d85dc4ab",
+                "sha256:ea3df479d43345075239ed3c8571c4c986e904a9426ce44ca951af3cc8fa4861",
+                "sha256:eb0f347db4080b49b4233220b2467581a2de3c2ae00a29f5c78938420fac49ac",
+                "sha256:eb44ca1054526ca8a10a3f494e45a2de3345e348d49a02b4b9ce6fcf4622c164",
+                "sha256:ec9c4c8267fe6415577ae8ee515aa1fccf10adde7226c4284dcd4465c6676d8f",
+                "sha256:ecb2b57168152960827f3282b59315cdb8c2c463b8e1e04feca657e9c869ee5b",
+                "sha256:ee283a278e7d253977d5358520b72808f46b11167e090e7720554af4799a8f50",
+                "sha256:f56ed86f4761b4627fdd7e49f27252b52c59a6eca151c9b7c9622a8610d2e26f",
+                "sha256:f5abf5ee59bddcb6f8924955884838b76e2360cd84b698e84e2f30217b1af01c",
+                "sha256:f5cf816601209ef10d1e1de34d73d1b84c5f8f805b3c388d59cff65eab619c43",
+                "sha256:f7a97eaf455020c400e49f75dc4fcdc34cbeccff946861c697f09d1484ad542f",
+                "sha256:fa1a54d7b58559664ba8d47d6b5f5f563ee5029d418dae530b5815b90242ccfa",
+                "sha256:fe920fbfa3495e07c00deeaae0034a2aae92d1788e0004916e1593d134020a31",
+                "sha256:fed702cb9286723ef2fef1a55dd6b24c50d890ad625594c251246c02a84078af",
+                "sha256:ff188ec26c3c745ecd81e09dd3dc0f030c015c26c85a1afd5003c8930da7751d",
+                "sha256:ff66c391fbab7ef8c9a5c09ee3cf8a4caf81b524b864b8aef5f320f7ca13f0cf",
+                "sha256:ff956282c2f6c19041c458cf7b85eec19d74a46e60792cdbf340c94ed9424475"
+              ]
+            }
+          },
+          "familyComparisons": [],
+          "sameDistributionOverlap": {
+            "distinctTasks": 0,
+            "fingerprints": []
+          }
+        },
+        "trustedPolicies": [
+          {
+            "policy": "informed",
+            "file": "agents/informed.mjs",
+            "hashes": {
+              "agents/informed.mjs": "23b2f6f7108862ac61d400086b6cdb20a7309b1f89b7742cfa16c8b23a798384"
+            },
+            "via": "ga trust"
+          }
+        ],
+        "equivalence": {
+          "scope": "legacy-default-reset-and-step-hashes",
+          "steps": 40,
+          "mismatchAt": -1
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:1041a3c645171fb7b942bd2e21c557d846e2007538a23d2210fe5724d254dbc2",
+  "runtimeDigest": "840dddf06ae302325a3f851d7678ceba8b82fdf0c6be76a6092ae16f2e8f965b",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 3,
+    "buildDigest": "sha256:1041a3c645171fb7b942bd2e21c557d846e2007538a23d2210fe5724d254dbc2"
+  },
+  "environmentInputDigest": "784253667cef63bd4ca2a9b1378392dec4d18fbab7585b16e9ec3111bcd44d53",
+  "reportFile": "qa/subsets/env/verification.json",
+  "savedFullReport": "qa/verification.json"
+}

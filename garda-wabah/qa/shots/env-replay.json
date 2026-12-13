@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "legacy",
+  "descriptor": 17,
+  "actions": [
+    "pilih-amut"
+  ],
+  "difference": {
+    "path": "$[\"lastAction\"]",
+    "hashes": {
+      "browser": "590ce54a",
+      "headless": "67be00a"
+    }
+  }
+}

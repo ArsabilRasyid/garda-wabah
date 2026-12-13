@@ -1,0 +1,372 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "target-playing",
+    "seed": 1,
+    "prefix": [],
+    "action": "pilih-nusantara",
+    "nextAction": "pilih-amut",
+    "target": {
+      "selector": "#tutorial-text"
+    }
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "target-playing",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\target-playing.target.replay.json",
+    "browserMs": 11239,
+    "problems": [],
+    "modes": {
+      "normal": {
+        "firstChangeMs": 36.77587890625,
+        "switchedMs": null,
+        "rows": [
+          {
+            "ms": 20.10986328125,
+            "cue": 0,
+            "actedCue": 0,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 32,
+            "cue": 0,
+            "actedCue": 0,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 36.77587890625,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 3654
+          },
+          {
+            "ms": 53.442138671875,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 64,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 70.10791015625,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 86.77392578125,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 96,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 160,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 224,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 304,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 600,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 1008,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          }
+        ],
+        "settledCue": 3654,
+        "minimum": 24,
+        "clip": {
+          "left": 25,
+          "top": 174,
+          "width": 519,
+          "height": 41
+        },
+        "source": "compositor frame",
+        "switchedBaseline": null,
+        "point": {
+          "x": 988,
+          "y": 492
+        },
+        "status": "playing"
+      },
+      "reduced": {
+        "firstChangeMs": 37.05419921875,
+        "switchedMs": null,
+        "rows": [
+          {
+            "ms": 20.387939453125,
+            "cue": 0,
+            "actedCue": 0,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 32,
+            "cue": 0,
+            "actedCue": 0,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 37.05419921875,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 3654
+          },
+          {
+            "ms": 53.72021484375,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 64,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 70.385986328125,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 87.052001953125,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 96,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 160,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 224,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 304,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 600,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 1008,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          }
+        ],
+        "settledCue": 3654,
+        "minimum": 24,
+        "clip": {
+          "left": 25,
+          "top": 174,
+          "width": 519,
+          "height": 41
+        },
+        "source": "compositor frame",
+        "switchedBaseline": null,
+        "point": {
+          "x": 988,
+          "y": 492
+        },
+        "status": "playing"
+      },
+      "live setting change": {
+        "firstChangeMs": 39.031982421875,
+        "switchedMs": 57.199951171875,
+        "rows": [
+          {
+            "ms": 22.36572265625,
+            "cue": 0,
+            "actedCue": 0,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 32,
+            "cue": 0,
+            "actedCue": 0,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 39.031982421875,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 3654
+          },
+          {
+            "ms": 55.697998046875,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 64,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 72.36376953125,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 89.02978515625,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 96,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 105.696044921875,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 160,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 224,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 304,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 600,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          },
+          {
+            "ms": 1008,
+            "cue": 3654,
+            "actedCue": 3654,
+            "quietCue": 0,
+            "motion": 0
+          }
+        ],
+        "settledCue": 3654,
+        "minimum": 24,
+        "clip": {
+          "left": 25,
+          "top": 174,
+          "width": 519,
+          "height": 41
+        },
+        "source": "compositor frame",
+        "switchedBaseline": 105.696044921875,
+        "point": {
+          "x": 988,
+          "y": 492
+        },
+        "status": "playing"
+      }
+    },
+    "outcome": "playing",
+    "firstChangeMs": 36.77587890625,
+    "nextAction": "pilih-amut"
+  }
+}

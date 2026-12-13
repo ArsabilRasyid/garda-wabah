@@ -8,8 +8,12 @@ export function act({ observation, legal }) {
   const untestedAlert = regions.find((r) => !r.tested && r.statusColor !== 'aman');
   if (untestedAlert) {
     if (sel.id !== untestedAlert.id && has(`pilih-${untestedAlert.id}`)) return `pilih-${untestedAlert.id}`;
-    if (has('aksi-rapid-test') && cash >= 40) return 'aksi-rapid-test';
+    // Test the alert before anything else, then open the medical tab. If the test is
+    // unaffordable, save up instead of ping-ponging the selection between the alert
+    // and the hottest region without ever advancing the day.
+    if (has('aksi-rapid-test')) return 'aksi-rapid-test';
     if (has('tab-medis')) return 'tab-medis';
+    return 'tunggu';
   }
 
   if (panic >= 45 && cash >= 55) {

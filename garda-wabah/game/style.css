@@ -135,7 +135,7 @@ html, body {
 
 .speed-group {
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -414,7 +414,7 @@ button:focus-visible {
 .pause-modal h2 { margin: 0 0 8px; color: var(--accent); }
 
 .tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.tab-meta { font-size: var(--fs-small); color: var(--muted); font-weight: 500; }
+.tab-meta { font-size: var(--fs-small); color: var(--ink); font-weight: 500; }
 
 /* Only the playing state exposes interactive targets; the overlays replace them. */
 html[data-ga-state="ready"] #hud,
@@ -524,7 +524,7 @@ html[data-ga-state="ended"] #hotspots {
   }
   .meters-row { flex: 1 1 auto; flex-wrap: wrap; gap: 4px; }
   .meter-chip { padding: 2px 5px; font-size: 16px; gap: 3px; }
-  .top-controls { flex: 1 1 auto; flex-wrap: wrap; gap: 4px; }
+  .top-controls { flex: 1 1 auto; flex-wrap: wrap; gap: 8px; }
   .spd-btn, .ctrl-btn { min-height: 44px; padding: 2px 6px; font-size: 16px; }
   .spd-btn { min-width: 44px; }
   #pause { font-size: 0; }
@@ -535,8 +535,8 @@ html[data-ga-state="ended"] #hotspots {
   #tutorial-bar:not([hidden]) ~ #alert-banner { display: none; }
   .alert-banner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .skip-btn { min-height: 44px; padding: 2px 6px; font-size: 16px; }
-  .band.bottom { padding: 4px 8px 6px; gap: 6px; }
-  .console-top { gap: 6px; }
+  .band.bottom { padding: 4px 8px 6px; gap: 10px; }
+  .console-top { gap: 10px; }
   .region-summary {
     flex: 0 1 auto; min-width: 0;
     font-size: 16px; padding: 0; border: 0; background: none;
@@ -551,17 +551,17 @@ html[data-ga-state="ended"] #hotspots {
   .hotspot .node-label { white-space: nowrap; text-align: center; }
   .hotspot .node-status { display: none; }
   .hotspot .node-label .prompt-pill {
-    position: static; margin-top: 1px; font-size: 14px; line-height: 1.1; padding: 0 4px;
+    position: static; margin-top: 1px; font-size: 16px; line-height: 1.1; padding: 0 4px;
     white-space: nowrap;
   }
   .hotspot .node-label .prompt-pill::before { content: none; }
   .tab-btn, .act-btn { padding: 3px 8px; min-width: 44px; font-size: 16px; }
   /* Four short tabs plus their count hold one row on a phone. */
-  .tab-row { flex-wrap: nowrap; gap: 6px; }
+  .tab-row { flex-wrap: nowrap; gap: 10px; }
   .tab-btn { flex: 1 1 0; min-width: 0; padding: 3px 4px; gap: 4px; }
   .tab-meta { font-size: 16px; }
   .act-btn { flex: 1 1 45%; min-width: 150px; }
-  .action-row { gap: 6px; }
+  .action-row { gap: 10px; }
   .hotspot .node-label { font-size: 16px; padding: 1px 4px; transform: translateY(14px); }
 }
 
@@ -575,17 +575,17 @@ html[data-ga-state="ended"] #hotspots {
   .meters-row { flex-wrap: nowrap; gap: 3px; overflow-x: auto; scrollbar-width: none; }
   .meters-row::-webkit-scrollbar { display: none; }
   .meter-chip { flex: 0 0 auto; padding: 2px 4px; gap: 3px; }
-  .top-controls { flex-wrap: nowrap; gap: 4px; }
+  .top-controls { flex-wrap: nowrap; gap: 8px; }
   [data-speed="pause"] { display: none; }
   #btn-guide { font-size: 0; padding: 2px 6px; }
   #btn-guide::before { content: '?'; font-size: 17px; }
   .console-top { padding: 0; gap: 0; min-height: 0; }
   #region-summary { display: none; }
-  .band.bottom { padding: 3px 6px 4px; gap: 5px; }
-  .tab-row { width: 100%; min-width: 0; gap: 4px; }
+  .band.bottom { padding: 3px 6px 4px; gap: 10px; }
+  .tab-row { width: 100%; min-width: 0; gap: 10px; }
   .tab-btn { flex: 1 1 0; min-width: 0; padding: 2px 2px; gap: 2px; }
   .tab-meta { display: none; }
-  .action-row { gap: 4px; }
+  .action-row { gap: 10px; }
   .act-btn { flex: 1 1 calc(50% - 2px); min-width: 0; padding: 2px 6px; }
   .act-btn .act-meta { display: none; }
   #status-strip { inset-inline: 6px; }
@@ -606,7 +606,7 @@ html[data-ga-state="ended"] #hotspots {
   }
   .meters-row { flex-wrap: nowrap; gap: 4px; }
   .meter-chip { padding: 2px 6px; font-size: 16px; gap: 4px; }
-  .top-controls { flex-wrap: nowrap; gap: 4px; }
+  .top-controls { flex-wrap: nowrap; gap: 8px; }
   .spd-btn, .ctrl-btn { min-height: 44px; padding: 2px 5px; font-size: 16px; }
   .spd-btn { min-width: 44px; }
   #pause { font-size: 0; }
@@ -629,6 +629,11 @@ html[data-ga-state="ended"] #hotspots {
   .act-btn .act-meta { white-space: nowrap; }
   .hotspot .node-label { font-size: 16px; padding: 1px 4px; transform: translateY(6px); }
   .hotspot .node-status { display: none; }
+  .hotspot .node-label .prompt-pill {
+    position: static; margin-top: 1px; font-size: 16px; line-height: 1.1; padding: 0 4px;
+    white-space: nowrap;
+  }
+  .hotspot .node-label .prompt-pill::before { content: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

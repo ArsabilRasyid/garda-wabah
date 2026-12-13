@@ -223,6 +223,31 @@
     return S.regions.reduce((sum, r) => sum + r.imun, 0);
   }
 
+  // Training tasks are decision-budgeted. The campaign advances a day only when the
+  // player waits; a learning policy that never waits would otherwise spend the whole
+  // episode inside one day. Every sixteen operations therefore burns one day.
+  function envTick(S, t) {
+    if (S.campaign !== false) return;
+    S.opsToday = (S.opsToday || 0) + 1;
+    if (S.opsToday < 16 || window.GAME_RULES.status(S) !== 'playing') return;
+    S.opsToday = 0;
+    const actionEvents = S.events;
+    window.GAME_RULES.apply(S, { id: 'tunggu', idle: true, input: { kind: 'time', everyMs: 4500 } }, t);
+    S.events = [...actionEvents, ...S.events];
+  }
+
+  // Public campaign pressure in [0, 1]: how much of the day clock has burned, how
+  // close the public is to panic, how much population is gone, and how many
+  // pathogens are still circulating. The difficulty plan samples it at fixed turns
+  // so escalation is measured on the same informed route instead of by raw deaths.
+  function crisisPressure(S) {
+    const time = Math.min(1, (S.day - 1) / Math.max(1, S.targetDays));
+    const panic = clamp(S.panic / 100, 0, 1);
+    const collapse = clamp(1 - S.alivePopRatio, 0, 1);
+    const pathogens = clamp(S.activePathogens.length / 3, 0, 1);
+    return Number(clamp(0.08 + 0.5 * time + 0.2 * panic + 0.14 * collapse + 0.08 * pathogens, 0, 1).toFixed(4));
+  }
+
   function seedOutbreak(S, regionId, pathogenId, cases, t, label) {
     const r = byId(S.regions, regionId);
     if (!r) return;
@@ -308,6 +333,9 @@
       const targetDays = 45;
       const S = {
         day: 1,
+        dayIndex: 0,
+        crisisPressure: 0,
+        opsToday: 0,
         targetDays,
         phaseTier: 1,
         endlessMode: false,
@@ -347,6 +375,7 @@
       };
       seedOutbreak(S, 'nusantara', firstPathogen, 14, t, `Wabah awal ${byId(PATHOGEN_CATALOG, firstPathogen).name} terdeteksi di Nusantara Tropis!`);
       S.alivePopRatio = aliveRatio(S);
+      S.crisisPressure = crisisPressure(S);
       return S;
     },
 
@@ -359,7 +388,10 @@
         if (tab !== S.activeTab) list.push({ id: `tab-${tab}`, type: 'ganti-tab' });
       }
       for (const act of ACTION_CATALOG) {
-        if (act.tab === S.activeTab && S.cash >= 0) {
+        // The treasury cannot buy an operation it cannot afford: an unaffordable
+        // button is never offered, so a careless commander waits instead of being
+        // silently bankrupted by a purchase they were allowed to make.
+        if (act.tab === S.activeTab && S.cash >= act.cost) {
           list.push({ id: act.id, type: act.tab });
         }
       }
@@ -375,6 +407,7 @@
         S.lastUserAction = a.id;
         if (!S.tutorialSkipped && S.tutorialStep === 1) S.tutorialStep = 2;
         S.events.push({ kind: 'select', regionId: S.selectedId });
+        envTick(S, t);
         return;
       }
       if (a.id.startsWith('tab-')) {
@@ -382,6 +415,7 @@
         S.userActed = true;
         S.lastUserAction = a.id;
         S.events.push({ kind: 'tab', tab: S.activeTab });
+        envTick(S, t);
         return;
       }
 
@@ -395,7 +429,7 @@
         if (actDef.cashReturn) S.cash += actDef.cashReturn;
         S.panic = clamp(S.panic + (actDef.panicDelta || 0), 0, 100);
 
-        if (S.cash <= 0) S.lossReason = 'cash';
+        if (S.cash < 0) S.lossReason = 'cash';
 
         if (sel.pathogen === 'patogen-hibrida') {
           if (sel.lastActionUsed === a.id) {
@@ -511,11 +545,13 @@
         sel.statusColor = computeStatusColor(sel);
         checkEradications(S);
         S.events.push({ kind: 'action', actionId: a.id, regionId: sel.id });
+        envTick(S, t);
         return;
       }
 
       // Advance 1 day ('tunggu')
       S.day += 1;
+      S.opsToday = 0;
       if (!S.tutorialSkipped && S.tutorialStep === 4 && S.day >= 4) {
         S.tutorialSkipped = true;
       }
@@ -658,13 +694,15 @@
 
       if (S.panic >= 100) S.lossReason = 'panic';
       else if (S.alivePopRatio < 0.35) S.lossReason = 'alive';
-      else if (S.cash <= 0) S.lossReason = 'cash';
+      else if (S.cash < 0) S.lossReason = 'cash';
 
+      S.dayIndex = S.day - 1;
+      S.crisisPressure = crisisPressure(S);
       S.events.push({ kind: 'day', day: S.day, newCases: totalNewCases, deaths: totalDeaths });
     },
 
     status(S) {
-      if (S.lossReason || S.panic >= 100 || S.alivePopRatio < 0.35 || S.cash <= 0) return 'lost';
+      if (S.lossReason || S.panic >= 100 || S.alivePopRatio < 0.35 || S.cash < 0) return 'lost';
       if (!S.endlessMode && S.day > S.targetDays) return 'won';
       if (!S.endlessMode && S.phaseTier >= 2 && S.activePathogens.length === 0 && S.eradicated.length >= 2) return 'won';
       return 'playing';
@@ -753,17 +791,47 @@
           })),
         };
       },
-      task({ difficulty }) {
+      task({ difficulty }, random) {
         const tier = difficulty || 1;
+        // Each task starts its first outbreak in a different region, so the opening
+        // observation changes with the seed and a memorised opening cannot solve
+        // every later task.
+        const regionPool = ['nusantara', 'meko', 'indu', 'sava', 'kauk', 'osea'];
+        const index = random ? Math.floor(random() * regionPool.length) : 0;
         return {
           targetDays: [18, 28, 38][tier - 1] ?? 18,
           startCash: [320, 260, 220][tier - 1] ?? 260,
+          firstRegion: regionPool[Math.min(regionPool.length - 1, index)],
         };
       },
       setup(S, { spec }) {
         S.targetDays = spec.targetDays;
         S.cash = spec.startCash;
         S.campaign = false;
+        if (spec.firstRegion && spec.firstRegion !== 'nusantara') {
+          const src = S.regions.find((r) => r.pathogen);
+          const dest = byId(S.regions, spec.firstRegion);
+          if (src && dest && src !== dest) {
+            const pathogen = src.pathogen;
+            const cases = src.asimtomatik;
+            src.pathogen = null;
+            src.asimtomatik = 0;
+            src.sehat = Math.min(src.popTotal, src.sehat + cases);
+            src.statusColor = computeStatusColor(src);
+            dest.sehat = Math.max(0, dest.sehat - cases);
+            dest.asimtomatik += cases;
+            dest.pathogen = pathogen;
+            dest.statusColor = computeStatusColor(dest);
+            const alert = S.alerts[0];
+            if (alert) {
+              alert.regionId = dest.id;
+              alert.text = `Wabah awal ${byId(PATHOGEN_CATALOG, pathogen).name} terdeteksi di ${dest.name}!`;
+            }
+            if (S.schedule && S.schedule.secondRegion === dest.id) S.schedule.secondRegion = 'medi';
+            S.alivePopRatio = aliveRatio(S);
+            S.crisisPressure = crisisPressure(S);
+          }
+        }
       },
       verify(S) {
         const outcome = window.GAME_RULES.status(S);

@@ -1,0 +1,164 @@
+{
+  "suite": "anim",
+  "case": {
+    "id": "target-lost",
+    "seed": 1,
+    "prefix": [
+      "tab-transportasi",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu",
+      "aksi-lockdown",
+      "aksi-lockdown",
+      "tunggu",
+      "tunggu"
+    ],
+    "action": "aksi-lockdown",
+    "terminal": "lost",
+    "target": {
+      "selector": "#world"
+    }
+  },
+  "profile": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "game/index.html",
+  "evidence": {
+    "id": "target-lost",
+    "replayPath": "D:\\projek\\garda-wabah\\garda-wabah\\qa\\subsets\\anim-groundTruth\\shots\\anim\\1280x800\\target-lost.target.replay.json",
+    "browserMs": 46221,
+    "problems": [
+      "no accepted target change by 96 ms"
+    ],
+    "modes": {
+      "normal": {
+        "firstChangeMs": null,
+        "switchedMs": null,
+        "rows": [
+          {
+            "ms": 27.767822265625,
+            "cue": 14553,
+            "actedCue": 10921,
+            "quietCue": 9778,
+            "motion": 0
+          },
+          {
+            "ms": 32,
+            "cue": 14553,
+            "actedCue": 10921,
+            "quietCue": 9778,
+            "motion": 0
+          },
+          {
+            "ms": 44.433837890625,
+            "cue": 564626,
+            "actedCue": 565254,
+            "quietCue": 10939,
+            "motion": 564168
+          },
+          {
+            "ms": 61.10009765625,
+            "cue": 564646,
+            "actedCue": 565329,
+            "quietCue": 12261,
+            "motion": 2294
+          },
+          {
+            "ms": 64,
+            "cue": 564646,
+            "actedCue": 565329,
+            "quietCue": 12261,
+            "motion": 0
+          },
+          {
+            "ms": 77.765869140625,
+            "cue": 564613,
+            "actedCue": 565347,
+            "quietCue": 13523,
+            "motion": 2386
+          },
+          {
+            "ms": 94.431884765625,
+            "cue": 564716,
+            "actedCue": 565314,
+            "quietCue": 14630,
+            "motion": 2256
+          },
+          {
+            "ms": 96,
+            "cue": 564716,
+            "actedCue": 565314,
+            "quietCue": 14630,
+            "motion": 0
+          },
+          {
+            "ms": 160,
+            "cue": 564944,
+            "actedCue": 565100,
+            "quietCue": 19421,
+            "motion": 6951
+          },
+          {
+            "ms": 224,
+            "cue": 565987,
+            "actedCue": 564546,
+            "quietCue": 24119,
+            "motion": 7233
+          },
+          {
+            "ms": 304,
+            "cue": 567557,
+            "actedCue": 563628,
+            "quietCue": 29222,
+            "motion": 9050
+          },
+          {
+            "ms": 600,
+            "cue": 573752,
+            "actedCue": 562673,
+            "quietCue": 37587,
+            "motion": 16450
+          },
+          {
+            "ms": 1008,
+            "cue": 575115,
+            "actedCue": 563336,
+            "quietCue": 31000,
+            "motion": 16682
+          }
+        ],
+        "settledCue": 574920,
+        "minimum": 52,
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 1280,
+          "height": 800
+        },
+        "source": "compositor frame",
+        "switchedBaseline": null,
+        "point": {
+          "x": 493.8359375,
+          "y": 761.203125
+        },
+        "status": "lost"
+      }
+    },
+    "outcome": "lost",
+    "firstChangeMs": null
+  }
+}
