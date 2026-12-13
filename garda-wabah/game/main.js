@@ -29,9 +29,10 @@
   const COLORS = { aman: '#22C55E', waspada: '#FACC15', mewabah: '#F97316', kritis: '#EF4444' };
   const COLORS3 = { aman: 0x22c55e, waspada: 0xfacc15, mewabah: 0xf97316, kritis: 0xef4444 };
   const ROUTE_COLORS = { udara: 0x38bdf8, laut: 0x22c55e, darat: 0xfacc15 };
-  // One game day per tick. Kept deliberately slow so a commander can read
-  // the guide/cards and react between days; auto-held while reading (below).
-  const SPEED_MS = { pause: 0, '1x': 9000, '2x': 4000, '3x': 1800 };
+  // One game day per tick. The clock always runs (no reading pause); the
+  // pace is simply gentler, and a thin progress bar under the top bar shows
+  // how close the next day is so changes never arrive unannounced.
+  const SPEED_MS = { pause: 0, '1x': 6500, '2x': 3000, '3x': 1200 };
   const R = 2;
 
   // Real-world anchors for the six fictional pathogens (preserved from the
@@ -586,10 +587,10 @@
       engine.position.set(0.03, -0.05, side * 0.14);
       group.add(engine);
     }
-    const bio = makeBioSprite(0.16);
-    bio.position.set(0, 0.16, 0);
+    const bio = makeBioSprite(0.3);
+    bio.position.set(0, 0.24, 0);
     group.add(bio);
-    group.scale.setScalar(0.8);
+    group.scale.setScalar(0.42);
     return { group, bio };
   }
 
@@ -622,10 +623,10 @@
     );
     bridge.position.set(-0.145, 0.075, 0);
     group.add(bridge);
-    const bio = makeBioSprite(0.17);
-    bio.position.set(0, 0.19, 0);
+    const bio = makeBioSprite(0.3);
+    bio.position.set(0, 0.27, 0);
     group.add(bio);
-    group.scale.setScalar(0.85);
+    group.scale.setScalar(0.48);
     return { group, bio };
   }
 
@@ -1476,6 +1477,16 @@
       const line = fitText(`📅 ${cal.label} · ${isRainSeason ? '🌧 Musim Hujan' : '☀ Musim Kemarau'}`, W - 24, '600 11px system-ui, sans-serif');
       text(line, 12, stripY + 11, { font: '600 11px system-ui, sans-serif', color: isRainSeason ? '#FDE68A' : '#BAE6FD' });
     }
+    // Next-day progress hairline: the world keeps moving, but the coming
+    // day tick is always visible approaching instead of arriving suddenly.
+    const dayInterval = SPEED_MS[simSpeed] || 0;
+    if (dayInterval > 0 && flow === 'playing' && S.userActed && K.api.status() === 'playing') {
+      const frac = clamp((performance.now() - lastTickAt) / dayInterval, 0, 1);
+      g.fillStyle = 'rgba(34,211,238,0.15)';
+      g.fillRect(0, barH - 2, W, 2);
+      g.fillStyle = '#22D3EE';
+      g.fillRect(0, barH - 2, Math.round(W * frac), 2);
+    }
     void now;
   }
   function drawTopControls(startX, y, h, narrowRow = false) {
@@ -1526,12 +1537,11 @@
   }
 
   // Compact seasonal-event pill pinned under the top bar; it never covers
-  // the globe centre and carries no buttons. Below it, a second tiny pill
-  // appears while the clock is auto-held for reading.
+  // the globe centre and carries no buttons.
   function drawEventPill() {
     const S = K.S;
     if (!S || flow !== 'playing') return;
-    let pillY = topBarH() + 8;
+    const pillY = topBarH() + 8;
     const ev = S.seasonalEvent;
     if (ev && S.day <= ev.untilDay) {
       const isRain = ev.id === 'musim-hujan';
@@ -1547,20 +1557,6 @@
       g.lineWidth = 1.2;
       g.stroke();
       text(label, x + 13, pillY + 13, { font: '700 11.5px system-ui, sans-serif', color: isRain ? '#FDE68A' : '#BAE6FD' });
-      pillY += 30;
-    }
-    const readingHold = guideOpen || Boolean(eduPathogenId) || Boolean(uiSelectedId) || dragging;
-    if (readingHold && simSpeed !== 'pause') {
-      const label = '⏸ Mode baca — waktu ditahan';
-      g.font = '700 11.5px system-ui, sans-serif';
-      const w = g.measureText(label).width + 26;
-      rr(12, pillY, w, 24, 12);
-      g.fillStyle = 'rgba(8,47,73,0.88)';
-      g.fill();
-      g.strokeStyle = '#22D3EE';
-      g.lineWidth = 1.2;
-      g.stroke();
-      text(label, 25, pillY + 13, { font: '700 11.5px system-ui, sans-serif', color: '#A5F3FC' });
     }
   }
 
@@ -2458,12 +2454,10 @@
       && S.seasonalEvent.id === 'musim-hujan' && S.day <= S.seasonalEvent.untilDay,
     ));
 
-    // Timed day advance — held while the player is reading anything
-    // (guide, education card, the open region menu, or mid-drag) so the
-    // world never changes several times while they are deciding.
+    // Timed day advance — the clock always runs while playing (only the
+    // explicit ❚❚ pause button or the end of the run stops it).
     const interval = SPEED_MS[simSpeed] || 0;
-    const readingHold = guideOpen || Boolean(eduPathogenId) || Boolean(uiSelectedId) || dragging;
-    if (!FAST && interval > 0 && flow === 'playing' && S?.userActed && K.api.status() === 'playing' && !readingHold) {
+    if (!FAST && interval > 0 && flow === 'playing' && S?.userActed && K.api.status() === 'playing') {
       if (!lastTickAt) lastTickAt = now;
       if (now - lastTickAt >= interval) {
         lastTickAt = now;
