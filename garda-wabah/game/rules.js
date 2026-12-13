@@ -115,94 +115,94 @@
   // still respects the per-region cooldown but not the team quota.
   const ACTION_CATALOG = [
     {
-      id: 'aksi-rapid-test', tab: 'medis', label: 'Posko Rapid Test', cost: 20, opDays: 1, cooldownDays: 2,
+      id: 'aksi-rapid-test', tab: 'medis', label: 'Posko Rapid Test', cost: 20, opDays: 1, cooldownDays: 1,
       effective: 'Semua Wabah (Deteksi Kasus Senyap) + Sampel Riset',
       sideEffect: 'Di wilayah terinfeksi menambah riset patogen; di wilayah sehat anggaran terbuang tanpa hasil riset',
       panicDelta: 2,
     },
     {
-      id: 'aksi-icu', tab: 'medis', label: 'Tambah Ranjang ICU', cost: 40, opDays: 2, cooldownDays: 2,
+      id: 'aksi-icu', tab: 'medis', label: 'Tambah Ranjang ICU', cost: 40, opDays: 1, cooldownDays: 1,
       effective: 'Virus Zoonosis & Kasus Kritis Tinggi',
       sideEffect: 'Menekan angka kematian kritis; tidak memutus penularan luar. Perawatan ICU dibayar harian',
       panicDelta: -2,
     },
     {
-      id: 'aksi-antivirus', tab: 'medis', label: 'Terapi Antivirus', cost: 45, opDays: 3, cooldownDays: 3,
+      id: 'aksi-antivirus', tab: 'medis', label: 'Terapi Antivirus', cost: 45, opDays: 2, cooldownDays: 2,
       effective: 'Virus Zoonosis, Flu Mutan, Patogen Hibrida',
       sideEffect: 'TERKUNCI sampai riset patogen 100% (via Rapid Test di wilayah terinfeksi). Tidak menghapus spora lingkungan',
       panicDelta: -3,
     },
     {
-      id: 'aksi-vaksin', tab: 'medis', label: 'Vaksin Khusus', cost: 75, opDays: 3, cooldownDays: 3,
+      id: 'aksi-vaksin', tab: 'medis', label: 'Vaksin Khusus', cost: 75, opDays: 2, cooldownDays: 2,
       effective: 'Semua Tipe Wabah (Imunitas Wilayah)',
       sideEffect: 'TERKUNCI sampai riset patogen 100%. Biaya kas besar; butuh pengamanan krisis sementara',
       panicDelta: -6,
     },
     {
-      id: 'aksi-masker', tab: 'lingkungan', label: 'Distribusi Masker/APD', cost: 25, opDays: 2, cooldownDays: 2,
+      id: 'aksi-masker', tab: 'lingkungan', label: 'Distribusi Masker/APD', cost: 25, opDays: 1, cooldownDays: 1,
       effective: 'Flu Mutan & Penularan Udara',
       sideEffect: 'Kebal/tidak efektif terhadap Kolera Hiper & Demam Vektor. Stok APD perlu perawatan harian',
       panicDelta: -2,
     },
     {
-      id: 'aksi-air', tab: 'lingkungan', label: 'Sterilisasi Air Bersih', cost: 35, opDays: 2, cooldownDays: 2,
+      id: 'aksi-air', tab: 'lingkungan', label: 'Sterilisasi Air Bersih', cost: 35, opDays: 1, cooldownDays: 1,
       effective: 'Kolera Hiper & Jalur Sanitasi',
       sideEffect: 'Tidak menahan penularan udara Flu Mutan. Instalasi air perlu perawatan harian',
       panicDelta: -2,
     },
     {
-      id: 'aksi-fogging', tab: 'lingkungan', label: 'Fogging & Basmi Vektor', cost: 35, opDays: 2, cooldownDays: 2,
+      id: 'aksi-fogging', tab: 'lingkungan', label: 'Fogging & Basmi Vektor', cost: 35, opDays: 1, cooldownDays: 1,
       effective: 'Demam Vektor (Wilayah Tropis)',
       sideEffect: 'Kurang efektif pada Flu Mutan & Spora Klandestin. Penyemprotan berkala dibayar harian',
       panicDelta: -1,
     },
     {
-      id: 'aksi-dekontaminasi', tab: 'lingkungan', label: 'Dekontaminasi Total', cost: 50, opDays: 3, cooldownDays: 3,
+      id: 'aksi-dekontaminasi', tab: 'lingkungan', label: 'Dekontaminasi Total', cost: 50, opDays: 2, cooldownDays: 2,
       effective: 'Spora Klandestin & Kolera Hiper',
       sideEffect: 'Menimbulkan stres ringan (+3 kepanikan) selama sterilisasi area',
       panicDelta: 3,
     },
     {
-      id: 'aksi-screening', tab: 'transportasi', label: 'Screening Perbatasan', cost: 30, opDays: 2, cooldownDays: 2,
+      id: 'aksi-screening', tab: 'transportasi', label: 'Screening Perbatasan', cost: 30, opDays: 1, cooldownDays: 1,
       effective: 'Flu Mutan & Hub Bandara/Pelabuhan',
       sideEffect: 'Memperlambat arus transit antarwilayah; pos screening dibayar harian',
       panicDelta: -1,
     },
     {
-      id: 'aksi-tutup-rute', tab: 'transportasi', label: 'Tutup Rute Spesifik', cost: 30, opDays: 2, cooldownDays: 2,
+      id: 'aksi-tutup-rute', tab: 'transportasi', label: 'Tutup Rute Spesifik', cost: 30, opDays: 1, cooldownDays: 1,
       effective: 'Memutus jalur udara/laut/darat terinfeksi',
       sideEffect: 'Rute tertutup menelan biaya penjagaan 2M/hari dan memutus pemasukan transit',
       panicDelta: 2,
     },
     {
-      id: 'aksi-lockdown', tab: 'transportasi', label: 'Lockdown Wilayah', cost: 35, opDays: 2, cooldownDays: 2,
+      id: 'aksi-lockdown', tab: 'transportasi', label: 'Lockdown Wilayah', cost: 35, opDays: 2, cooldownDays: 1,
       effective: 'Memutus seluruh transmisi masuk/keluar',
       sideEffect: 'Wilayah lockdown tidak menghasilkan kas, dibayar 14M/hari, dan kepanikan naik makin lama ditahan. Membuka lockdown GRATIS',
       panicDelta: 7,
     },
     {
-      id: 'aksi-edukasi', tab: 'sosial', label: 'Kampanye Edukasi Publik', cost: 30, opDays: 1, cooldownDays: 2, fieldOp: false,
+      id: 'aksi-edukasi', tab: 'sosial', label: 'Kampanye Edukasi Publik', cost: 30, opDays: 1, cooldownDays: 1, fieldOp: false,
       effective: 'Melawan Gelombang Hoaks & Kepanikan',
       sideEffect: 'Menekan kepanikan (-12) dan menaikkan kepatuhan warga; kebijakan komando, tidak memakai Tim Lapangan',
       panicDelta: -12,
     },
     {
-      id: 'aksi-stimulus', tab: 'sosial', label: 'Stimulus Ekonomi', cost: 25, opDays: 2, cooldownDays: 2, fieldOp: false,
+      id: 'aksi-stimulus', tab: 'sosial', label: 'Stimulus Ekonomi', cost: 25, opDays: 1, cooldownDays: 1, fieldOp: false,
       effective: 'Menjaga moral wilayah Lockdown & menekan stres warga',
       sideEffect: 'Menekan stres lockdown (-8 kepanikan). Bantuan dibiayai anggaran pusat — TIDAK mencetak kas baru',
       panicDelta: -8,
     },
     {
-      id: 'aksi-tim-cepat', tab: 'sosial', label: 'Tim Reaksi Cepat', cost: 40, opDays: 2, cooldownDays: 3,
+      id: 'aksi-tim-cepat', tab: 'sosial', label: 'Tim Reaksi Cepat', cost: 40, opDays: 1, cooldownDays: 2,
       effective: 'Penanggulangan darurat di wilayah kritis',
-      sideEffect: 'Unit elit bergerak ke wilayah terpilih untuk menekan wabah & spora; cooldown 3 hari',
+      sideEffect: 'Unit elit bergerak ke wilayah terpilih untuk menekan wabah & spora; cooldown 2 hari',
       panicDelta: -5,
     },
   ];
 
   const FIELD_TEAM_MAX = 3;
-  const RESEARCH_TEST_FIRST = 25; // first Rapid Test in an infected region
-  const RESEARCH_TEST_REPEAT = 15; // repeat sampling in an already-tested infected region
+  const RESEARCH_TEST_FIRST = 34; // first Rapid Test in an infected region
+  const RESEARCH_TEST_REPEAT = 22; // repeat sampling in an already-tested infected region
 
   // --- Calendar & tropical seasons (pure arithmetic, no Date) ---
   // Day 1 is 1 Januari 2026. Indonesia's two seasons drive transmission:
@@ -721,7 +721,7 @@
           sel.asimtomatik -= early;
           sel.imun += early;
         }
-        // Register the deployment: the region cools down for 2–3 days and a
+        // Register the deployment: the region cools down for 1–2 days and a
         // field operation occupies one of the 3 team slots while it runs.
         // A lockdown holds its slot until lifted; lifting frees it instantly.
         sel.cooldownUntilDay = S.day + (actDef.cooldownDays || 2);
@@ -819,7 +819,7 @@
       const closedRouteCount = S.routes.filter((r) => r.closed).length;
       let income = S.regions
         .filter((r) => r.statusColor === 'aman' && !r.lockdown)
-        .reduce((sum, r) => sum + Math.max(1, Math.round(r.popTotal * 0.0035)), 0);
+        .reduce((sum, r) => sum + Math.max(1, Math.round(r.popTotal * 0.0048)), 0);
       if (S.budgetCrisis) income = Math.round(income * 0.7);
       let policyUpkeep = 0;
       for (const r of S.regions) {

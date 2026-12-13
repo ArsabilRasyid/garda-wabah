@@ -587,10 +587,10 @@
       engine.position.set(0.03, -0.05, side * 0.14);
       group.add(engine);
     }
-    const bio = makeBioSprite(0.3);
-    bio.position.set(0, 0.24, 0);
+    const bio = makeBioSprite(0.38);
+    bio.position.set(0, 0.3, 0);
     group.add(bio);
-    group.scale.setScalar(0.42);
+    group.scale.setScalar(0.32);
     return { group, bio };
   }
 
@@ -623,10 +623,10 @@
     );
     bridge.position.set(-0.145, 0.075, 0);
     group.add(bridge);
-    const bio = makeBioSprite(0.3);
-    bio.position.set(0, 0.27, 0);
+    const bio = makeBioSprite(0.38);
+    bio.position.set(0, 0.34, 0);
     group.add(bio);
-    group.scale.setScalar(0.48);
+    group.scale.setScalar(0.36);
     return { group, bio };
   }
 
@@ -1952,7 +1952,7 @@
     const rules = [
       ['Ungkap dulu, baru putuskan:', 'Posko Rapid Test menyingkap kasus tanpa gejala (???) di wilayah terpilih.'],
       ['Cocokkan aksi dengan patogen:', 'setiap wabah punya Sebab, Penularan, dan Cara Atasi sendiri — baca kartunya.'],
-      ['Tim terbatas, riset bertahap:', 'maksimal 3 operasi aktif & cooldown 2–3 hari per wilayah. Antivirus/Vaksin terbuka setelah riset 100% via Rapid Test di wilayah terinfeksi.'],
+      ['Tim terbatas, riset bertahap:', 'maksimal 3 operasi aktif & cooldown 1–2 hari per wilayah. Antivirus/Vaksin terbuka setelah riset 100% via Rapid Test di wilayah terinfeksi.'],
       ['Jaga tiga meter:', 'Kepanikan 100%, Kas negatif, atau Populasi di bawah 35% mengakhiri operasi.'],
     ];
     for (const [b, rest] of rules) {
