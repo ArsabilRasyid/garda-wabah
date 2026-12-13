@@ -1090,6 +1090,27 @@ html[data-ga-state="ended"] #hotspots {
 .action-feedback[data-tone="bad"] .li-ic { color: #FCA5A5; }
 .action-feedback[data-tone="good"] .li-ic { color: #86EFAC; }
 
+/* SVG landmass under a transparent effects canvas: the vector map stays
+   crisp at any size while the canvas only paints routes, nodes and effects. */
+#world { background: radial-gradient(1200px 800px at 50% 42%, #0E1C2D, #060B12); }
+#map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes world-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 2px); }
+  40% { transform: translate(5px, -2px); }
+  60% { transform: translate(-3px, 1px); }
+  80% { transform: translate(2px, 0); }
+}
+
+#world.shake { animation: world-shake 380ms ease-in-out; }
+
 .guide-modal {
   background: #0B1622;
   height: fit-content;
@@ -1132,6 +1153,7 @@ html[data-ga-state="ended"] #hotspots {
 }
 
 @media (max-width: 1150px) {
+  .warn-tag { display: none; }
   .meter-chip [data-ga-meter-label] { display: none; }
   [data-speed="pause"] { display: none; }
   .wait-btn { white-space: nowrap; }
@@ -1140,17 +1162,20 @@ html[data-ga-state="ended"] #hotspots {
 }
 
 @media (max-width: 720px) {
+  .band.top { flex-wrap: wrap; }
   .region-card { bottom: 196px; max-height: 44dvh; }
   .edu-card { top: 118px; max-height: calc(100dvh - 330px); }
   .guide-pathogens { grid-template-columns: 1fr; }
 }
 
 @media (max-height: 500px) and (min-width: 640px) {
+  .band.top { flex-wrap: wrap; }
   .region-card { bottom: 108px; max-height: 58dvh; }
   .edu-card { top: 104px; max-height: calc(100dvh - 220px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #world.shake { animation: none; }
   .region-card:not([hidden]),
   .edu-card.enter,
   .action-feedback.enter { animation: none; }

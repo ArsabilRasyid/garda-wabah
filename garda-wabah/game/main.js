@@ -8,6 +8,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const canvas = document.getElementById('stage');
+  const mapSvg = document.getElementById('map-svg');
   const g = canvas.getContext('2d');
   const hotspots = document.getElementById('hotspots');
   const bubbles = document.getElementById('bubbles');
@@ -226,6 +227,7 @@
     eduCard.classList.remove('enter');
     void eduCard.offsetWidth;
     eduCard.classList.add('enter');
+    gsapIn(eduCard);
   }
 
   function showFeedback(kind, html) {
@@ -235,6 +237,7 @@
     actionFeedback.classList.remove('enter');
     void actionFeedback.offsetWidth;
     actionFeedback.classList.add('enter');
+    gsapIn(actionFeedback);
     if (feedbackTimer) clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(() => { actionFeedback.hidden = true; }, 7000);
   }
@@ -320,6 +323,33 @@
   const mapEffects = [];
   const floaters = [];
   let lastHudSnapshot = null;
+  let lastPhaseTier = null;
+  let regionCardWasHidden = true;
+
+  // GSAP (loaded from CDN) polishes card and banner entrances; without it the
+  // CSS panel-rise animations carry the same motion, so play never depends
+  // on the network.
+  const hasGsap = () => typeof window.gsap !== 'undefined';
+  function gsapIn(el) {
+    if (!el || reducedMotion.matches || !hasGsap()) return;
+    window.gsap.fromTo(el, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power2.out', overwrite: true, clearProps: 'transform' });
+  }
+  function shakeWorld() {
+    const world = document.getElementById('world');
+    if (!world || reducedMotion.matches) return;
+    if (hasGsap()) {
+      window.gsap.timeline()
+        .to(world, { x: -6, y: 2, duration: 0.05, ease: 'power1.inOut' })
+        .to(world, { x: 5, y: -2, duration: 0.05, ease: 'power1.inOut' })
+        .to(world, { x: -3, y: 1, duration: 0.05, ease: 'power1.inOut' })
+        .to(world, { x: 0, y: 0, duration: 0.07, ease: 'power1.out' });
+    } else {
+      world.classList.remove('shake');
+      void world.offsetWidth;
+      world.classList.add('shake');
+      setTimeout(() => world.classList.remove('shake'), 420);
+    }
+  }
 
   // Smooth HUD numbers: each meter eases toward its new value instead of snapping.
   // The DOM always settles on the exact number, so the meters stay readable.
@@ -426,6 +456,9 @@
     canvas.style.width = `${cam.W}px`;
     canvas.style.height = `${cam.H}px`;
     currentMode = cam.W < 640 ? 'phone' : cam.H < 500 ? 'landscape' : 'desktop';
+    // The SVG landmass only ever sits under the free-form desktop layout.
+    // (toggleAttribute: hidden does not reflect through the property on SVG.)
+    if (mapSvg) mapSvg.toggleAttribute('hidden', currentMode !== 'desktop');
     compactPhone = currentMode === 'phone' && cam.H < 680;
     document.documentElement.dataset.gaMode = currentMode;
     cam.s = Math.min(cam.W / WORLD.w, cam.H / WORLD.h);
@@ -628,46 +661,20 @@
     const S = K.S;
     if (!S) return;
 
-    const grad = g.createRadialGradient(cam.W * 0.5, cam.H * 0.45, 20, cam.W * 0.5, cam.H * 0.45, Math.max(cam.W, cam.H) * 0.7);
-    grad.addColorStop(0, '#0E1C2D');
-    grad.addColorStop(1, '#060B12');
-    g.fillStyle = grad;
-    g.fillRect(0, 0, cam.W, cam.H);
+    // The canvas is a transparent effects layer: the SVG landmass and the
+    // CSS atmosphere gradient sit underneath, routes and nodes paint above.
+    g.clearRect(0, 0, cam.W, cam.H);
 
+    // The tactical grid drifts very slowly so the board feels alive at rest.
+    const gridStep = 48;
+    const gridOx = reducedMotion.matches ? 0 : (now / 240) % gridStep;
+    const gridOy = reducedMotion.matches ? 0 : (now / 360) % gridStep;
     g.strokeStyle = 'rgba(37, 64, 94, 0.25)';
     g.lineWidth = 1;
-    const step = 48;
     g.beginPath();
-    for (let x = 0; x < cam.W; x += step) { g.moveTo(x, 0); g.lineTo(x, cam.H); }
-    for (let y = 0; y < cam.H; y += step) { g.moveTo(0, y); g.lineTo(cam.W, y); }
+    for (let x = -gridStep + gridOx; x < cam.W; x += gridStep) { g.moveTo(x, 0); g.lineTo(x, cam.H); }
+    for (let y = -gridStep + gridOy; y < cam.H; y += gridStep) { g.moveTo(0, y); g.lineTo(cam.W, y); }
     g.stroke();
-
-    if (currentMode === 'desktop') {
-      g.save();
-      g.translate(cam.ox, cam.oy);
-      g.scale(cam.s, cam.s);
-      g.fillStyle = '#101F30';
-      g.strokeStyle = '#1E3652';
-      g.lineWidth = 2;
-      const polys = [
-        [[140, 185], [350, 175], [385, 285], [275, 355], [160, 310]],
-        [[275, 405], [420, 415], [440, 565], [345, 650], [285, 575]],
-        [[535, 175], [755, 170], [785, 295], [685, 360], [545, 325]],
-        [[590, 385], [765, 390], [785, 540], [685, 645], [595, 565]],
-        [[800, 185], [1265, 185], [1270, 385], [1120, 455], [885, 420], [805, 315]],
-        [[1045, 480], [1310, 495], [1325, 600], [1055, 585]],
-        [[1285, 585], [1445, 585], [1455, 680], [1295, 680]],
-      ];
-      for (const pts of polys) {
-        g.beginPath();
-        g.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
-        g.closePath();
-        g.fill();
-        g.stroke();
-      }
-      g.restore();
-    }
 
     const posMap = new Map(S.regions.map((r, i) => [r.id, regionPos(r, i)]));
     const regionMap = new Map(S.regions.map((r) => [r.id, r]));
@@ -842,12 +849,17 @@
         g.globalAlpha = 1;
       }
 
+      g.save();
+      if (r.statusColor === 'mewabah' || r.statusColor === 'kritis') {
+        g.shadowColor = color;
+        g.shadowBlur = 22;
+      }
       g.fillStyle = color;
       g.globalAlpha = 0.18;
       g.beginPath();
       g.arc(p.x, p.y, baseRadius, 0, Math.PI * 2);
       g.fill();
-      g.globalAlpha = 1;
+      g.restore();
 
       if (isSelected) {
         g.save();
@@ -940,6 +952,21 @@
       g.moveTo(x + bandW * 0.5, 0);
       g.lineTo(x + bandW * 0.5, cam.H);
       g.stroke();
+      g.restore();
+    }
+
+    // When global panic passes 75% the whole board breathes red at the edges.
+    if (S.panic > 75) {
+      const strength = Math.min(1, (S.panic - 75) / 25);
+      const pulse = reducedMotion.matches ? 0.7 : 0.72 + 0.28 * Math.sin(now / 650);
+      const alpha = 0.42 * strength * pulse;
+      const cx = cam.W * 0.5; const cy = cam.H * 0.46;
+      const vg = g.createRadialGradient(cx, cy, Math.min(cam.W, cam.H) * 0.34, cx, cy, Math.max(cam.W, cam.H) * 0.72);
+      vg.addColorStop(0, 'rgba(220, 38, 38, 0)');
+      vg.addColorStop(1, `rgba(220, 38, 38, ${alpha.toFixed(3)})`);
+      g.save();
+      g.fillStyle = vg;
+      g.fillRect(0, 0, cam.W, cam.H);
       g.restore();
     }
 
@@ -1078,6 +1105,8 @@
       sumChips.map(([ic, text]) => `<span class="sum-chip"><span class="sum-ic">${SVGI(ic)}</span>${text}</span>`).join('');
     // Detail lives in a floating card that only opens for a clicked region.
     regionSummary.hidden = !(regionCardOpen && flow === 'playing');
+    if (!regionSummary.hidden && regionCardWasHidden) gsapIn(regionSummary);
+    regionCardWasHidden = regionSummary.hidden;
     if (sel.tested && sel.pathogen) {
       btnEduRegion.hidden = false;
       btnEduRegion.innerHTML = `<span class="btn-ic">${SVGI(PATHOGEN_ICONS[sel.pathogen] || 'virus')}</span>Pelajari: ${patName} — Sebab &amp; Cara Atasi`;
@@ -1187,6 +1216,7 @@
       regionSummaryText.classList.remove('enter');
       void regionSummaryText.offsetWidth;
       regionSummaryText.classList.add('enter');
+      gsapIn(actionRow);
     }
 
     // Measure HUD, status strip, and bottom console before positioning map hotspots
@@ -1501,6 +1531,8 @@
       actionStats.wrongByAction = {};
       actionStats.wrongExamples = [];
       lastHudSnapshot = null;
+      lastPhaseTier = null;
+      regionCardWasHidden = true;
       lastDaySeen = 0;
       daySweepAt = 0;
       lastSoundStatus = 'playing';
@@ -1522,6 +1554,11 @@
       lastActionAt = performance.now();
       const actId = action?.id || '';
       if (actId.startsWith('pilih-')) regionCardOpen = true;
+      // A stage jump means the pathogen mutated: shake the board once.
+      const mutated = lastPhaseTier !== null && K.S.phaseTier > lastPhaseTier;
+      lastPhaseTier = K.S.phaseTier;
+      if (mutated) shakeWorld();
+      let verdictSound = null;
       // Signature map effect + floating numbers for every intervention.
       if (actId.startsWith('aksi-') && lastActionFeedback) {
         mapEffects.push({ regionId: lastActionFeedback, actionId: actId, start: performance.now() });
@@ -1541,8 +1578,10 @@
         const pat = reg?.tested && reg.pathogen ? pathogenById(reg.pathogen) : null;
         const weakLabels = pat ? pat.weaknesses.map(actionLabel).join(' · ') : '';
         if (actId === 'aksi-rapid-test' && reg?.tested) {
+          verdictSound = 'radar';
           showFeedback('good', `<span class="li-ic">${SVGI('target')}</span><span><b>Tersingkap!</b> ${reg.asimtomatik} kasus tanpa gejala kini terlihat — sekarang cocokkan aksi dengan jenis penularannya.</span>`);
         } else if (pat && pat.weaknesses.includes(actId)) {
+          verdictSound = 'confirm';
           actionStats.right += 1;
           actionStats.rightByAction[actId] = (actionStats.rightByAction[actId] || 0) + 1;
           showFeedback('good', `<span class="li-ic">${SVGI(PATHOGEN_ICONS[pat.id] || 'virus')}</span><span><b>Tepat sasaran.</b> ${PATHOGEN_EDU[pat.id]?.cure || ''}</span>`);
@@ -1576,8 +1615,10 @@
         }
       }
       // Each kind of move gets its own cue, so the console can be read with eyes on the map.
-      if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
+      if (verdictSound) SFX.play(verdictSound);
+      else if (events.some((e) => e.kind === 'eradicated')) SFX.play('eradicate');
       else if (events.some((e) => e.kind === 'alert')) SFX.play('alert');
+      else if (mutated) SFX.play('mutate');
       else if (action?.id === 'tunggu') SFX.play('day');
       else if (action?.id?.startsWith('pilih-')) SFX.play('select');
       else if (action?.id?.startsWith('tab-')) SFX.play('tab');

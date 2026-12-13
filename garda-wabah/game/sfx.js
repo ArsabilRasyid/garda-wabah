@@ -76,10 +76,28 @@
     denied: (at) => { tone(at, 180, 0.16, { type: 'sawtooth', gain: 0.2, slide: -70 }); hiss(at, 0.08, { gain: 0.08, freq: 600 }); },
     // One simulated day passed.
     day: (at) => { tone(at, 880, 0.05, { type: 'triangle', gain: 0.16 }); tone(at + 0.06, 1180, 0.06, { type: 'triangle', gain: 0.12 }); },
-    // A new outbreak alert reached the strip.
+    // A soft two-tone siren when a new outbreak appears.
     alert: (at) => {
-      tone(at, 330, 0.14, { type: 'triangle', gain: 0.3 });
-      tone(at + 0.16, 262, 0.2, { type: 'triangle', gain: 0.28 });
+      tone(at, 659, 0.16, { type: 'sine', gain: 0.2, slide: -140 });
+      tone(at + 0.18, 523, 0.2, { type: 'sine', gain: 0.18, slide: -110 });
+      tone(at + 0.4, 659, 0.16, { type: 'sine', gain: 0.14, slide: -140 });
+    },
+    // Rapid-test radar sweep: rising chirp with sonar blips.
+    radar: (at) => {
+      tone(at, 320, 0.5, { type: 'sine', gain: 0.22, slide: 1250 });
+      [0.12, 0.28, 0.44].forEach((off) => tone(at + off, 1560, 0.06, { type: 'triangle', gain: 0.14 }));
+      hiss(at, 0.3, { gain: 0.05, freq: 3200 });
+    },
+    // Confirmation chime when an intervention is correctly targeted.
+    confirm: (at) => {
+      tone(at, 523.25, 0.09, { type: 'sine', gain: 0.28 });
+      tone(at + 0.08, 659.25, 0.09, { type: 'sine', gain: 0.26 });
+      tone(at + 0.16, 783.99, 0.16, { type: 'sine', gain: 0.24 });
+    },
+    // Low rising growl when the pathogen mutates into the next stage.
+    mutate: (at) => {
+      tone(at, 140, 0.55, { type: 'sawtooth', gain: 0.16, slide: 320 });
+      hiss(at + 0.05, 0.4, { gain: 0.07, freq: 500 });
     },
     // A pathogen was eradicated.
     eradicate: (at) => {

@@ -8,6 +8,17 @@
 </head>
 <body>
   <div id="world" data-ga-world data-ga-art-stage>
+    <svg id="map-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true" hidden>
+      <g fill="#101F30" stroke="#1E3652" stroke-width="3">
+        <polygon points="140,185 350,175 385,285 275,355 160,310" />
+        <polygon points="275,405 420,415 440,565 345,650 285,575" />
+        <polygon points="535,175 755,170 785,295 685,360 545,325" />
+        <polygon points="590,385 765,390 785,540 685,645 595,565" />
+        <polygon points="800,185 1265,185 1270,385 1120,455 885,420 805,315" />
+        <polygon points="1045,480 1310,495 1325,600 1055,585" />
+        <polygon points="1285,585 1445,585 1455,680 1295,680" />
+      </g>
+    </svg>
     <canvas id="stage"></canvas>
     <div id="hotspots"></div>
     <div id="bubbles" data-ga-feedback></div>
@@ -200,6 +211,10 @@
   <script src="i18n.js"></script>
   <script src="icons.js"></script>
   <script src="sfx.js"></script>
+  <!-- GSAP 3.12.5 (cdn.jsdelivr.net/npm/gsap@3.12.5), vendored locally because
+       the preview server's CSP blocks off-origin scripts; the game also runs
+       fully without it via CSS fallbacks. -->
+  <script src="gsap.min.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
