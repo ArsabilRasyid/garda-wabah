@@ -1264,7 +1264,7 @@
     const y = topBarH() + 8;
     const h = Math.min(H - y - 12, 452);
     const x = W - w - 12;
-    panel(x, y, w, h);
+    panel(x, y, w, h, 'rgba(34,211,238,0.85)', 'rgba(4,12,22,0.97)');
     text(`${pat.name} Terdeteksi`, x + 16, y + 24, { font: '800 16px system-ui, sans-serif', color: '#22D3EE' });
     hudButton(x + w - 42, y + 10, 30, 30, '✕', {
       font: '800 13px system-ui, sans-serif',
