@@ -825,6 +825,7 @@
   // Orders are re-validated through the rules when the clock resumes.
   const pausedQueue = new Map();
   let lastQueueFlushAt = 0;
+  let lastMenuRect = null; // refreshed every frame drawRegionMenu runs
   const actionStats = { right: 0, wrong: 0, rightByAction: {}, wrongByAction: {}, wrongExamples: [] };
   const actorLife = new Map();
   let actorRevision = 0;
@@ -1106,13 +1107,32 @@
     const words = String(str).split(/\s+/).filter(Boolean);
     const lines = [];
     let line = '';
+    const flushWord = (word) => {
+      // Hard-break a single over-long word so it can never cross the card edge.
+      let rest = word;
+      while (g.measureText(rest).width > maxW && rest.length > 1) {
+        let cut = rest.length;
+        while (cut > 1 && g.measureText(rest.slice(0, cut)).width > maxW) cut -= 1;
+        lines.push(rest.slice(0, cut));
+        rest = rest.slice(cut);
+      }
+      return rest;
+    };
     for (const word of words) {
       const test = line ? `${line} ${word}` : word;
-      if (g.measureText(test).width > maxW && line) { lines.push(line); line = word; }
-      else line = test;
+      if (g.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = flushWord(word);
+      } else if (g.measureText(test).width > maxW) {
+        line = flushWord(word);
+      } else line = test;
     }
     if (line) lines.push(line);
     return lines;
+  }
+  function clipRoundRect(x, y, w, h, r) {
+    rr(x, y, w, h, r);
+    g.clip();
   }
   function drawWrapped(str, x, y, maxW, { font = '400 14px system-ui, sans-serif', color = '#CBD5E1', lineH = 19 } = {}) {
     const lines = wrapLines(str, maxW, font);
@@ -1153,18 +1173,26 @@
     g.strokeStyle = danger ? '#ef4444' : 'rgba(56,130,170,0.7)';
     g.lineWidth = danger ? 1.8 : 1.2;
     g.stroke();
-    let labFont = '600 11px system-ui, sans-serif';
-    let valFont = '800 16px system-ui, sans-serif';
-    g.font = labFont;
-    const labW = g.measureText(label).width;
-    g.font = valFont;
-    const valW = g.measureText(value).width;
-    if (labW + valW > w - 20) {
-      labFont = '600 9.5px system-ui, sans-serif';
-      valFont = '800 13px system-ui, sans-serif';
+    let labSize = 11;
+    let valSize = 16;
+    const measureBoth = () => {
+      g.font = `600 ${labSize}px system-ui, sans-serif`;
+      const lw = g.measureText(label).width;
+      g.font = `800 ${valSize}px system-ui, sans-serif`;
+      return { lw, vw: g.measureText(value).width };
+    };
+    let { lw: labW, vw: valW } = measureBoth();
+    while (labW + valW > w - 26 && (labSize > 8 || valSize > 10)) {
+      labSize = Math.max(8, labSize - 0.5);
+      valSize = Math.max(10, valSize - 0.5);
+      ({ lw: labW, vw: valW } = measureBoth());
     }
-    text(label, x + 12, y + h / 2, { font: labFont, color: '#8FA6BE' });
-    text(value, x + w - 12, y + h / 2, { font: valFont, color: valColor, align: 'right' });
+    const labFont = `600 ${labSize}px system-ui, sans-serif`;
+    const valFont = `800 ${valSize}px system-ui, sans-serif`;
+    const fittedLabel = fitText(label, Math.max(20, w - 24 - valW), labFont);
+    const fittedValue = fitText(value, Math.max(24, w - 24 - g.measureText(fittedLabel).width), valFont);
+    text(fittedLabel, x + 12, y + h / 2, { font: labFont, color: '#8FA6BE' });
+    text(fittedValue, x + w - 12, y + h / 2, { font: valFont, color: valColor, align: 'right' });
   }
 
   // --- Projections: 3D region positions -> 2D screen (labels follow globe) ---
@@ -1187,7 +1215,7 @@
       const alpha = rawFade * rawFade * (3 - 2 * rawFade); // smoothstep
       map.set(id, {
         x, y, facing, alpha,
-        visible: alpha > 0.04 && _v.z < 1 && x > -80 && x < W + 80 && y > -80 && y < H + 80,
+        visible: alpha > 0.18 && _v.z < 1 && x > -80 && x < W + 80 && y > -80 && y < H + 80,
       });
     }
     lastProj = map;
@@ -1262,10 +1290,10 @@
       chip(W - 150, 6, 138, 28, 'HARI', `${S.day} · ${tier}`, '#E6F1FA');
       const cw = (W - 24 - 32) / 5;
       chip(12, 42, cw, 34, 'KAS', `${Math.round(dispCash)}M`, S.cash <= 100 ? '#FCA5A5' : '#7DD3FC', S.cash <= 100);
-      chip(12 + (cw + 8), 42, cw, 34, 'PANIK', `${Math.round(dispPanic)}%`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
-      chip(12 + (cw + 8) * 2, 42, cw, 34, 'POP', `${Math.round(S.alivePopRatio * 100)}%`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
+      chip(12 + (cw + 8), 42, cw, 34, 'PANIK', `${Math.round(dispPanic)}`, S.panic >= 70 ? '#FCA5A5' : '#FDE047', S.panic >= 70);
+      chip(12 + (cw + 8) * 2, 42, cw, 34, 'POP', `${Math.round(S.alivePopRatio * 100)}`, S.alivePopRatio <= 0.45 ? '#FCA5A5' : '#86EFAC', S.alivePopRatio <= 0.45);
       chip(12 + (cw + 8) * 3, 42, cw, 34, 'TIM', `${teamUsed}/${FIELD_TEAM_MAX_UI}`, teamUsed >= FIELD_TEAM_MAX_UI ? '#FCA5A5' : '#A5F3FC', teamUsed >= FIELD_TEAM_MAX_UI);
-      chip(12 + (cw + 8) * 4, 42, cw, 34, 'RISET', `${researchPct}%`, S.researchUnlocked ? '#86EFAC' : '#7DD3FC', false);
+      chip(12 + (cw + 8) * 4, 42, cw, 34, 'RISET', `${researchPct}`, S.researchUnlocked ? '#86EFAC' : '#7DD3FC', false);
       drawTopControls(12, 84, 40, true);
     }
     // Calendar strip: today's date, the current season, what it does to
@@ -1352,9 +1380,10 @@
     const ev = S.seasonalEvent;
     if (S.day > ev.untilDay) return;
     const isRain = ev.id === 'musim-hujan';
-    const label = `${isRain ? '🌧' : '✈'} ${ev.label} · ${ev.untilDay - S.day + 1} hari lagi`;
+    const rawLabel = `${isRain ? '🌧' : '✈'} ${ev.label} · ${ev.untilDay - S.day + 1} hari lagi`;
+    const label = fitText(rawLabel, Math.min(314, W - 48), '700 11.5px system-ui, sans-serif');
     g.font = '700 11.5px system-ui, sans-serif';
-    const w = Math.min(340, g.measureText(label).width + 26);
+    const w = g.measureText(label).width + 26;
     const x = 12;
     const y = topBarH() + 8;
     rr(x, y, w, 24, 12);
@@ -1382,7 +1411,9 @@
       g.font = '700 12px system-ui, sans-serif';
       const labelW = g.measureText(label).width;
       const wtr = weatherForRegion(S, r);
-      const w = labelW + 30 + (wtr.icon ? 17 : 0);
+      // Reserve room for the weather glyph AND the lockdown lock so the
+      // three never collide inside the label box.
+      const w = labelW + 30 + (wtr.icon ? 17 : 0) + (r.lockdown ? 16 : 0);
       const priority = (uiSelectedId === r.id ? 1000 : 0)
         + (statusRank[r.statusColor] || 0)
         + (r.tested && r.pathogen ? 6 : 0)
@@ -1482,6 +1513,7 @@
       g.beginPath(); g.arc(proj.x, proj.y, 4, 0, Math.PI * 2); g.fill();
     }
     panel(x, y, panelW, panelH);
+    lastMenuRect = { x, y, w: panelW, h: panelH };
     let cy = y + 14;
     text(fitText(sel.name, panelW - 76, '800 17px system-ui, sans-serif'), x + 14, cy + 12, { font: '800 17px system-ui, sans-serif', color: '#E6F1FA' });
     hudButton(x + panelW - 42, cy, 30, 30, '✕', {
@@ -1494,13 +1526,13 @@
     g.beginPath(); g.arc(x + 20, cy + 8, 5, 0, Math.PI * 2); g.fill();
     const researchNote = S.researchUnlocked ? 'Riset tuntas ✓' : `Riset ${Math.round(S.researchProgress || 0)}%`;
     const catShort = { metro: 'Metro', hub: 'Hub', tropis: 'Tropis', desa: 'Pedesaan' }[sel.category] || sel.category;
-    text(`${catShort} · ${t(`status.${sel.statusColor}`)} · ${researchNote} · Tim ${fieldTeamUsed(S)}/${FIELD_TEAM_MAX_UI}`, x + 32, cy + 9, { font: '600 12px system-ui, sans-serif', color: '#A9BED3' });
+    text(fitText(`${catShort} · ${t(`status.${sel.statusColor}`)} · ${researchNote} · Tim ${fieldTeamUsed(S)}/${FIELD_TEAM_MAX_UI}`, panelW - 46, '600 12px system-ui, sans-serif'), x + 32, cy + 9, { font: '600 12px system-ui, sans-serif', color: '#A9BED3' });
     cy += 28;
     const aliveHere = sel.sehat + sel.asimtomatik + sel.kritis + sel.imun;
     const asymText = sel.tested ? `${sel.asimtomatik}` : '???';
-    text(`Sehat ${sel.sehat} · Tanpa Gejala ${asymText}`, x + 14, cy + 2, { font: '600 13px system-ui, sans-serif', color: '#CBD5E1' });
+    text(fitText(`Sehat ${sel.sehat} · Tanpa Gejala ${asymText}`, panelW - 28, '600 13px system-ui, sans-serif'), x + 14, cy + 2, { font: '600 13px system-ui, sans-serif', color: '#CBD5E1' });
     cy += 20;
-    text(`Kritis ${sel.kritis} · Imun ${sel.imun} · Populasi ${Math.round((aliveHere / Math.max(1, sel.popTotal)) * 100)}%`, x + 14, cy + 2, { font: '600 13px system-ui, sans-serif', color: '#CBD5E1' });
+    text(fitText(`Kritis ${sel.kritis} · Imun ${sel.imun} · Populasi ${Math.round((aliveHere / Math.max(1, sel.popTotal)) * 100)}%`, panelW - 28, '600 13px system-ui, sans-serif'), x + 14, cy + 2, { font: '600 13px system-ui, sans-serif', color: '#CBD5E1' });
     cy += 22;
     const defs = [];
     if (sel.maskLevel) defs.push(`Masker Lv${sel.maskLevel}`);
@@ -1516,7 +1548,8 @@
     text(fitText(defs.length ? defs.join(' · ') : 'Belum ada pertahanan aktif', panelW - 28, '500 12px system-ui, sans-serif'), x + 14, cy + 2, { font: '500 12px system-ui, sans-serif', color: defs.length ? '#7DD3FC' : '#64748B' });
     cy += 24;
     if (queuedAction) {
-      text(`❚❚ Antre (Pause): ${actionLabel(queuedAction)} — lepas jeda untuk eksekusi`, x + 14, cy + 2, { font: '700 12px system-ui, sans-serif', color: '#FDE047' });
+      const qLine = fitText(`❚❚ Antre (Pause): ${actionLabel(queuedAction)}`, panelW - 28, '700 12px system-ui, sans-serif');
+      text(qLine, x + 14, cy + 2, { font: '700 12px system-ui, sans-serif', color: '#FDE047' });
       cy += 20;
     }
     // Pathogen line + education shortcut.
@@ -1524,14 +1557,14 @@
       const pat = pathogenById(sel.pathogen);
       g.fillStyle = '#F87171';
       g.beginPath(); g.arc(x + 20, cy + 11, 5, 0, Math.PI * 2); g.fill();
-      text(pat?.name || sel.pathogen, x + 32, cy + 12, { font: '700 13px system-ui, sans-serif', color: '#FCA5A5' });
+      text(fitText(pat?.name || sel.pathogen, panelW - 150, '700 13px system-ui, sans-serif'), x + 32, cy + 12, { font: '700 13px system-ui, sans-serif', color: '#FCA5A5' });
       hudButton(x + panelW - 108, cy, 94, 24, 'Edukasi ▸', {
         font: '700 12px system-ui, sans-serif',
         run: () => { showEdu(sel.pathogen); SFX.play('tab'); },
       });
     } else {
       const msg = sel.asimtomatik + sel.kritis > 0 ? 'Patogen: belum teridentifikasi — Rapid Test dulu' : 'Patogen: Nihil terdeteksi';
-      text(msg, x + 14, cy + 12, { font: '600 12px system-ui, sans-serif', color: '#94A3B8' });
+      text(fitText(msg, panelW - 28, '600 12px system-ui, sans-serif'), x + 14, cy + 12, { font: '600 12px system-ui, sans-serif', color: '#94A3B8' });
     }
     cy += 34;
     // Tabs
@@ -1587,29 +1620,42 @@
       font: '700 14px system-ui, sans-serif',
       run: () => { uiSelectedId = null; SFX.play('tap'); syncVisuals(); },
     });
-    // Hover tooltip under the panel.
+    // Hover tooltip under the panel. The card height is measured from the
+    // wrapped lines first, so text can never spill past the card's bottom.
     if (hoverAct) {
-      const lines = [
+      const rawLines = [
         ['strong', hoverAct.label],
         ['func', `Fungsi: ${ACTION_FUNC[hoverAct.id] || hoverAct.effective}`],
         ['eff', `Efektif melawan: ${hoverAct.effective}`],
-        ['cost', `Biaya kas: ${hoverAct.id === 'aksi-lockdown' && sel.lockdown ? 0 : hoverAct.cost} M · Operasi ${hoverAct.opDays || 2} hari · Cooldown wilayah ${hoverAct.cooldownDays || 2} hari`],
+        ['cost', `Biaya kas: ${hoverAct.id === 'aksi-lockdown' && sel.lockdown ? 0 : hoverAct.cost} M · Operasi ${hoverAct.opDays || 2} hari · Cooldown ${hoverAct.cooldownDays || 2} hari`],
         ['side', `Dampak sampingan: ${hoverAct.sideEffect}`],
       ];
-      if (hoverReason) lines.push(['lock', `Tidak tersedia: ${hoverReason}`]);
+      if (hoverReason) rawLines.push(['lock', `Tidak tersedia: ${hoverReason}`]);
       const tw = Math.min(330, panelW);
-      const th = 146 + (hoverReason ? 20 : 0);
-      let tx = x;
-      let ty = y + panelH + 10;
-      if (ty + th > H - 10) ty = y - th - 10;
-      tx = clamp(tx, 8, W - tw - 8);
-      panel(tx, ty, tw, th, 'rgba(34,211,238,0.9)', 'rgba(4,12,22,0.96)');
-      let ly = ty + 10;
-      for (const [kind, str] of lines) {
+      const wrapped = rawLines.map(([kind, str]) => {
         const font = kind === 'strong' ? '800 14px system-ui, sans-serif' : '500 12px system-ui, sans-serif';
         const color = kind === 'eff' ? '#86EFAC' : kind === 'cost' ? '#7DD3FC' : kind === 'side' ? '#FDE047' : kind === 'lock' ? '#FCA5A5' : kind === 'func' ? '#A5F3FC' : '#E6F1FA';
-        ly = drawWrapped(str, tx + 12, ly + 11, tw - 24, { font, color, lineH: 15 });
+        return { kind, font, color, lines: wrapLines(str, tw - 24, font) };
+      });
+      let th = 18;
+      for (const entry of wrapped) th += 11 + entry.lines.length * 15;
+      let tx = x;
+      let ty = y + panelH + 10;
+      if (ty + th > H - 8) ty = y - th - 10;
+      tx = clamp(tx, 8, Math.max(8, W - tw - 8));
+      ty = clamp(ty, topBarH() + 8, Math.max(topBarH() + 8, H - th - 8));
+      panel(tx, ty, tw, th, 'rgba(34,211,238,0.9)', 'rgba(4,12,22,0.96)');
+      g.save();
+      clipRoundRect(tx + 1, ty + 1, tw - 2, th - 2, 11);
+      let ly = ty + 10;
+      for (const entry of wrapped) {
+        ly += 11;
+        for (const ln of entry.lines) {
+          text(ln, tx + 12, ly, { font: entry.font, color: entry.color });
+          ly += 15;
+        }
       }
+      g.restore();
     }
   }
 
@@ -1650,12 +1696,15 @@
     const h = Math.min(H - y - 12, 452);
     const x = W - w - 12;
     panel(x, y, w, h, 'rgba(34,211,238,0.85)', 'rgba(4,12,22,0.97)');
-    text(`${pat.name} Terdeteksi`, x + 16, y + 24, { font: '800 16px system-ui, sans-serif', color: '#22D3EE' });
+    g.save();
+    clipRoundRect(x + 1, y + 1, w - 2, h - 2, 11);
+    text(fitText(`${pat.name} Terdeteksi`, w - 72, '800 16px system-ui, sans-serif'), x + 16, y + 24, { font: '800 16px system-ui, sans-serif', color: '#22D3EE' });
     hudButton(x + w - 42, y + 10, 30, 30, '✕', {
       font: '800 13px system-ui, sans-serif',
       run: () => { eduPathogenId = null; SFX.play('tap'); },
     });
     drawEduSections(x + 16, y + 48, w - 32, eduPathogenId);
+    g.restore();
   }
 
   function drawGuide() {
@@ -1667,7 +1716,9 @@
     const x = (W - w) / 2;
     const y = Math.max(64, (H - h) / 2);
     panel(x, y, w, h, 'rgba(34,211,238,0.9)', 'rgba(5,14,25,0.97)');
-    text('Panduan Wabah — Ensiklopedia 6 Patogen', x + 18, y + 26, { font: '800 17px system-ui, sans-serif', color: '#22D3EE' });
+    g.save();
+    clipRoundRect(x + 1, y + 1, w - 2, h - 58, 11);
+    text(fitText('Panduan Wabah — Ensiklopedia 6 Patogen', w - 84, '800 17px system-ui, sans-serif'), x + 18, y + 26, { font: '800 17px system-ui, sans-serif', color: '#22D3EE' });
     hudButton(x + w - 44, y + 12, 32, 32, '✕', {
       font: '800 14px system-ui, sans-serif',
       run: () => { guideOpen = false; SFX.play('tap'); },
@@ -1690,8 +1741,9 @@
     const pat = window.GAME_RULES.PATHOGEN_CATALOG[guideIndex];
     const top = y + 52 + rows * 36 + 8;
     text(pat.name, x + 18, top + 12, { font: '800 16px system-ui, sans-serif', color: '#FCA5A5' });
-    text(`Jalur utama: ${pat.vector} · Tingkat sebar ${Math.round(pat.spreadRate * 100)}% · Fatalitas ${Math.round(pat.lethalityRate * 100)}%`, x + 18, top + 36, { font: '500 12px system-ui, sans-serif', color: '#8FA6BE' });
+    text(fitText(`Jalur utama: ${pat.vector} · Tingkat sebar ${Math.round(pat.spreadRate * 100)}% · Fatalitas ${Math.round(pat.lethalityRate * 100)}%`, w - 36, '500 12px system-ui, sans-serif'), x + 18, top + 36, { font: '500 12px system-ui, sans-serif', color: '#8FA6BE' });
     drawEduSections(x + 18, top + 52, w - 36, pat.id);
+    g.restore();
     const navY = y + h - 48;
     hudButton(x + 18, navY, 130, 34, '‹ Sebelumnya', {
       font: '700 13px system-ui, sans-serif',
@@ -1723,6 +1775,8 @@
     const x = (W - w) / 2;
     const y = clamp((H - h) / 2, 70, H - h - 14);
     panel(x, y, w, h, '#22D3EE', 'rgba(5,14,25,0.95)');
+    g.save();
+    clipRoundRect(x + 1, y + 1, w - 2, h - 74, 11);
     text('GARDA WABAH', x + w / 2, y + 38, { font: '800 30px system-ui, sans-serif', color: '#22D3EE', align: 'center' });
     text('Komando Pengendalian Wabah Global — Globe 3D', x + w / 2, y + 66, { font: '600 14px system-ui, sans-serif', color: '#8FA6BE', align: 'center' });
     let cy = y + 92;
@@ -1740,6 +1794,7 @@
       lines.forEach((ln, i) => text(ln, x + 48, cy + 9 + i * 20, { font: '500 14px system-ui, sans-serif', color: i === 0 ? '#E6F1FA' : '#CBD5E1' }));
       cy += lines.length * 20 + 8;
     }
+    g.restore();
     hudButton(x + w / 2 - 130, y + h - 62, 260, 46, 'MULAI OPERASI', {
       font: '800 16px system-ui, sans-serif',
       run: () => { setFlow('playing'); SFX.play('confirm'); },
@@ -1758,7 +1813,9 @@
     const x = (W - w) / 2;
     const y = Math.max(30, (H - h) / 2);
     panel(x, y, w, h, st === 'won' ? '#22C55E' : '#EF4444', 'rgba(5,14,25,0.97)');
-    text(t(`ending.${st}`), x + w / 2, y + 30, { font: '800 21px system-ui, sans-serif', color: st === 'won' ? '#86EFAC' : '#FCA5A5', align: 'center' });
+    g.save();
+    clipRoundRect(x + 1, y + 1, w - 2, h - 68, 11);
+    text(fitText(t(`ending.${st}`), w - 44, '800 21px system-ui, sans-serif'), x + w / 2, y + 30, { font: '800 21px system-ui, sans-serif', color: st === 'won' ? '#86EFAC' : '#FCA5A5', align: 'center' });
     let cy = y + 58;
     const causeKey = st === 'lost' ? (S.lossReason || (S.panic >= 100 ? 'panic' : S.cash < 0 ? 'cash' : 'alive')) : 'victory';
     cy = drawWrapped(t(`cause.${causeKey}`), x + 22, cy, w - 44, { font: '600 13.5px system-ui, sans-serif', color: '#FCA5A5', lineH: 18 }) + 6;
@@ -1822,6 +1879,7 @@
       victory: 'Kuncinya: ungkap kasus tanpa gejala lebih dulu, lalu cocokkan aksi dengan jalur penularan patogen.',
     };
     cy = drawWrapped(tips[causeKey] || tips.alive, x + 22, cy, w - 44, { font: '500 12.5px system-ui, sans-serif', color: '#CBD5E1', lineH: 17 });
+    g.restore();
     const btnY = y + h - 56;
     if (st === 'won') {
       hudButton(x + 22, btnY, 170, 42, 'Lanjut Endless', {
@@ -1844,6 +1902,7 @@
   function drawHUD(now) {
     g.clearRect(0, 0, W, H);
     hitRects.length = 0;
+    lastMenuRect = null;
     computeProjections();
     const S = K.S;
     // Panic vignette breathing at the edges when the public is near breaking.
@@ -1889,7 +1948,18 @@
       drawPillBanner(W / 2, topBarH() + 8, alertState.text, 'bad');
     }
     if (feedback && now < feedback.until && (flow === 'playing' || flow === 'ended')) {
-      const fy = H - (W < 720 ? 150 : 64) - (feedback.text.length > 110 ? 34 : 0) - (S.tutorialSkipped ? 0 : 58);
+      let fy = H - (W < 720 ? 150 : 64) - (feedback.text.length > 110 ? 34 : 0) - (S.tutorialSkipped ? 0 : 58);
+      // Never park the pill on top of the open region menu's buttons: hop
+      // above the menu (or below it) instead for as long as it would clash.
+      if (lastMenuRect) {
+        const estH = wrapLines(feedback.text, Math.min(640, W - 24) - 32, '600 13.5px system-ui, sans-serif').length * 19 + 18;
+        const clashY = fy < lastMenuRect.y + lastMenuRect.h + 6 && fy + estH > lastMenuRect.y - 6;
+        if (clashY) {
+          fy = lastMenuRect.y - estH - 10;
+          if (fy < topBarH() + 8) fy = lastMenuRect.y + lastMenuRect.h + 10;
+          fy = clamp(fy, topBarH() + 8, Math.max(topBarH() + 8, H - estH - 8));
+        }
+      }
       drawPillBanner(W / 2, fy, feedback.text, feedback.tone);
     }
     if (eduPathogenId) drawEduCard();
